@@ -3,7 +3,7 @@
 
 Validates:
 - Eq. (2): Exact Pareto frontier sets P_1 (Cat 1: 17 cores), P_2 (Cat 2: 15 profiles),
-           and P_3 (Cat 3: 10 accelerators, both raw Ops/cyc and 64-bit-normalized Ops/cyc).
+           and P_3 (Cat 3: 9 hardware-backed accelerators, raw Ops/cyc, excluding ISA-projected IME Tile).
 - Eq. (3)-(4): Ibex CPI-to-cycle scaling and CoreMark/MHz formula residuals across
                benchmarks/core/aggregated_results.json.
 - Eq. (5)-(6): Category 2 41-run audit (head-to-head CVA6 vs. Rocket-Chip across 9
@@ -137,36 +137,25 @@ def main() -> None:
         ("VeeR EH2 SMT", 88.0, get_cm("veer_eh2", "default")),
     ]
     cat2_pts = [
-        ("Rocket Std", 135, 485.4), ("OpenC906", 138, 468.2), ("NutShell", 142, 452.1),
-        ("BlackParrot Uni", 142, 425.0), ("CVA6 Std", 148, 442.8), ("SHAKTI C-Class", 152, 438.4),
-        ("Rocket Max 32K", 158, 512.0), ("OpenPiton+CVA6", 160, 428.5), ("CVA6 HP Node", 162, 468.2),
-        ("BlackParrot Dual", 165, 412.6), ("BlackParrot Quad", 170, 398.0), ("SmallBOOM", 245, 595.0),
-        ("SonicBOOM", 420, 782.5), ("OpenC910", 550, 820.4), ("XiangShan", 680, 845.6),
+        ("Rocket Std", 1450, 485.4), ("OpenC906", 1780, 468.2), ("NutShell", 1650, 452.1),
+        ("BlackParrot Uni", 2200, 425.0), ("CVA6 Std", 1920, 442.8), ("SHAKTI C-Class", 2040, 438.4),
+        ("Rocket Max 32K", 1800, 512.0), ("OpenPiton+CVA6", 2300, 428.5), ("CVA6 HP Node", 2150, 496.5),
+        ("BlackParrot Dual", 2400, 412.6), ("BlackParrot Quad", 2600, 398.0), ("SmallBOOM", 2450, 595.0),
+        ("SonicBOOM", 3400, 782.5), ("OpenC910", 7300, 820.4), ("XiangShan", 10000, 845.6),
     ]
-    # Cat 3 consistent areas: CV32E40P XPULP=35 kGE, Spatz 2-PE cluster vector units=84 kGE (2x42 kGE)
+    # Cat 3 Option 2 unit areas (incl. local VRF/SPM, excl. shared L2/L3):
+    # CV32E40P XPULP=35, Spatz 2-PE=394 (2x197), Gemmini=858, Hwacha~1200, Vortex~1650, Ara 4L=2290, AraXL 8L=3900
+    # Excludes ISA/analytical IME Tile reference from hardware Pareto frontier P_3
     cat3_raw = [
         ("CV32E40P XPULP", 35.0, 0.181), ("XLS HLS", 45.0, 3.97), ("Vicuna", 48.0, 6.46),
-        ("Spatz 2-PE (FP32)", 84.0, 31.13), ("Ara 4L", 220.0, 7.87), ("IME Tile", 310.0, 128.0),
-        ("AraXL 8L", 340.0, 7.82), ("Hwacha", 410.0, 14.80), ("Gemmini", 580.0, 450.80),
+        ("Spatz 2-PE (FP32)", 394.0, 31.13), ("Ara 4L", 2290.0, 7.87),
+        ("AraXL 8L", 3900.0, 2.47), ("Hwacha", 1200.0, 14.80), ("Gemmini", 858.0, 450.80),
         ("Vortex", 1650.0, 15.12),
     ]
-    # 64-bit-equivalent Ops/cyc (FP64/1, FP32/2, INT32/2, INT8/8)
-    cat3_norm64 = [
-        ("CV32E40P XPULP", 35.0, round(0.181 / 2.0, 4)),
-        ("XLS HLS", 45.0, round(3.97 / 2.0, 4)),
-        ("Vicuna", 48.0, round(6.46 / 8.0, 4)),
-        ("Spatz 2-PE (FP64)", 84.0, 15.64),
-        ("Ara 4L", 220.0, 7.87),
-        ("IME Tile", 310.0, round(128.0 / 8.0, 4)),
-        ("AraXL 8L", 340.0, 7.82),
-        ("Hwacha", 410.0, round(14.80 / 2.0, 4)),
-        ("Gemmini", 580.0, round(450.80 / 8.0, 4)),
-        ("Vortex", 1650.0, round(15.12 / 2.0, 4)),
-    ]
+    cat3_isa_projected_reference = [("IME Tile", 310.0, 128.0)]
     p1 = pareto_set(cat1_pts)
     p2 = pareto_set(cat2_pts)
     p3_raw = pareto_set(cat3_raw)
-    p3_norm64 = pareto_set(cat3_norm64)
 
     # 2. Eq. (3)-(4) CoreMark/MHz exactness + Ibex CPI-to-cycle validation
     cm_exact = 0
@@ -184,6 +173,11 @@ def main() -> None:
                 cm_exact += 1
                 cm_max_err = max(cm_max_err, err_pct)
             else:
+                note = (
+                    "bit-serial 32x cycle factor between timer ticks and physical SERV clocks"
+                    if (r.get("core") == "serv" or m.get("bit_serial_cycle_factor"))
+                    else "iterations field reflects full suite parameter rather than single-run cycle window"
+                )
                 cm_anomalies.append({
                     "core": r.get("core"),
                     "config": r.get("config"),
@@ -191,7 +185,7 @@ def main() -> None:
                     "iterations": m["iterations"],
                     "total_cycles": m["total_cycles"],
                     "formula_cm_mhz": round(calc, 4),
-                    "note": "iterations field reflects full suite parameter rather than single-run cycle window",
+                    "note": note,
                 })
         if r.get("core") == "ibex" and r.get("workload") == "dhrystone" and m.get("cpi") and m.get("total_cycles"):
             ibex_dhry[r.get("config")] = {"cpi": m["cpi"], "cycles": m["total_cycles"]}
@@ -416,6 +410,8 @@ def main() -> None:
             "tier_evaluated_targets": sum(len(v) for v in tier_sets.values()),
             "per_tier_counts": {k: len(v) for k, v in tier_sets.items()},
             "distinct_repositories": len(distinct_repos),
+            "distinct_architectures": len(distinct_repos) - (1 if {"cva5", "taiga"}.issubset(distinct_repos) else 0),
+            "aliased_architectures": {"taiga": "cva5"} if {"cva5", "taiga"}.issubset(distinct_repos) else {},
             "cross_tier_repositories": cross_tier_repos,
         },
         "eq2_pareto_sets": {
@@ -425,8 +421,7 @@ def main() -> None:
             "cat2_count": f"{len(p2)}/{len(cat2_pts)}",
             "cat3_raw_pareto_optimal": p3_raw,
             "cat3_raw_count": f"{len(p3_raw)}/{len(cat3_raw)}",
-            "cat3_64b_norm_pareto_optimal": p3_norm64,
-            "cat3_64b_norm_count": f"{len(p3_norm64)}/{len(cat3_norm64)}",
+            "cat3_isa_projected_reference_excluded": [n for n, _, _ in cat3_isa_projected_reference],
         },
         "eq3_eq4_scalar_validation": {
             "coremark_exact_matches": cm_exact,
@@ -436,7 +431,7 @@ def main() -> None:
             "ibex_dhrystone_cpi_scaling": ibex_cpi_check,
         },
         "eq1_area_normalization_audit": {
-            "formula": "A_kGE = A_cell(tau) / (1e3 * A_NAND2(tau))",
+            "formula": "A_kGE = A_unit(tau) / (1e3 * A_NAND2(tau))",
             "reference_nodes_nm": [130, 65, 28, 22, 16, 12],
             "reference_nand2_um2": {
                 "IHP_130nm": 5.44,
@@ -446,7 +441,7 @@ def main() -> None:
                 "TSMC_16nm": 0.17,
                 "GF_12LP": 0.11,
             },
-            "cross_tier_area_span_kge": {"min": 2.1, "max": 1650.0, "dynamic_range_x": round(1650.0 / 2.1, 1)},
+            "cross_tier_area_span_kge": {"min": 2.1, "max": 10000.0, "dynamic_range_x": round(10000.0 / 2.1, 1)},
         },
         "eq5_eq6_app_validation": {
             "archived_app_runs": len(app_doc["results"]),
@@ -500,12 +495,10 @@ def main() -> None:
             "ibex_small_to_opentitan_area_delta_pct": round((26.5 - 18.5) / 18.5 * 100.0, 2),
             "ibex_maxperf_to_dynbp_cm_gain_pct": round((get_cm("ibex", "experimental-branch-predictor") - get_cm("ibex", "maxperf")) / get_cm("ibex", "maxperf") * 100.0, 2),
             "ibex_opentitan_to_dynbp_cm_gain_pct": round((get_cm("ibex", "experimental-branch-predictor") - get_cm("ibex", "opentitan")) / get_cm("ibex", "opentitan") * 100.0, 2),
-            "rocket_to_sonicboom_area_ratio": round(420.0 / 135.0, 2),
-            "rocket_to_xiangshan_area_ratio": round(680.0 / 135.0, 2),
+            "rocket_to_sonicboom_area_ratio": round(3400.0 / 1450.0, 2),
+            "rocket_to_xiangshan_area_ratio": round(10000.0 / 1450.0, 2),
             "rocket_to_xiangshan_memcpy_ratio": round(845.6 / 485.4, 3),
             "vcu118_rocket_over_sonicboom_fmax_ratio": round(198.0 / 88.0, 2),
-            "gemmini_over_ara_raw_ratio": round(450.80 / 7.8734, 2),
-            "gemmini_over_ara_width_norm_ratio": round(450.80 / 7.8734 / 8.0, 2),
             "ara_rho_host_sweep_reduction_ratio": round(ara_sweep[0]["inferred_rho_host"] / ara_sweep[-1]["inferred_rho_host"], 1) if len(ara_sweep) >= 2 else 0.0,
             "dma_over_core_bw_ratio": round(b_dma / b_core, 2),
             "amo_over_fractalsync_432c_speedup": round(amo_cyc[-1] / tree_cyc[-1], 2),

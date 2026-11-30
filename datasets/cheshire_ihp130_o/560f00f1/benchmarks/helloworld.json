@@ -1,6 +1,6 @@
 {
   "schema": "score.benchmark_results.v1",
-  "evidence_class": "score_measured",
+  "evidence_class": "literature_reported",
   "core": "cheshire-ihp130-o",
   "soc": "cheshire-ihp130-o",
   "upstream_commit": "560f00f1",
@@ -24,7 +24,8 @@
     "process": "IHP SG13G2 (130nm BiCMOS)",
     "validation": "UART Output Match (Verified)",
     "status": "passed",
-    "exit_code": 0
+    "exit_code": 0,
+    "simulator": "literature_reported"
   },
   "status": "passed",
   "run_at_utc": "2026-11-17T00:49:02Z"

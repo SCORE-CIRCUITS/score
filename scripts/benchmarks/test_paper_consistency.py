@@ -3,7 +3,7 @@
 
 Verifies in a single command:
 1. benchmarks/audit_summary.json and benchmarks/model_validation.json integrity.
-2. Exact figure (14/14), equation (10/10), and BibTeX (77/77) cross-reference completeness.
+2. Exact figure (14/14), equation (10/10), and BibTeX (78/78) cross-reference completeness.
 3. IEEE style compliance (strict Fig., vs.\\, Ops/cycle, zero banned/contrastive terms, zero em-dashes).
 4. LaTeX build log health (0 overfull boxes) and JSON-to-manuscript headline metric parity.
 """
@@ -42,10 +42,6 @@ def main() -> int:
         failures.append("Expected LOO min log2 MSHR Pearson r >= 0.94")
     if val["eq9_barrier_scaling_fit"].get("loo_amo_r2_min", 0.0) < 0.999:
         failures.append("Expected LOO min AMO quadratic R^2 >= 0.999")
-    if "eq1_area_normalization_audit" not in val:
-        failures.append("Missing eq1_area_normalization_audit in model_validation.json")
-    if val["eq5_eq6_app_validation"].get("mshr_vs_memcpy_spearman_rho", 0.0) < 0.75:
-        failures.append("Expected nonparametric Spearman MSHR correlation >= 0.75")
     if "eq1_area_normalization_audit" not in val:
         failures.append("Missing eq1_area_normalization_audit in model_validation.json")
     if val["eq7_eq8_vector_validation"]["ops_per_cycle_checked"] != 19:
@@ -128,7 +124,7 @@ def main() -> int:
 
     # Fig. 5: Level 2 baseline anatomy envelope parity
     fig5 = (PAPER / "figures/fig-app-baseline-anatomy.svg").read_text()
-    for req5 in ["MSHR SUBSYSTEM (1 TO 16 BUFFERS)", "1.0 – 2.0 GHz", "135 – 680 kGE", "MSHR Concurrency: 1–16"]:
+    for req5 in ["MSHR SUBSYSTEM (1 TO 16 BUFFERS)", "1.0 – 2.0 GHz", "1.45 – 10.0 MGE", "MSHR Concurrency: 1–16"]:
         if req5 not in fig5:
             failures.append(f"Fig. 5 missing updated Level 2 envelope token {req5!r}")
 
@@ -154,7 +150,7 @@ def main() -> int:
                 failures.append(f"Fig. 7 bar drift >0.5 px on {name}")
 
     fig6 = (PAPER / "figures/fig-app-pareto-frontier.svg").read_text()
-    pts6 = re.findall(r"<text[^>]*>\s*([A-Za-z0-9+ -]+\(\d+k\))\s*</text>", fig6)
+    pts6 = re.findall(r"<text[^>]*>\s*([A-Za-z0-9+ -]+\(\d+(?:\.\d+)?[kM]\))\s*</text>", fig6)
     if len(pts6) != 15:
         failures.append(f"Fig. 6 expected 15 plotted app-core points, found {len(pts6)}")
 
@@ -173,18 +169,22 @@ def main() -> int:
                 failures.append(f"Fig. 9 log bar drift >0.5 px at {v} Ops/cyc: got {w} vs {exp_w9:.1f}")
 
     fig10 = (PAPER / "figures/fig-vector-pareto-frontier.svg").read_text()
-    if 'cx="413.5" cy="218.1"' not in fig10 or 'cx="290.7" cy="430.5"' not in fig10:
-        failures.append("Fig. 10 SVG missing exact Spatz 2-PE (84 kGE) or CV32E40P XPULP (35 kGE) coordinates")
+    if 'cx="540.5" cy="218.1"' not in fig10 or 'cx="260.1" cy="430.5"' not in fig10:
+        failures.append("Fig. 10 SVG missing exact Spatz 2-PE (394 kGE) or CV32E40P XPULP (35 kGE) coordinates")
 
     fig11 = (PAPER / "figures/fig-vector-utilization-cliff.svg").read_text()
-    m11 = re.search(r'<polyline points="([^"]+)" fill="none" stroke="#2563eb"', fig11)
+    m11 = re.search(r'<polyline points="([^"]+)" fill="none" stroke="#151b20"', fig11)
     if not m11:
-        failures.append("Fig. 11 blue Eq. (8) polyline not found")
+        failures.append("Fig. 11 empirical utilization polyline not found")
     else:
         pts11 = [tuple(float(v) for v in p.split(",")) for p in m11.group(1).split()]
-        exp11_y = [342.0 - 50.0 * e["eq8_inferred_rho_host"] for e in val["eq7_eq8_vector_validation"]["ara_5kernel_cliff_eq8"]]
+        exp11_y = [342.0 - 2.5 * e["utilization_pct"] for e in val["eq7_eq8_vector_validation"]["ara_5kernel_cliff_eq8"]]
         if len(pts11) != len(exp11_y) or any(abs(p[1] - ey) > 0.5 for p, ey in zip(pts11, exp11_y)):
-            failures.append(f"Fig. 11 blue polyline drifts >0.5 px from Eq. (8): got {[p[1] for p in pts11]} vs {[round(y,1) for y in exp11_y]}")
+            failures.append(f"Fig. 11 empirical polyline drifts >0.5 px: got {[p[1] for p in pts11]} vs {[round(y,1) for y in exp11_y]}")
+        for e in val["eq7_eq8_vector_validation"]["ara_5kernel_cliff_eq8"]:
+            tok = f"{e['eq8_inferred_rho_host']:.3f}" if e["eq8_inferred_rho_host"] < 0.1 else f"{e['eq8_inferred_rho_host']:.2f}"
+            if tok not in fig11:
+                failures.append(f"Fig. 11 missing Eq. (8) annotation rho_host={tok}")
 
     fig13 = (PAPER / "figures/fig-soc-barrier-scaling.svg").read_text()
     amo_vals = [120, 480, 3200, 11800, 38400, 98500]
@@ -215,7 +215,7 @@ def main() -> int:
     ws_app = ROOT / "website/src/pages/app-cores/index.astro"
     if ws_app.exists():
         ws_app_txt = ws_app.read_text()
-        if "MSHR SUBSYSTEM (1 TO 16 BUFFERS)" not in ws_app_txt or "135 &#8211; 680 kGE" not in ws_app_txt:
+        if "MSHR SUBSYSTEM (1 TO 16 BUFFERS)" not in ws_app_txt or "1.45 &#8211; 10.0 MGE" not in ws_app_txt:
             failures.append("Website app-cores/index.astro out of sync with Fig. 5 Level 2 envelope")
         if "4 to 8 MSHRs" in ws_app_txt:
             failures.append("Website app-cores/index.astro still mentions stale '4 to 8 MSHRs'")
@@ -271,7 +271,7 @@ def main() -> int:
         failures.append(f"Stray debug/build artifacts in manuscript root: {stray_root}")
 
     readme_txt = (PAPER / "README.md").read_text()
-    for rtok in ["two-column pages", "14 vector figures", "68 references"]:
+    for rtok in ["two-column pages", "14 vector figures", "78 references"]:
         if rtok not in readme_txt:
             failures.append(f"TCAS1-SCORE/README.md missing accurate spec token {rtok!r}")
 

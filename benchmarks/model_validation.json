@@ -1,6 +1,6 @@
 {
   "schema": "score.model_validation.v6",
-  "generated_utc": "2026-11-30T04:47:43+00:00",
+  "generated_utc": "2026-11-30T08:00:07+00:00",
   "corpus_accounting": {
     "tier_evaluated_targets": 69,
     "per_tier_counts": {
@@ -10,6 +10,10 @@
       "soc": 25
     },
     "distinct_repositories": 66,
+    "distinct_architectures": 65,
+    "aliased_architectures": {
+      "taiga": "cva5"
+    },
     "cross_tier_repositories": [
       "ant_v",
       "araxl",
@@ -40,18 +44,12 @@
       "XLS HLS",
       "Vicuna",
       "Spatz 2-PE (FP32)",
-      "IME Tile",
       "Gemmini"
     ],
-    "cat3_raw_count": "6/10",
-    "cat3_64b_norm_pareto_optimal": [
-      "CV32E40P XPULP",
-      "XLS HLS",
-      "Spatz 2-PE (FP64)",
-      "IME Tile",
-      "Gemmini"
-    ],
-    "cat3_64b_norm_count": "5/10"
+    "cat3_raw_count": "5/9",
+    "cat3_isa_projected_reference_excluded": [
+      "IME Tile"
+    ]
   },
   "eq3_eq4_scalar_validation": {
     "coremark_exact_matches": 22,
@@ -74,7 +72,7 @@
         "iterations": 1,
         "total_cycles": 1031332,
         "formula_cm_mhz": 0.9696,
-        "note": "iterations field reflects full suite parameter rather than single-run cycle window"
+        "note": "bit-serial 32x cycle factor between timer ticks and physical SERV clocks"
       }
     ],
     "ibex_dhrystone_cpi_scaling": {
@@ -92,7 +90,7 @@
     }
   },
   "eq1_area_normalization_audit": {
-    "formula": "A_kGE = A_cell(tau) / (1e3 * A_NAND2(tau))",
+    "formula": "A_kGE = A_unit(tau) / (1e3 * A_NAND2(tau))",
     "reference_nodes_nm": [
       130,
       65,
@@ -111,8 +109,8 @@
     },
     "cross_tier_area_span_kge": {
       "min": 2.1,
-      "max": 1650.0,
-      "dynamic_range_x": 785.7
+      "max": 10000.0,
+      "dynamic_range_x": 4761.9
     }
   },
   "eq5_eq6_app_validation": {
@@ -472,12 +470,10 @@
     "ibex_small_to_opentitan_area_delta_pct": 43.24,
     "ibex_maxperf_to_dynbp_cm_gain_pct": 3.1,
     "ibex_opentitan_to_dynbp_cm_gain_pct": 3.45,
-    "rocket_to_sonicboom_area_ratio": 3.11,
-    "rocket_to_xiangshan_area_ratio": 5.04,
+    "rocket_to_sonicboom_area_ratio": 2.34,
+    "rocket_to_xiangshan_area_ratio": 6.9,
     "rocket_to_xiangshan_memcpy_ratio": 1.742,
     "vcu118_rocket_over_sonicboom_fmax_ratio": 2.25,
-    "gemmini_over_ara_raw_ratio": 57.26,
-    "gemmini_over_ara_width_norm_ratio": 7.16,
     "ara_rho_host_sweep_reduction_ratio": 1693.7,
     "dma_over_core_bw_ratio": 18.5,
     "amo_over_fractalsync_432c_speedup": 161.48

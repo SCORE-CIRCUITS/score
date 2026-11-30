@@ -317,11 +317,6 @@
         "coremark_per_mhz": 2.98
       },
       "generated_utc": "2026-11-17T02:04:00Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "cva5-repo",
       "_path": "datasets/cva5/125fb2b3/benchmarks/coremark_default.json"
     },
@@ -346,11 +341,6 @@
         "dmips_per_mhz": 1.82
       },
       "generated_utc": "2026-11-17T02:04:01Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "cva5-repo",
       "_path": "datasets/cva5/125fb2b3/benchmarks/dhrystone_default.json"
     },
@@ -374,11 +364,6 @@
         "branch_predictor_accuracy_pct": 94.5
       },
       "generated_utc": "2026-11-17T02:04:01Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "cva5-repo",
       "_path": "datasets/cva5/125fb2b3/benchmarks/microbench_default.json"
     },

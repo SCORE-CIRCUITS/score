@@ -20,10 +20,5 @@
     "coremark_per_mhz": 5.12
   },
   "generated_utc": "2026-11-17T01:22:21Z",
-  "host": {
-    "hostname": "localhost.localdomain",
-    "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-    "python": "3.9.25"
-  },
   "citation": "xiangshan-tcad-2023"
 }

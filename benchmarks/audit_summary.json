@@ -1,6 +1,6 @@
 {
   "schema": "score.benchmark_audit.v1",
-  "generated_utc": "2026-11-30T04:47:43+00:00",
+  "generated_utc": "2026-11-30T07:41:37+00:00",
   "tiers": {
     "core": {
       "archived_runs": 53,
@@ -55,13 +55,13 @@
       "unique_profiles": 58,
       "targets": 25,
       "evidence_class": {
-        "score_measured": 69,
-        "literature_reported": 3
+        "score_measured": 68,
+        "literature_reported": 4
       },
       "simulators": {
         "verilator": 48,
-        "literature_reported": 1,
-        "verilator-5.022": 19,
+        "literature_reported": 2,
+        "verilator-5.022": 18,
         "hero-qemu-pcie-cosim": 1,
         "migen-sim": 1,
         "verilator-chiplet-cosim": 1,
@@ -74,11 +74,18 @@
     "unique_profiles": 190,
     "unique_files": 201,
     "cross_tier_duplicate_files": 13,
-    "score_measured_runs": 178,
-    "literature_reported_runs": 36,
+    "distinct_repositories": 66,
+    "distinct_architectures": 65,
+    "aliased_architectures": {
+      "taiga": "cva5"
+    },
+    "score_measured_runs": 177,
+    "literature_reported_runs": 22,
+    "literature_calibrated_runs": 15,
+    "literature_total_runs": 37,
     "simulators": {
       "verilator": 143,
-      "literature_reported": 30,
+      "literature_reported": 31,
       "icarus": 4,
       "cxxrtl": 2,
       "ghdl": 3,
@@ -87,7 +94,7 @@
       "chisel-emulator": 1,
       "spike-sme": 1,
       "vlsim": 2,
-      "verilator-5.022": 19,
+      "verilator-5.022": 18,
       "hero-qemu-pcie-cosim": 1,
       "migen-sim": 1,
       "verilator-chiplet-cosim": 1,

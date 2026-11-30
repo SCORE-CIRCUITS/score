@@ -13,8 +13,8 @@
     "configuration": "c906fd_sv39",
     "total_simulation_cycles": 2736,
     "benchmark_cycles": 2736,
-    "instructions_retired": 2134,
-    "ipc": 0.78,
+    "instructions_retired": null,
+    "ipc": null,
     "wall_clock_seconds": 647.385
   },
   "generated_utc": "2026-11-16T21:38:50Z",
@@ -22,8 +22,5 @@
     "hostname": "localhost.localdomain",
     "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
     "python": "3.9.25"
-  },
-  "tool_versions": {
-    "verilator": "unknown"
   }
 }

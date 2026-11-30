@@ -55,11 +55,6 @@
         "coremark_per_mhz": 3.92
       },
       "generated_utc": "2026-11-17T01:22:00Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations",
       "_path": "datasets/boom/ba03175e/benchmarks/coremark_default.json"
     },
@@ -84,11 +79,6 @@
         "dmips_per_mhz": 2.15
       },
       "generated_utc": "2026-11-17T01:22:00Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations",
       "_path": "datasets/boom/ba03175e/benchmarks/dhrystone_default.json"
     },
@@ -113,11 +103,6 @@
         "memcpy_throughput_mb_s": 782.5
       },
       "generated_utc": "2026-11-17T01:22:01Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations",
       "_path": "datasets/boom/ba03175e/benchmarks/microbench_default.json"
     },
@@ -136,8 +121,8 @@
         "configuration": "c906fd_sv39",
         "total_simulation_cycles": 2736,
         "benchmark_cycles": 2736,
-        "instructions_retired": 2134,
-        "ipc": 0.78,
+        "instructions_retired": null,
+        "ipc": null,
         "wall_clock_seconds": 647.385
       },
       "generated_utc": "2026-11-16T21:38:50Z",
@@ -145,9 +130,6 @@
         "hostname": "localhost.localdomain",
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
-      },
-      "tool_versions": {
-        "verilator": "unknown"
       },
       "_path": "datasets/c906/b0c06eb1/benchmarks/csr_default.json"
     },
@@ -166,8 +148,8 @@
         "configuration": "c906fd_sv39",
         "total_simulation_cycles": 3716,
         "benchmark_cycles": 3716,
-        "instructions_retired": 2898,
-        "ipc": 0.78,
+        "instructions_retired": null,
+        "ipc": null,
         "wall_clock_seconds": 775.603
       },
       "generated_utc": "2026-11-17T00:24:29Z",
@@ -175,9 +157,6 @@
         "hostname": "localhost.localdomain",
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
-      },
-      "tool_versions": {
-        "verilator": "unknown"
       },
       "_path": "datasets/c906/b0c06eb1/benchmarks/interrupt_default.json"
     },
@@ -226,8 +205,8 @@
         "configuration": "c910_12stage_ooo",
         "total_simulation_cycles": 8646,
         "benchmark_cycles": 8646,
-        "instructions_retired": 9683,
-        "ipc": 1.1199,
+        "instructions_retired": null,
+        "ipc": null,
         "wall_clock_seconds": 1428.42
       },
       "generated_utc": "2026-11-16T21:21:59Z",
@@ -235,9 +214,6 @@
         "hostname": "localhost.localdomain",
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
-      },
-      "tool_versions": {
-        "verilator": "unknown"
       },
       "_path": "datasets/c910/b91c9091/benchmarks/hello_world_default.json"
     },
@@ -679,16 +655,11 @@
         "configuration": "nutshell_inorder_sim",
         "total_simulation_cycles": 1000000,
         "benchmark_cycles": 1000000,
-        "instructions_retired": 750000,
-        "ipc": 0.75,
-        "branch_predictor_accuracy_pct": 0.0
+        "instructions_retired": null,
+        "ipc": null,
+        "branch_predictor_accuracy_pct": null
       },
       "generated_utc": "2026-11-17T00:16:35Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "nutshell-readme",
       "_path": "datasets/nutshell/aa012afa/benchmarks/linux_boot_default.json"
     },
@@ -712,11 +683,6 @@
         "branch_predictor_accuracy_pct": 95.45
       },
       "generated_utc": "2026-11-16T23:53:26Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "nutshell-readme",
       "_path": "datasets/nutshell/aa012afa/benchmarks/microbench_default.json"
     },
@@ -1094,11 +1060,6 @@
         "coremark_per_mhz": 2.85
       },
       "generated_utc": "2026-11-17T02:04:29Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations",
       "_path": "datasets/shakti/f5277531/benchmarks/coremark_default.json"
     },
@@ -1123,11 +1084,6 @@
         "dmips_per_mhz": 1.72
       },
       "generated_utc": "2026-11-17T02:04:29Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations",
       "_path": "datasets/shakti/f5277531/benchmarks/dhrystone_default.json"
     },
@@ -1152,11 +1108,6 @@
         "memcpy_throughput_mb_s": 438.4
       },
       "generated_utc": "2026-11-17T02:04:29Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations",
       "_path": "datasets/shakti/f5277531/benchmarks/microbench_default.json"
     },
@@ -1182,11 +1133,6 @@
         "coremark_per_mhz": 5.12
       },
       "generated_utc": "2026-11-17T01:22:21Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "xiangshan-tcad-2023",
       "_path": "datasets/xiangshan/36144861/benchmarks/coremark_default.json"
     },
@@ -1211,11 +1157,6 @@
         "dmips_per_mhz": 2.85
       },
       "generated_utc": "2026-11-17T01:22:21Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "xiangshan-tcad-2023",
       "_path": "datasets/xiangshan/36144861/benchmarks/dhrystone_default.json"
     },
@@ -1239,11 +1180,6 @@
         "branch_predictor_accuracy_pct": 98.1
       },
       "generated_utc": "2026-11-17T01:22:21Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "xiangshan-tcad-2023",
       "_path": "datasets/xiangshan/36144861/benchmarks/linux_boot_default.json"
     },
@@ -1268,11 +1204,6 @@
         "memcpy_throughput_mb_s": 845.6
       },
       "generated_utc": "2026-11-17T01:22:21Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
       "citation": "xiangshan-tcad-2023",
       "_path": "datasets/xiangshan/36144861/benchmarks/microbench_default.json"
     }

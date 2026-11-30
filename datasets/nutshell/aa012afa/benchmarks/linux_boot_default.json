@@ -13,15 +13,10 @@
     "configuration": "nutshell_inorder_sim",
     "total_simulation_cycles": 1000000,
     "benchmark_cycles": 1000000,
-    "instructions_retired": 750000,
-    "ipc": 0.75,
-    "branch_predictor_accuracy_pct": 0.0
+    "instructions_retired": null,
+    "ipc": null,
+    "branch_predictor_accuracy_pct": null
   },
   "generated_utc": "2026-11-17T00:16:35Z",
-  "host": {
-    "hostname": "localhost.localdomain",
-    "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-    "python": "3.9.25"
-  },
   "citation": "nutshell-readme"
 }

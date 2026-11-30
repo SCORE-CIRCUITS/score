@@ -52,7 +52,9 @@ def audit() -> tuple[dict, int]:
     total_runs = 0
     total_unique = 0
     total_measured = 0
-    total_lit = 0
+    total_lit_reported = 0
+    total_lit_calibrated = 0
+    all_targets: set[str] = set()
     all_sims: Counter[str] = Counter()
     seen_paths: dict[str, list[str]] = {}
 
@@ -135,16 +137,24 @@ def audit() -> tuple[dict, int]:
         total_runs += len(rows)
         total_unique += len(seen)
         total_measured += ev_counts.get("score_measured", 0)
-        total_lit += ev_counts.get("literature_reported", 0) + ev_counts.get("literature_calibrated", 0)
+        total_lit_reported += ev_counts.get("literature_reported", 0)
+        total_lit_calibrated += ev_counts.get("literature_calibrated", 0)
+        all_targets.update(targets)
 
     cross_tier_dups = {p: locs for p, locs in sorted(seen_paths.items()) if len(locs) > 1}
+    aliased = {"taiga": "cva5"} if {"cva5", "taiga"}.issubset(all_targets) else {}
     summary["totals"] = {
         "archived_runs": total_runs,
         "unique_profiles": total_unique,
         "unique_files": len(seen_paths),
         "cross_tier_duplicate_files": len(cross_tier_dups),
+        "distinct_repositories": len(all_targets),
+        "distinct_architectures": len(all_targets) - len(aliased),
+        "aliased_architectures": aliased,
         "score_measured_runs": total_measured,
-        "literature_reported_runs": total_lit,
+        "literature_reported_runs": total_lit_reported,
+        "literature_calibrated_runs": total_lit_calibrated,
+        "literature_total_runs": total_lit_reported + total_lit_calibrated,
         "simulators": dict(all_sims),
         "schema_issue_count": len(summary["schema_issues"]),
         "cross_commit_bit_exact_matches": sum(
@@ -166,7 +176,8 @@ def main() -> None:
         f"SCORE Benchmark Audit: {t['archived_runs']} archived runs "
         f"({t['unique_profiles']} unique profiles) | "
         f"score_measured={t['score_measured_runs']}, "
-        f"literature_reported={t['literature_reported_runs']} | "
+        f"literature_reported={t['literature_reported_runs']}, "
+        f"literature_calibrated={t['literature_calibrated_runs']} | "
         f"cross_commit_exact={t['cross_commit_bit_exact_matches']}/{t['cross_commit_total_pairs']} | "
         f"schema_issues={n_issues}"
     )
