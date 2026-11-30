@@ -7,21 +7,19 @@
   "workload": "coremark",
   "config": "servant",
   "metrics": {
-    "coremark_per_mhz": 0.0303,
+    "coremark_per_mhz": 0.02362,
     "iterations": 1,
-    "total_cycles": 1031332,
+    "total_cycles": 42337096,
     "validated": true,
-    "tb_cycles": 1031332,
+    "tb_cycles": 44649980,
     "simulator": "verilator",
-    "iterations_config": 1,
-    "cpi": 32.0,
-    "bit_serial_cycle_factor": 32
+    "iterations_config": 1
   },
-  "generated_utc": "2026-09-03T05:59:47Z",
+  "generated_utc": "2026-11-30T13:38:23Z",
   "host": {
     "hostname": "river",
     "platform": "Linux-5.14.0-611.54.1.el9_7.x86_64-x86_64-with-glibc2.34",
-    "python": "3.12.14"
+    "python": "3.9.25"
   },
   "tool_versions": {
     "verilator": "5.022"

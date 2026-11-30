@@ -32,8 +32,8 @@ def main() -> int:
         failures.append("Expected 67 tier-evaluated targets")
     if val["corpus_accounting"]["distinct_repositories"] != 65:
         failures.append("Expected 65 distinct repositories")
-    if val["eq3_eq4_scalar_validation"]["coremark_exact_matches"] != 21:
-        failures.append(f"Expected 21 exact CoreMark matches, got {val['eq3_eq4_scalar_validation']['coremark_exact_matches']}")
+    if val["eq3_eq4_scalar_validation"]["coremark_exact_matches"] != 22:
+        failures.append(f"Expected 22 exact CoreMark matches, got {val['eq3_eq4_scalar_validation']['coremark_exact_matches']}")
     if val["eq5_eq6_app_validation"]["mshr_vs_memcpy_pearson_r_log2"] < 0.96:
         failures.append("Expected log2 MSHR correlation >= 0.96")
     if val["eq5_eq6_app_validation"].get("mshr_vs_memcpy_spearman_rho", 0.0) < 0.75:

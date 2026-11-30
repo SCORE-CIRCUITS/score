@@ -185,11 +185,6 @@ def main() -> None:
                 cm_exact += 1
                 cm_max_err = max(cm_max_err, err_pct)
             else:
-                note = (
-                    "bit-serial 32x cycle factor between timer ticks and physical SERV clocks"
-                    if (r.get("core") == "serv" or m.get("bit_serial_cycle_factor"))
-                    else "iterations field reflects full suite parameter rather than single-run cycle window"
-                )
                 cm_anomalies.append({
                     "core": r.get("core"),
                     "config": r.get("config"),
@@ -197,7 +192,7 @@ def main() -> None:
                     "iterations": m["iterations"],
                     "total_cycles": m["total_cycles"],
                     "formula_cm_mhz": round(calc, 4),
-                    "note": note,
+                    "note": "iterations field reflects full suite parameter rather than single-run cycle window",
                 })
         if r.get("core") == "ibex" and r.get("workload") == "dhrystone" and m.get("cpi") and m.get("total_cycles"):
             ibex_dhry[r.get("config")] = {"cpi": m["cpi"], "cycles": m["total_cycles"]}

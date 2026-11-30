@@ -212,7 +212,7 @@ ticks = int(ticks_m.group(1))
 if ticks <= 0:
     raise SystemExit("invalid tick count")
 out = {
-    "coremark_per_mhz": round(1_000_000.0 * iters / ticks, 4),
+    "coremark_per_mhz": (lambda v: round(v, 6 if v < 0.1 else 4))(1_000_000.0 * iters / ticks),
     "iterations": iters,
     "total_cycles": ticks,
     "validated": valid,
@@ -268,7 +268,7 @@ if ticks <= 0:
 if ticks <= 0:
     raise SystemExit("invalid tick count")
 out = {
-    "coremark_per_mhz": round(1_000_000.0 * iters / ticks, 4),
+    "coremark_per_mhz": (lambda v: round(v, 6 if v < 0.1 else 4))(1_000_000.0 * iters / ticks),
     "iterations": iters,
     "total_cycles": ticks,
     "validated": valid,

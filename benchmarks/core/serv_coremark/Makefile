@@ -5,7 +5,7 @@ ITERATIONS ?= 1
 CC = $(TOOLCHAIN_PREFIX)gcc
 OBJCOPY = $(TOOLCHAIN_PREFIX)objcopy
 
-CFLAGS = -march=rv32i_zicsr -mabi=ilp32 -O3 -ffreestanding -nostdlib
+CFLAGS = -march=rv32i_zicsr -mabi=ilp32 -O3 -ffreestanding -nostdlib -fno-tree-loop-distribute-patterns
 CFLAGS += -DPERFORMANCE_RUN=1 -DITERATIONS=$(ITERATIONS) -DMULTITHREAD=1
 CFLAGS += -I. -I$(COREMARK_DIST) -Wno-implicit-function-declaration
 
@@ -15,7 +15,7 @@ COREMARK_SRCS = $(COREMARK_DIST)/core_list_join.c \
                 $(COREMARK_DIST)/core_state.c \
                 $(COREMARK_DIST)/core_util.c
 
-PORT_SRCS = core_portme.c ee_printf.c
+PORT_SRCS = core_portme.c ee_printf.c softmath.c
 ASM_SRCS = start.S
 
 OBJS = $(ASM_SRCS:.S=.o) $(PORT_SRCS:.c=.o) $(notdir $(COREMARK_SRCS:.c=.o))
@@ -35,7 +35,7 @@ coremark.bin: coremark.elf
 	$(OBJCOPY) -O binary $< $@
 
 coremark.elf: $(OBJS) sections.lds
-	$(CC) $(CFLAGS) -Wl,-Bstatic,-T,sections.lds,-Map,coremark.map,--strip-debug -o $@ $(OBJS) -lgcc
+	$(CC) $(CFLAGS) -Wl,-Bstatic,-T,sections.lds,-Map,coremark.map,--strip-debug -o $@ $(OBJS)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@

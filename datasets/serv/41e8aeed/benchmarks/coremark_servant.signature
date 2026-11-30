@@ -1,8 +1,15 @@
-go
-init
-iters 1
-list
-done
-CoreMark Size    : 200
-Total ticks      : 0
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 42337096
+Total time (secs): 0
+ERROR! Must execute for at least 10 secs for a valid result!
 Iterations       : 1
+Compiler version : GCC 10.2.0
+Compiler flags   : -O3
+Memory location  : STACK
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0xe714
+Errors detected

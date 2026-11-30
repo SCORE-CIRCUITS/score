@@ -1,6 +1,6 @@
 {
   "schema": "score.model_validation.v6",
-  "generated_utc": "2026-11-30T11:00:31+00:00",
+  "generated_utc": "2026-11-30T13:43:58+00:00",
   "corpus_accounting": {
     "tier_evaluated_targets": 67,
     "per_tier_counts": {
@@ -51,20 +51,10 @@
     ]
   },
   "eq3_eq4_scalar_validation": {
-    "coremark_exact_matches": 21,
+    "coremark_exact_matches": 22,
     "coremark_total_checked": 22,
     "coremark_max_residual_pct": 0.0047,
-    "metadata_anomalies": [
-      {
-        "core": "serv",
-        "config": "servant",
-        "reported_cm_mhz": 0.0303,
-        "iterations": 1,
-        "total_cycles": 1031332,
-        "formula_cm_mhz": 0.9696,
-        "note": "bit-serial 32x cycle factor between timer ticks and physical SERV clocks"
-      }
-    ],
+    "metadata_anomalies": [],
     "ibex_dhrystone_cpi_scaling": {
       "small": {
         "cpi": 1.686,
@@ -456,7 +446,7 @@
     ]
   },
   "manuscript_claim_consistency": {
-    "serv_to_ibex_small_throughput_ratio": 81.22,
+    "serv_to_ibex_small_throughput_ratio": 104.19,
     "ibex_small_to_opentitan_area_delta_pct": 43.24,
     "ibex_maxperf_to_dynbp_cm_gain_pct": 3.1,
     "ibex_opentitan_to_dynbp_cm_gain_pct": 3.45,
