@@ -13,8 +13,8 @@
     "configuration": "cva5_decoupled_standard",
     "total_simulation_cycles": 1745000,
     "benchmark_cycles": 1745000,
-    "instructions_retired": 2059100,
-    "ipc": 0.914,
+    "instructions_retired": null,
+    "ipc": null,
     "branch_predictor_accuracy_pct": 94.5
   },
   "generated_utc": "2026-11-17T02:04:01Z",

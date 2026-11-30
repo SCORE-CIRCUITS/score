@@ -2,8 +2,8 @@
 """Quantitative validation of SCORE analytical equations (1)-(10) against empirical RTL benchmarks.
 
 Validates:
-- Eq. (2): Exact Pareto frontier sets P_1 (Cat 1: 17 cores), P_2 (Cat 2: 15 profiles),
-           and P_3 (Cat 3: 9 hardware-backed accelerators, raw Ops/cyc, excluding ISA-projected IME Tile).
+- Eq. (2): Exact Pareto frontier sets P_1 (Cat 1: 16 cores), P_2 (Cat 2: 15 profiles),
+           and P_3 (Cat 3: 8 hardware-backed accelerators, raw Ops/cyc, excluding ISA-projected IME Tile).
 - Eq. (3)-(4): Ibex CPI-to-cycle scaling and CoreMark/MHz formula residuals across
                benchmarks/core/aggregated_results.json.
 - Eq. (5)-(6): Category 2 41-run audit (head-to-head CVA6 vs. Rocket-Chip across 9
@@ -116,10 +116,9 @@ def main() -> None:
                         return float(v)
         raise KeyError(f"Missing coremark_per_mhz in core aggregated_results.json for {core_name}/{cfg}")
 
-    # 1. Eq. (2) Pareto frontiers (Cat 1: 17 cores, Cat 2: 15 profiles, Cat 3: 10 accelerators)
+    # 1. Eq. (2) Pareto frontiers (Cat 1: 16 cores, Cat 2: 15 profiles, Cat 3: 8 hardware accelerators)
     cat1_pts = [
         ("SERV", 2.1, get_cm("serv", "servant")),
-        ("FemtoRV32", 5.5, get_cm("femtorv", "quark")),
         ("DarkRISCV", 8.2, get_cm("darkriscv", "default")),
         ("PicoRV32", 9.5, get_cm("picorv32", "default")),
         ("Ibex small", 18.5, get_cm("ibex", "small")),
@@ -144,12 +143,12 @@ def main() -> None:
         ("SonicBOOM", 3400, 782.5), ("OpenC910", 7300, 820.4), ("XiangShan", 10000, 845.6),
     ]
     # Cat 3 Option 2 unit areas (incl. local VRF/SPM, excl. shared L2/L3):
-    # CV32E40P XPULP=35, Spatz 2-PE=394 (2x197), Gemmini=858, Hwacha~1200, Vortex~1650, Ara 4L=2290, AraXL 8L=3900
+    # CV32E40P XPULP=35, Spatz 2-PE=394 (2x197), Gemmini=858, Vortex~1650, Ara 4L=2290, AraXL 8L=3900
     # Excludes ISA/analytical IME Tile reference from hardware Pareto frontier P_3
     cat3_raw = [
         ("CV32E40P XPULP", 35.0, 0.181), ("XLS HLS", 45.0, 3.97), ("Vicuna", 48.0, 6.46),
         ("Spatz 2-PE (FP32)", 394.0, 31.13), ("Ara 4L", 2290.0, 7.87),
-        ("AraXL 8L", 3900.0, 2.47), ("Hwacha", 1200.0, 14.80), ("Gemmini", 858.0, 450.80),
+        ("AraXL 8L", 3900.0, 2.47), ("Gemmini", 858.0, 450.80),
         ("Vortex", 1650.0, 15.12),
     ]
     cat3_isa_projected_reference = [("IME Tile", 310.0, 128.0)]

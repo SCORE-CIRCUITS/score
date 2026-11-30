@@ -10,8 +10,8 @@
     "dmips_per_mhz": 2.8865,
     "dhrystones_per_sec_per_mhz": 5071.65,
     "total_cycles": 197192,
-    "instructions": 22580516,
-    "cpi": 0.009,
+    "instructions": null,
+    "cpi": null,
     "simulator": "verilator",
     "validation_method": "test_passed"
   },

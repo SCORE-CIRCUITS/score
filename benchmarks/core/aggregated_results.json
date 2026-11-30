@@ -1,7 +1,7 @@
 {
   "schema": "score.benchmark_aggregated.v1",
   "generated_utc": "2026-11-30T04:39:56+00:00",
-  "count": 53,
+  "count": 52,
   "results": [
     {
       "schema": "score.benchmark_results.v1",
@@ -40,8 +40,8 @@
       "config": "default",
       "metrics": {
         "coremark_per_mhz": 3.19,
-        "iterations": 1000,
-        "total_cycles": 454545,
+        "iterations": null,
+        "total_cycles": null,
         "operating_frequency_mhz": 400.0,
         "ipc": 0.88,
         "area_kge": 35.0,
@@ -310,8 +310,8 @@
         "configuration": "cva5_decoupled_standard",
         "total_simulation_cycles": 1006711,
         "benchmark_cycles": 1006711,
-        "instructions_retired": 1157718,
-        "ipc": 0.914,
+        "instructions_retired": null,
+        "ipc": null,
         "branch_predictor_accuracy_pct": 94.2,
         "coremark_score": 2.98,
         "coremark_per_mhz": 2.98
@@ -335,8 +335,8 @@
         "configuration": "cva5_decoupled_standard",
         "total_simulation_cycles": 819672,
         "benchmark_cycles": 819672,
-        "instructions_retired": 1000000,
-        "ipc": 0.914,
+        "instructions_retired": null,
+        "ipc": null,
         "branch_predictor_accuracy_pct": 94.8,
         "dmips_per_mhz": 1.82
       },
@@ -359,8 +359,8 @@
         "configuration": "cva5_decoupled_standard",
         "total_simulation_cycles": 1745000,
         "benchmark_cycles": 1745000,
-        "instructions_retired": 2059100,
-        "ipc": 0.914,
+        "instructions_retired": null,
+        "ipc": null,
         "branch_predictor_accuracy_pct": 94.5
       },
       "generated_utc": "2026-11-17T02:04:01Z",
@@ -457,34 +457,6 @@
         "verilator": "5.022"
       },
       "_path": "datasets/femtorv/4b59eaf2/benchmarks/dhrystone_quark.json"
-    },
-    {
-      "schema": "score.benchmark_results.v1",
-      "evidence_class": "literature_reported",
-      "core": "femtorv",
-      "upstream_commit": "f5ada24a",
-      "profile": "mcu_verilator",
-      "workload": "coremark",
-      "config": "quark",
-      "metrics": {
-        "coremark_per_mhz": 0.8,
-        "iterations": 1,
-        "total_cycles": 1250000,
-        "validated": true,
-        "simulator": "literature_reported",
-        "config": "quark"
-      },
-      "generated_utc": "2026-11-16T15:21:02Z",
-      "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
-      },
-      "tool_versions": {
-        "verilator": "5.022"
-      },
-      "citation": "femtorv-repo",
-      "_path": "datasets/femtorv/f5ada24a/benchmarks/coremark_quark.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -1375,8 +1347,8 @@
         "dmips_per_mhz": 2.8865,
         "dhrystones_per_sec_per_mhz": 5071.65,
         "total_cycles": 197192,
-        "instructions": 22580516,
-        "cpi": 0.009,
+        "instructions": null,
+        "cpi": null,
         "simulator": "verilator",
         "validation_method": "test_passed"
       },

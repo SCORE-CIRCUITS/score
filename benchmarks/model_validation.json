@@ -1,21 +1,20 @@
 {
   "schema": "score.model_validation.v6",
-  "generated_utc": "2026-11-30T08:00:07+00:00",
+  "generated_utc": "2026-11-30T09:28:16+00:00",
   "corpus_accounting": {
-    "tier_evaluated_targets": 69,
+    "tier_evaluated_targets": 67,
     "per_tier_counts": {
       "core": 22,
       "app": 10,
-      "vector": 12,
+      "vector": 10,
       "soc": 25
     },
-    "distinct_repositories": 66,
-    "distinct_architectures": 65,
+    "distinct_repositories": 65,
+    "distinct_architectures": 64,
     "aliased_architectures": {
       "taiga": "cva5"
     },
     "cross_tier_repositories": [
-      "ant_v",
       "araxl",
       "cv32e40p"
     ]
@@ -23,13 +22,13 @@
   "eq2_pareto_sets": {
     "cat1_pareto_optimal": [
       "SERV",
-      "FemtoRV32",
+      "DarkRISCV",
       "PicoRV32",
       "Ibex small",
       "Ibex OpenTitan",
       "Ibex Dyn-BP"
     ],
-    "cat1_count": "6/17",
+    "cat1_count": "6/16",
     "cat2_pareto_optimal": [
       "Rocket Std",
       "Rocket Max 32K",
@@ -46,25 +45,16 @@
       "Spatz 2-PE (FP32)",
       "Gemmini"
     ],
-    "cat3_raw_count": "5/9",
+    "cat3_raw_count": "5/8",
     "cat3_isa_projected_reference_excluded": [
       "IME Tile"
     ]
   },
   "eq3_eq4_scalar_validation": {
-    "coremark_exact_matches": 22,
-    "coremark_total_checked": 24,
+    "coremark_exact_matches": 21,
+    "coremark_total_checked": 22,
     "coremark_max_residual_pct": 0.0047,
     "metadata_anomalies": [
-      {
-        "core": "cv32e40p",
-        "config": "default",
-        "reported_cm_mhz": 3.19,
-        "iterations": 1000,
-        "total_cycles": 454545,
-        "formula_cm_mhz": 2200.0022,
-        "note": "iterations field reflects full suite parameter rather than single-run cycle window"
-      },
       {
         "core": "serv",
         "config": "servant",

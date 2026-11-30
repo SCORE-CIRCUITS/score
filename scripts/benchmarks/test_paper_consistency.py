@@ -28,12 +28,12 @@ def main() -> int:
     val = json.loads((ROOT / "benchmarks/model_validation.json").read_text())
 
     # 1. Benchmark & model-validation invariants
-    if val["corpus_accounting"]["tier_evaluated_targets"] != 69:
-        failures.append("Expected 69 tier-evaluated targets")
-    if val["corpus_accounting"]["distinct_repositories"] != 66:
-        failures.append("Expected 66 distinct repositories")
-    if val["eq3_eq4_scalar_validation"]["coremark_exact_matches"] != 22:
-        failures.append(f"Expected 22 exact CoreMark matches, got {val['eq3_eq4_scalar_validation']['coremark_exact_matches']}")
+    if val["corpus_accounting"]["tier_evaluated_targets"] != 67:
+        failures.append("Expected 67 tier-evaluated targets")
+    if val["corpus_accounting"]["distinct_repositories"] != 65:
+        failures.append("Expected 65 distinct repositories")
+    if val["eq3_eq4_scalar_validation"]["coremark_exact_matches"] != 21:
+        failures.append(f"Expected 21 exact CoreMark matches, got {val['eq3_eq4_scalar_validation']['coremark_exact_matches']}")
     if val["eq5_eq6_app_validation"]["mshr_vs_memcpy_pearson_r_log2"] < 0.96:
         failures.append("Expected log2 MSHR correlation >= 0.96")
     if val["eq5_eq6_app_validation"].get("mshr_vs_memcpy_spearman_rho", 0.0) < 0.75:
@@ -50,8 +50,8 @@ def main() -> int:
         failures.append("Expected 10/10 exact Level 4 telemetry anchor matches")
     if len(val["eq10_dma_breakeven"]["effective_dma_curve_64b_to_64kb"]) != 6:
         failures.append("Expected 6-point Eq. (10) DMA curve")
-    if audit["totals"]["archived_runs"] != 214 or audit["totals"]["unique_profiles"] != 190:
-        failures.append("Expected 214 archived runs and 190 unique profiles in audit_summary.json")
+    if audit["totals"]["archived_runs"] != 211 or audit["totals"]["unique_profiles"] != 187:
+        failures.append("Expected 211 archived runs and 187 unique profiles in audit_summary.json")
 
     # 2. Manuscript cross-references & BibTeX 1-to-1 match
     tex_files = [PAPER / "main.tex"] + sorted((PAPER / "sections").glob("*.tex"))
@@ -95,26 +95,27 @@ def main() -> int:
             failures.append(f"Unused dead package '{dead_pkg}' in main.tex")
 
     # 4. Headline metric parity between JSON and LaTeX prose
-    for token in ["214", "190", "69", "66", "0.968", "61.0", "302.7", "256-byte", "161.5", "3.35"]:
+    for token in ["211", "187", "67", "65", "64", "0.968", "61.0", "302.7", "256-byte", "161.5", "3.35"]:
         if token not in tex:
             failures.append(f"Expected validated metric token {token!r} in manuscript")
 
     # 5. Full Quantitative SVG Coordinate & Envelope Checks (All 8 Quant Figs + Fig 5)
-    # Fig. 3: 17 MCU Pareto points (exact log-x and linear-y)
+    # Fig. 3: 16 MCU Pareto points (14 RTL circles + 2 literature diamonds)
     fig3 = (PAPER / "figures/fig-mcu-pareto-frontier.svg").read_text()
-    pts3 = re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="(?:7\.2|5\.8)"', fig3)
-    if len(pts3) != 17:
-        failures.append(f"Fig. 3 expected 17 plotted MCU points, found {len(pts3)}")
+    pts3_circ = re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="(?:7\.2|5\.8)"', fig3)
+    pts3_diam = re.findall(r'<polygon points="[^"]+" fill="#ede9fe"', fig3)
+    if len(pts3_circ) + len(pts3_diam) != 16:
+        failures.append(f"Fig. 3 expected 16 plotted MCU points (14 circles + 2 diamonds), found {len(pts3_circ)}+{len(pts3_diam)}")
 
-    # Fig. 4: 17 MCU dual bars (CoreMark/MHz and DMIPS/MHz at 470/3.5 px/unit)
+    # Fig. 4: 16 MCU dual bars (CoreMark/MHz and DMIPS/MHz at 470/3.5 px/unit)
     fig4 = (PAPER / "figures/fig-mcu-benchmark-spectrum.svg").read_text()
     rows4 = re.findall(
         r'<text[^>]*>(#\d+[^<]+)</text>\s*<rect x="216"[^>]*width="([\d.]+)"[^>]*/>\s*'
         r'<rect x="216"[^>]*width="([\d.]+)"[^>]*/>\s*<text[^>]*>([\d.]+)</text>\s*<text[^>]*>([\d.]+)</text>',
         fig4,
     )
-    if len(rows4) != 17:
-        failures.append(f"Fig. 4 expected 17 dual-bar rows, found {len(rows4)}")
+    if len(rows4) != 16:
+        failures.append(f"Fig. 4 expected 16 dual-bar rows, found {len(rows4)}")
     else:
         for name, w_cm, w_dm, v_cm, v_dm in rows4:
             if abs(float(w_cm) - float(v_cm) * (470.0 / 3.5)) > 0.65:
@@ -150,18 +151,18 @@ def main() -> int:
                 failures.append(f"Fig. 7 bar drift >0.5 px on {name}")
 
     fig6 = (PAPER / "figures/fig-app-pareto-frontier.svg").read_text()
-    pts6 = re.findall(r"<text[^>]*>\s*([A-Za-z0-9+ -]+\(\d+(?:\.\d+)?[kM]\))\s*</text>", fig6)
+    pts6 = re.findall(r"<text[^>]*>\s*([A-Za-z0-9+ -]+\(~?\d+(?:\.\d+)?[kM]\))\s*</text>", fig6)
     if len(pts6) != 15:
         failures.append(f"Fig. 6 expected 15 plotted app-core points, found {len(pts6)}")
 
-    # Fig. 9: 14 Vector log-throughput bars (0.01->1000 Ops/cyc, 115.0 px/decade)
+    # Fig. 9: 13 Vector log-throughput bars (0.01->1000 Ops/cyc, 115.0 px/decade)
     fig9 = (PAPER / "figures/fig-vector-throughput-spectrum.svg").read_text()
     rows9 = re.findall(
         r'<rect x="255" y="[\d.]+" width="([\d.]+)"[^>]*/>\s*<text[^>]*>([\d.]+)\s+Ops\s+\(',
         fig9,
     )
-    if len(rows9) != 14:
-        failures.append(f"Fig. 9 expected 14 log-throughput bars, found {len(rows9)}")
+    if len(rows9) != 13:
+        failures.append(f"Fig. 9 expected 13 log-throughput bars, found {len(rows9)}")
     else:
         for w, v in rows9:
             exp_w9 = 115.0 * (math.log10(float(v)) + 2.0)

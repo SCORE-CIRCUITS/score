@@ -13,8 +13,8 @@
     "configuration": "cva5_decoupled_standard",
     "total_simulation_cycles": 819672,
     "benchmark_cycles": 819672,
-    "instructions_retired": 1000000,
-    "ipc": 0.914,
+    "instructions_retired": null,
+    "ipc": null,
     "branch_predictor_accuracy_pct": 94.8,
     "dmips_per_mhz": 1.82
   },

@@ -13,8 +13,8 @@
     "configuration": "shakti_cclass_6stage",
     "total_simulation_cycles": 1825000,
     "benchmark_cycles": 1825000,
-    "instructions_retired": 2007500,
-    "ipc": 0.88,
+    "instructions_retired": null,
+    "ipc": null,
     "branch_predictor_accuracy_pct": 95.0,
     "memcpy_throughput_mb_s": 438.4
   },

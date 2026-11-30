@@ -13,8 +13,8 @@
     "configuration": "cva5_decoupled_standard",
     "total_simulation_cycles": 1006711,
     "benchmark_cycles": 1006711,
-    "instructions_retired": 1157718,
-    "ipc": 0.914,
+    "instructions_retired": null,
+    "ipc": null,
     "branch_predictor_accuracy_pct": 94.2,
     "coremark_score": 2.98,
     "coremark_per_mhz": 2.98
