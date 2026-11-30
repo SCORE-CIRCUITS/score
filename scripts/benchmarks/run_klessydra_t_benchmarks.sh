@@ -27,7 +27,7 @@ COMMIT="$(score_benchmark_get_commit "$KLESSYDRA_DIR")"
 BENCH_DIR="$PROJECT_ROOT/datasets/klessydra_t/$COMMIT/benchmarks"
 mkdir -p "$BENCH_DIR"
 
-TARGET="${1:-coremark}"
+TARGET="${1:-smoke_test}"
 log_info "Preparing Klessydra-T cycle-accurate simulation: $TARGET @ commit $COMMIT"
 
 GHDL_BIN="${GHDL:-$(command -v ghdl)}"

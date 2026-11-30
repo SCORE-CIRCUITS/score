@@ -68,11 +68,23 @@ TOTAL_CYCLES=$(grep "Simulation Completed" "$LOG_FILE" | awk '{print $3}')
 
 VER="$(score_benchmark_verilator_version)"
 METRICS=$(python3 -c "
-import json
+import json, re
+txt = open('$LOG_FILE', errors='replace').read()
+m_ut = re.search(r'User time:\s*(\d+)', txt)
+m_dps = re.search(r'Dhrystones per Second:\s*(\d+)', txt)
+m_ui = re.search(r'User inst:\s*(\d+)', txt)
+assert m_ut and m_dps and m_ui, 'Failed to parse Taiga Dhrystone metrics'
+ut, dps, ui = int(m_ut.group(1)), int(m_dps.group(1)), int(m_ui.group(1))
 print(json.dumps({
     'validated': True,
     'simulator': 'verilator',
+    'clock_frequency_hz': 100000000,
     'total_cycles': int('$TOTAL_CYCLES'),
+    'benchmark_cycles': ut,
+    'instructions': ui,
+    'ipc': round(ui / ut, 4),
+    'dhrystones_per_sec_mhz': round(dps / 100.0, 2),
+    'dmips_per_mhz': round(dps / (100.0 * 1757.0), 4),
     '_verilator': '$VER',
     'stdout_verified': True,
 }))

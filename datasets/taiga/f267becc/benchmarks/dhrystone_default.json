@@ -10,10 +10,21 @@
     "validated": true,
     "simulator": "verilator",
     "clock_frequency_hz": 100000000,
+    "total_cycles": 7125688,
     "benchmark_cycles": 3490190,
+    "instructions": 3190046,
+    "ipc": 0.914,
     "dhrystones_per_sec_mhz": 2865.17,
-    "dmips_per_mhz": 1.631,
+    "dmips_per_mhz": 1.6307,
     "stdout_verified": true
   },
-  "generated_utc": "2026-11-24T05:25:00Z"
+  "generated_utc": "2026-11-30T22:59:01Z",
+  "host": {
+    "hostname": "localhost.localdomain",
+    "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
+    "python": "3.9.25"
+  },
+  "tool_versions": {
+    "verilator": "5.022"
+  }
 }

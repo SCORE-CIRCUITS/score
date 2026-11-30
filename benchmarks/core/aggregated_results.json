@@ -1,6 +1,6 @@
 {
   "schema": "score.benchmark_aggregated.v1",
-  "generated_utc": "2026-11-30T04:39:56+00:00",
+  "generated_utc": "2026-11-30T23:01:04+00:00",
   "count": 52,
   "results": [
     {
@@ -857,10 +857,10 @@
       "schema": "score.benchmark_results.v1",
       "evidence_class": "score_measured",
       "core": "klessydra_t",
-      "upstream_commit": "c2c62163",
+      "upstream_commit": "7958d327",
       "profile": "mcu_ghdl",
       "workload": "smoke_test",
-      "config": "default",
+      "config": "default_rv32im",
       "metrics": {
         "validated": true,
         "simulator": "ghdl",
@@ -869,8 +869,14 @@
         "ipc": 0.9422,
         "stdout_verified": true
       },
-      "generated_utc": "2026-11-24T18:05:00Z",
-      "_path": "datasets/klessydra_t/c2c62163/benchmarks/smoke_test_default.json"
+      "generated_utc": "2026-11-30T23:00:18Z",
+      "host": {
+        "hostname": "localhost.localdomain",
+        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
+        "python": "3.9.25"
+      },
+      "tool_versions": {},
+      "_path": "datasets/klessydra_t/7958d327/benchmarks/smoke_test_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -937,7 +943,7 @@
       "schema": "score.benchmark_results.v1",
       "evidence_class": "score_measured",
       "core": "orca",
-      "upstream_commit": "f39b2d8b",
+      "upstream_commit": "90def47a",
       "profile": "mcu_ghdl",
       "workload": "dhrystone",
       "config": "default_rv32im",
@@ -949,8 +955,14 @@
         "ipc": 0.8266,
         "stdout_verified": true
       },
-      "generated_utc": "2026-11-24T17:51:00Z",
-      "_path": "datasets/orca/f39b2d8b/benchmarks/dhrystone_default.json"
+      "generated_utc": "2026-11-30T23:00:08Z",
+      "host": {
+        "hostname": "localhost.localdomain",
+        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
+        "python": "3.9.25"
+      },
+      "tool_versions": {},
+      "_path": "datasets/orca/90def47a/benchmarks/dhrystone_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -1241,12 +1253,23 @@
         "validated": true,
         "simulator": "verilator",
         "clock_frequency_hz": 100000000,
+        "total_cycles": 7125688,
         "benchmark_cycles": 3490190,
+        "instructions": 3190046,
+        "ipc": 0.914,
         "dhrystones_per_sec_mhz": 2865.17,
-        "dmips_per_mhz": 1.631,
+        "dmips_per_mhz": 1.6307,
         "stdout_verified": true
       },
-      "generated_utc": "2026-11-24T05:25:00Z",
+      "generated_utc": "2026-11-30T22:59:01Z",
+      "host": {
+        "hostname": "localhost.localdomain",
+        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
+        "python": "3.9.25"
+      },
+      "tool_versions": {
+        "verilator": "5.022"
+      },
       "_path": "datasets/taiga/f267becc/benchmarks/dhrystone_default.json"
     },
     {
