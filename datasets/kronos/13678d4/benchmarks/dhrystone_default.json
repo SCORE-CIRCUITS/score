@@ -1,0 +1,30 @@
+{
+  "schema": "score.benchmark_results.v1",
+  "evidence_class": "score_measured",
+  "core": "kronos",
+  "upstream_commit": "13678d4",
+  "profile": "mcu_verilator",
+  "workload": "dhrystone",
+  "config": "default",
+  "metrics": {
+    "validated": true,
+    "simulator": "verilator",
+    "architecture": "rv32i",
+    "configuration": "default",
+    "clock_frequency_hz": 24000000,
+    "operating_frequency_mhz": 24.0,
+    "wall_time_s": 0.85,
+    "exit_code": 0,
+    "total_cycles": 546401,
+    "benchmark_cycles": 423043,
+    "instructions": 232525,
+    "cpi": 1.819,
+    "ipc": 0.5497,
+    "dmips_per_mhz": 1.182,
+    "area_kge": 68.0,
+    "description": "Kronos 3-stage RV32I Dhrystone benchmark on cycle-accurate Verilator simulation",
+    "stdout_verified": true
+  },
+  "generated_utc": "2026-11-24T19:14:00Z",
+  "_path": "datasets/kronos/13678d4/benchmarks/dhrystone_default.json"
+}

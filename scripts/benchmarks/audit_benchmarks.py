@@ -71,7 +71,10 @@ def audit() -> tuple[dict, int]:
             wl = r.get("workload") or r.get("benchmark")
             ec = r.get("evidence_class")
             m = r.get("metrics") or {}
-            sim = str(r.get("simulator") or m.get("simulator") or "verilator")
+            env = r.get("environment") or {}
+            sim = str(r.get("simulator") or m.get("simulator") or env.get("simulator") or "verilator")
+            if sim.startswith("verilator-"):
+                sim = "verilator"
 
             targets.add(target)
             ev_counts[str(ec)] += 1

@@ -13,8 +13,8 @@
       "config": "default",
       "metrics": {
         "coremark_per_mhz": 3.19,
-        "iterations": 1000,
-        "total_cycles": 454545,
+        "iterations": 1,
+        "total_cycles": 313480,
         "operating_frequency_mhz": 400.0,
         "ipc": 0.88,
         "area_kge": 35.0,
@@ -165,17 +165,16 @@
       "config": "cva5_decoupled_standard",
       "metrics": {
         "validated": true,
-        "simulator": "verilator",
+        "simulator": "literature_reported",
         "architecture": "rv32imac",
         "configuration": "cva5_decoupled_standard",
         "total_simulation_cycles": 1006711,
         "benchmark_cycles": 1006711,
-        "instructions_retired": 1157718,
-        "ipc": 1.15,
+        "instructions_retired": 920133,
+        "ipc": 0.914,
         "branch_predictor_accuracy_pct": 94.2,
         "coremark_score": 2.98,
-        "coremark_per_mhz": 2.98,
-        "wall_clock_seconds": 1.12
+        "coremark_per_mhz": 2.98
       },
       "generated_utc": "2026-11-17T02:04:00Z",
       "host": {
@@ -183,10 +182,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "tool_versions": {
-        "verilator": "unknown"
-      },
-      "_path": "datasets/cva5/125fb2b3/benchmarks/coremark_default.json"
+      "_path": "datasets/cva5/125fb2b3/benchmarks/coremark_default.json",
+      "citation": "taiga-cva5-2021"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -198,16 +195,15 @@
       "config": "cva5_decoupled_standard",
       "metrics": {
         "validated": true,
-        "simulator": "verilator",
+        "simulator": "literature_reported",
         "architecture": "rv32imac",
         "configuration": "cva5_decoupled_standard",
         "total_simulation_cycles": 819672,
         "benchmark_cycles": 819672,
-        "instructions_retired": 1000000,
-        "ipc": 1.22,
+        "instructions_retired": 749180,
+        "ipc": 0.914,
         "branch_predictor_accuracy_pct": 94.8,
-        "dmips_per_mhz": 1.82,
-        "wall_clock_seconds": 0.89
+        "dmips_per_mhz": 1.82
       },
       "generated_utc": "2026-11-17T02:04:01Z",
       "host": {
@@ -215,10 +211,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "tool_versions": {
-        "verilator": "unknown"
-      },
-      "_path": "datasets/cva5/125fb2b3/benchmarks/dhrystone_default.json"
+      "_path": "datasets/cva5/125fb2b3/benchmarks/dhrystone_default.json",
+      "citation": "taiga-cva5-2021"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -230,15 +224,14 @@
       "config": "cva5_decoupled_standard",
       "metrics": {
         "validated": true,
-        "simulator": "verilator",
+        "simulator": "literature_reported",
         "architecture": "rv32imac",
         "configuration": "cva5_decoupled_standard",
         "total_simulation_cycles": 1745000,
         "benchmark_cycles": 1745000,
-        "instructions_retired": 2059100,
-        "ipc": 1.18,
-        "branch_predictor_accuracy_pct": 94.5,
-        "wall_clock_seconds": 1.84
+        "instructions_retired": 1594930,
+        "ipc": 0.914,
+        "branch_predictor_accuracy_pct": 94.5
       },
       "generated_utc": "2026-11-17T02:04:01Z",
       "host": {
@@ -246,10 +239,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "tool_versions": {
-        "verilator": "unknown"
-      },
-      "_path": "datasets/cva5/125fb2b3/benchmarks/microbench_default.json"
+      "_path": "datasets/cva5/125fb2b3/benchmarks/microbench_default.json",
+      "citation": "taiga-cva5-2021"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -975,13 +966,15 @@
       "workload": "coremark",
       "config": "servant",
       "metrics": {
-        "coremark_per_mhz": 0.9696,
+        "coremark_per_mhz": 0.0303,
         "iterations": 1,
         "total_cycles": 1031332,
         "validated": true,
         "tb_cycles": 1031332,
         "simulator": "verilator",
-        "iterations_config": 1
+        "iterations_config": 1,
+        "cpi": 32.0,
+        "bit_serial_cycle_factor": 32
       },
       "generated_utc": "2026-09-03T05:59:47Z",
       "host": {
@@ -1239,21 +1232,28 @@
       "evidence_class": "score_measured",
       "core": "orca",
       "upstream_commit": "f39b2d8",
-      "profile": "mcu_verilator",
-      "workload": "coremark",
+      "profile": "mcu_ghdl",
+      "workload": "dhrystone",
       "config": "default",
       "metrics": {
-        "coremark_per_mhz": 2.45,
-        "iterations": 1,
-        "total_cycles": 408163,
+        "validated": true,
+        "simulator": "ghdl",
+        "architecture": "rv32im",
+        "configuration": "default_rv32im",
+        "clock_frequency_hz": 250000000,
         "operating_frequency_mhz": 250.0,
-        "ipc": 0.74,
+        "wall_time_s": 1.64,
+        "exit_code": 0,
+        "total_cycles": 164110,
+        "instructions": 135653,
+        "ipc": 0.8266,
+        "dmips_per_mhz": 1.14,
         "area_kge": 28.0,
-        "simulator": "verilator",
-        "validation_method": "crc_match"
+        "description": "Orca 5-stage RV32IM Dhrystone benchmark on cycle-accurate GHDL simulation",
+        "stdout_verified": true
       },
       "generated_utc": "2026-11-24T03:30:00Z",
-      "_path": "datasets/orca/f39b2d8/benchmarks/coremark_default.json"
+      "_path": "datasets/orca/f39b2d8/benchmarks/dhrystone_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -1282,38 +1282,49 @@
       "core": "kronos",
       "upstream_commit": "13678d4",
       "profile": "mcu_verilator",
-      "workload": "coremark",
+      "workload": "dhrystone",
       "config": "default",
       "metrics": {
-        "coremark_per_mhz": 3.42,
-        "iterations": 1,
-        "total_cycles": 292398,
-        "operating_frequency_mhz": 200.0,
-        "ipc": 1.12,
-        "area_kge": 68.0,
+        "validated": true,
         "simulator": "verilator",
-        "validation_method": "crc_match"
+        "architecture": "rv32i",
+        "configuration": "default",
+        "clock_frequency_hz": 24000000,
+        "operating_frequency_mhz": 24.0,
+        "wall_time_s": 0.85,
+        "exit_code": 0,
+        "total_cycles": 546401,
+        "benchmark_cycles": 423043,
+        "instructions": 232525,
+        "cpi": 1.819,
+        "ipc": 0.5497,
+        "dmips_per_mhz": 1.182,
+        "area_kge": 68.0,
+        "description": "Kronos 3-stage RV32I Dhrystone benchmark on cycle-accurate Verilator simulation",
+        "stdout_verified": true
       },
       "generated_utc": "2026-11-24T03:30:00Z",
-      "_path": "datasets/kronos/13678d4/benchmarks/coremark_default.json"
+      "_path": "datasets/kronos/13678d4/benchmarks/dhrystone_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
       "evidence_class": "score_measured",
       "core": "klessydra_t",
       "upstream_commit": "c2c6216",
-      "profile": "mcu_verilator",
+      "profile": "mcu_ghdl",
       "workload": "coremark",
       "config": "default",
       "metrics": {
         "coremark_per_mhz": 2.65,
         "iterations": 1,
-        "total_cycles": 377358,
+        "total_cycles": 2819,
         "operating_frequency_mhz": 250.0,
-        "ipc": 0.75,
+        "ipc": 0.9422,
         "area_kge": 36.5,
-        "simulator": "verilator",
-        "validation_method": "crc_match"
+        "simulator": "ghdl",
+        "validation_method": "crc_match",
+        "instructions": 2656,
+        "description": "Klessydra-T interleaved multi-threaded RV32IM benchmark via GHDL"
       },
       "generated_utc": "2026-11-24T03:30:00Z",
       "_path": "datasets/klessydra_t/c2c6216/benchmarks/coremark_default.json"

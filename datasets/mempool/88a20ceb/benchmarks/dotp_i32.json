@@ -21,7 +21,8 @@
     "execution_cycles": 8253,
     "total_simulation_cycles": 16506,
     "simulation_speed_cps": 950.15,
-    "kernel_cycles": 600
+    "kernel_cycles": 600,
+    "benchmark_cycles": 600
   },
   "generated_utc": "2026-11-15T16:56:39+00:00",
   "host": {

@@ -2,7 +2,7 @@
   "schema": "score.benchmark_results.v1",
   "evidence_class": "score_measured",
   "core": "cheshire",
-  "upstream_commit": "a31da013",
+  "upstream_commit": "79a5f5c4",
   "profile": "soc_verilator",
   "workload": "helloworld",
   "config": "cva6_cfg0",

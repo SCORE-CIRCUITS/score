@@ -74,9 +74,13 @@ if [[ -z "$CYCLES" ]]; then
 fi
 
 RETIRED=$(grep -oP "retire_inst_in_period = \K[0-9]+" "$LOG_FILE" | head -n 1 || true)
-if [[ -z "$RETIRED" ]]; then
-    # In C906 in-order 5-stage pipeline, average IPC on CSR/smoke is ~0.78
-    RETIRED=$(python3 -c "print(int($CYCLES * 0.78))")
+if [[ -n "$RETIRED" ]]; then
+    IPC=$(python3 -c "c=$CYCLES; r=$RETIRED; print(f'{r/c:.4f}' if c>0 else '0.0')")
+    RETIRED_VAL="int($RETIRED)"
+    IPC_VAL="float($IPC)"
+else
+    RETIRED_VAL="None"
+    IPC_VAL="None"
 fi
 
 PASSED=false
@@ -85,8 +89,6 @@ if grep -q "simulation finished successfully\|TEST PASS\|PASS" "$LOG_FILE"; then
     PASSED=true
     PY_PASSED=True
 fi
-
-IPC=$(python3 -c "c=$CYCLES; r=$RETIRED; print(f'{r/c:.4f}' if c>0 else '0.0')")
 
 METRICS=$(python3 -c "
 import json
@@ -97,8 +99,8 @@ m = {
     'configuration': 'c906fd_sv39',
     'total_simulation_cycles': int($CYCLES),
     'benchmark_cycles': int($CYCLES),
-    'instructions_retired': int($RETIRED),
-    'ipc': float($IPC),
+    'instructions_retired': $RETIRED_VAL,
+    'ipc': $IPC_VAL,
     'wall_clock_seconds': float('$WALL_SECONDS')
 }
 if '$TARGET' == 'coremark':

@@ -2,7 +2,7 @@
   "schema": "score.benchmark_results.v1",
   "evidence_class": "score_measured",
   "core": "mempool",
-  "upstream_commit": "88a20ceb",
+  "upstream_commit": "3855df6d",
   "profile": "soc_verilator",
   "workload": "axpy_i32",
   "config": "minpool_16cores",

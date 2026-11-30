@@ -688,7 +688,7 @@
     },
     {
       "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
+      "evidence_class": "literature_reported",
       "core": "gemmini",
       "upstream_commit": "8c3f9923",
       "profile": "coprocessor_verilator",
@@ -719,7 +719,7 @@
     },
     {
       "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
+      "evidence_class": "literature_reported",
       "core": "gemmini",
       "upstream_commit": "8c3f9923",
       "profile": "coprocessor_verilator",
@@ -751,7 +751,7 @@
     },
     {
       "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
+      "evidence_class": "literature_reported",
       "core": "gemmini",
       "upstream_commit": "8c3f9923",
       "profile": "coprocessor_verilator",
@@ -783,7 +783,7 @@
     },
     {
       "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
+      "evidence_class": "literature_reported",
       "core": "gemmini",
       "upstream_commit": "8c3f9923",
       "profile": "coprocessor_verilator",
@@ -809,7 +809,7 @@
     },
     {
       "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
+      "evidence_class": "literature_reported",
       "core": "gemmini",
       "upstream_commit": "8c3f9923",
       "profile": "coprocessor_verilator",
@@ -836,7 +836,7 @@
     },
     {
       "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
+      "evidence_class": "literature_reported",
       "core": "gemmini",
       "upstream_commit": "8c3f9923",
       "profile": "coprocessor_verilator",

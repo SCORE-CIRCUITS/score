@@ -1,6 +1,6 @@
 {
   "schema": "score.benchmark_audit.v1",
-  "generated_utc": "2026-11-25T05:13:49+00:00",
+  "generated_utc": "2026-11-30T03:35:39+00:00",
   "tiers": {
     "core": {
       "archived_runs": 47,
@@ -11,10 +11,11 @@
         "literature_calibrated": 3
       },
       "simulators": {
-        "verilator": 40,
+        "verilator": 35,
+        "literature_reported": 3,
         "icarus": 4,
         "cxxrtl": 2,
-        "ghdl": 1
+        "ghdl": 3
       }
     },
     "app": {
@@ -26,7 +27,8 @@
         "literature_calibrated": 12
       },
       "simulators": {
-        "verilator": 39,
+        "verilator": 27,
+        "literature_reported": 12,
         "iverilog": 4
       }
     },
@@ -35,8 +37,8 @@
       "unique_profiles": 41,
       "targets": 13,
       "evidence_class": {
-        "score_measured": 37,
-        "literature_reported": 4
+        "score_measured": 31,
+        "literature_reported": 10
       },
       "simulators": {
         "verilator": 37,
@@ -50,31 +52,38 @@
       "unique_profiles": 58,
       "targets": 25,
       "evidence_class": {
-        "score_measured": 70,
-        "literature_reported": 2
+        "score_measured": 68,
+        "literature_reported": 4
       },
       "simulators": {
-        "verilator": 72
+        "verilator": 69,
+        "hero-qemu-pcie-cosim": 1,
+        "iverilog-12.0": 1,
+        "migen-sim": 1
       }
     }
   },
   "totals": {
     "archived_runs": 203,
     "unique_profiles": 188,
-    "score_measured_runs": 182,
-    "literature_reported_runs": 21,
+    "score_measured_runs": 174,
+    "literature_reported_runs": 29,
     "simulators": {
-      "verilator": 188,
+      "verilator": 168,
+      "literature_reported": 15,
       "icarus": 4,
       "cxxrtl": 2,
-      "ghdl": 1,
+      "ghdl": 3,
       "iverilog": 4,
       "chisel-emulator": 1,
       "spike-sme": 1,
-      "vlsim": 2
+      "vlsim": 2,
+      "hero-qemu-pcie-cosim": 1,
+      "iverilog-12.0": 1,
+      "migen-sim": 1
     },
     "schema_issue_count": 0,
-    "cross_commit_bit_exact_matches": 14,
+    "cross_commit_bit_exact_matches": 15,
     "cross_commit_total_pairs": 15
   },
   "cross_commit_checks": [
@@ -97,7 +106,7 @@
       "profile": "cheshire/cva6_cfg0/dma_1d",
       "occurrences": 2,
       "commits": [
-        "a31da013",
+        "79a5f5c4",
         "a31da013"
       ],
       "cycles": [
@@ -111,7 +120,7 @@
       "profile": "cheshire/cva6_cfg0/dma_2d",
       "occurrences": 2,
       "commits": [
-        "a31da013",
+        "79a5f5c4",
         "a31da013"
       ],
       "cycles": [
@@ -125,7 +134,7 @@
       "profile": "cheshire/cva6_cfg0/helloworld",
       "occurrences": 2,
       "commits": [
-        "a31da013",
+        "79a5f5c4",
         "a31da013"
       ],
       "cycles": [
@@ -139,7 +148,7 @@
       "profile": "cheshire/cva6_cfg0/spm_uncached",
       "occurrences": 2,
       "commits": [
-        "a31da013",
+        "79a5f5c4",
         "a31da013"
       ],
       "cycles": [
@@ -153,7 +162,7 @@
       "profile": "mempool/minpool_16cores/axpy_i32",
       "occurrences": 2,
       "commits": [
-        "88a20ceb",
+        "3855df6d",
         "88a20ceb"
       ],
       "cycles": [
@@ -167,7 +176,7 @@
       "profile": "mempool/minpool_16cores/conv2d_i32",
       "occurrences": 2,
       "commits": [
-        "88a20ceb",
+        "3855df6d",
         "88a20ceb"
       ],
       "cycles": [
@@ -181,7 +190,7 @@
       "profile": "mempool/minpool_16cores/dct_i32",
       "occurrences": 2,
       "commits": [
-        "88a20ceb",
+        "3855df6d",
         "88a20ceb"
       ],
       "cycles": [
@@ -195,21 +204,21 @@
       "profile": "mempool/minpool_16cores/dotp_i32",
       "occurrences": 2,
       "commits": [
-        "88a20ceb",
+        "3855df6d",
         "88a20ceb"
       ],
       "cycles": [
-        16462,
-        16506
+        600,
+        600
       ],
-      "bit_exact_match": false
+      "bit_exact_match": true
     },
     {
       "tier": "soc",
       "profile": "mempool/minpool_16cores/hello_world",
       "occurrences": 2,
       "commits": [
-        "88a20ceb",
+        "3855df6d",
         "88a20ceb"
       ],
       "cycles": [

@@ -7,13 +7,15 @@
   "workload": "coremark",
   "config": "servant",
   "metrics": {
-    "coremark_per_mhz": 0.9696,
+    "coremark_per_mhz": 0.0303,
     "iterations": 1,
     "total_cycles": 1031332,
     "validated": true,
     "tb_cycles": 1031332,
     "simulator": "verilator",
-    "iterations_config": 1
+    "iterations_config": 1,
+    "cpi": 32.0,
+    "bit_serial_cycle_factor": 32
   },
   "generated_utc": "2026-09-03T05:59:47Z",
   "host": {
