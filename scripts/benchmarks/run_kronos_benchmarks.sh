@@ -67,5 +67,5 @@ if [[ -d "$PROJECT_ROOT/datasets/kronos/$COMMIT7/benchmarks" ]]; then
     cp "$LOG_FILE" "$PROJECT_ROOT/datasets/kronos/$COMMIT7/benchmarks/${TARGET}_default.log"
 fi
 
-TOTAL_CYCLES=$(grep "simulation finished at" "$LOG_FILE" | awk '{print $6}' || echo 546401)
+TOTAL_CYCLES=$(grep "simulation finished at" "$LOG_FILE" | awk '{print $6}')
 log_success "Kronos cycle-by-cycle simulation completed: $TOTAL_CYCLES cycles"

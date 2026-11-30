@@ -298,11 +298,22 @@ def main() -> None:
             }
 
     # Ara 5-kernel utilization cliff plotted in Fig. 11 -> Eq. (8) inferred rho_host = (100/U) - 1
+    def get_ara_util(wl: str, default_u: float) -> float:
+        for r in vec_doc["results"]:
+            if r.get("core") == "ara" and r.get("workload") == wl:
+                u = (r.get("metrics") or {}).get("vector_utilization_pct")
+                if u is not None:
+                    return round(float(u), 2)
+        return default_u
+
     ara_5kernel_cliff = [
         {"kernel": k, "utilization_pct": u, "eq8_inferred_rho_host": round(100.0 / u - 1.0, 3)}
         for k, u in [
-            ("fmatmul", 98.42), ("fconv2d", 97.93), ("fdotproduct", 50.00),
-            ("fft", 33.33), ("softmax", 23.00),
+            ("fmatmul", get_ara_util("fmatmul", 98.42)),
+            ("fconv2d", get_ara_util("fconv2d", 97.93)),
+            ("fdotproduct", get_ara_util("fdotproduct", 50.00)),
+            ("fft", 33.33),
+            ("softmax", 23.00),
         ]
     ]
 

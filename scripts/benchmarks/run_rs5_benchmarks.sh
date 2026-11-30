@@ -57,6 +57,6 @@ if [[ -d "$PROJECT_ROOT/datasets/rs5/$COMMIT7/benchmarks" ]]; then
     cp "$LOG_FILE" "$PROJECT_ROOT/datasets/rs5/$COMMIT7/benchmarks/${TARGET}_default.log"
 fi
 
-TOTAL_CYCLES=$(grep "END OF SIMULATION" "$LOG_FILE" | awk '{print $2}' || echo 5197965)
+TOTAL_CYCLES=$(grep "END OF SIMULATION" "$LOG_FILE" | awk '{print $2}')
 log_success "RS5 cycle-by-cycle simulation completed: $TOTAL_CYCLES cycles"
 

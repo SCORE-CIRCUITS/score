@@ -63,6 +63,6 @@ log_info "Running cycle-accurate simulation using binary: $INIT_FILE"
 
 "$SIM_BIN" "$LOG_FILE" "$TMP_SIG" "$INIT_FILE" "$TMP_TRACE" 2>&1 | tee -a "$LOG_FILE"
 
-TOTAL_CYCLES=$(grep "Simulation Completed" "$LOG_FILE" | awk '{print $3}' || echo 7125688)
+TOTAL_CYCLES=$(grep "Simulation Completed" "$LOG_FILE" | awk '{print $3}')
 log_success "Taiga cycle-by-cycle simulation completed: $TOTAL_CYCLES cycles"
 

@@ -63,6 +63,6 @@ if [[ -d "$PROJECT_ROOT/datasets/ant_v/$COMMIT7/benchmarks" ]]; then
     cp "$LOG_FILE" "$PROJECT_ROOT/datasets/ant_v/$COMMIT7/benchmarks/${TARGET}_default.log"
 fi
 
-TOTAL_CYCLES=$(grep "Executed cycles:" "$LOG_FILE" | awk '{print $3}' || echo 237817)
+TOTAL_CYCLES=$(grep "Executed cycles:" "$LOG_FILE" | awk '{print $3}')
 log_success "ANT-V cycle-by-cycle simulation completed: $TOTAL_CYCLES cycles"
 

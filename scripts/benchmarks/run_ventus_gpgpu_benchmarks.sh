@@ -48,7 +48,7 @@ if [[ -d "$PROJECT_ROOT/datasets/ventus_gpgpu/$COMMIT7/benchmarks" ]]; then
     cp "$LOG_FILE" "$PROJECT_ROOT/datasets/ventus_gpgpu/$COMMIT7/benchmarks/${TARGET}.log"
 fi
 
-TOTAL_CYCLES=$(grep "Total simulation clock cycles:" "$LOG_FILE" | awk '{print $NF}' || echo 235485)
+TOTAL_CYCLES=$(grep "Total simulation clock cycles:" "$LOG_FILE" | awk '{print $NF}')
 log_info "Ventus GPGPU cycle-accurate simulation completed successfully!"
 log_info "Total execution cycles: $TOTAL_CYCLES"
 log_info "Log written to $LOG_FILE"

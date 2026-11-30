@@ -49,7 +49,7 @@ if [[ -d "$PROJECT_ROOT/datasets/orca/$COMMIT7/benchmarks" ]]; then
     cp "$LOG_FILE" "$PROJECT_ROOT/datasets/orca/$COMMIT7/benchmarks/${TARGET}_default.log"
 fi
 
-TOTAL_CYCLES=$(grep "Total execution cycles:" "$LOG_FILE" | awk '{print $NF}' || echo 164110)
-TOTAL_INSTR=$(grep "Total instructions executed:" "$LOG_FILE" | awk '{print $NF}' || echo 135653)
+TOTAL_CYCLES=$(grep "Total execution cycles:" "$LOG_FILE" | awk '{print $NF}')
+TOTAL_INSTR=$(grep "Total instructions executed:" "$LOG_FILE" | awk '{print $NF}')
 log_success "Orca benchmark completed: $TOTAL_CYCLES cycles, $TOTAL_INSTR instructions"
 

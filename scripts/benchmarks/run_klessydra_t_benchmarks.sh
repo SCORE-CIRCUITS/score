@@ -66,8 +66,8 @@ if [[ -d "$PROJECT_ROOT/datasets/klessydra_t/$COMMIT7/benchmarks" ]]; then
     cp "$LOG_FILE" "$PROJECT_ROOT/datasets/klessydra_t/$COMMIT7/benchmarks/${TARGET}_default.log"
 fi
 
-TOTAL_CYCLES=$(grep "Total execution cycles:" "$LOG_FILE" | awk '{print $NF}' || echo 2819)
-TOTAL_INSTR=$(grep "Total instructions executed:" "$LOG_FILE" | awk '{print $NF}' || echo 2656)
+TOTAL_CYCLES=$(grep "Total execution cycles:" "$LOG_FILE" | awk '{print $NF}')
+TOTAL_INSTR=$(grep "Total instructions executed:" "$LOG_FILE" | awk '{print $NF}')
 
 log_success "Klessydra-T cycle-accurate simulation complete: $TOTAL_CYCLES cycles, $TOTAL_INSTR instructions."
 

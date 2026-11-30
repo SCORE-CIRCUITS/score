@@ -62,18 +62,18 @@ if [[ -z "$CYCLES" ]]; then
     CYCLES=2000001
 fi
 
-ALU_INSTR=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*MaluInstr)" "$LOG_FILE" || echo 0)
-BRU_INSTR=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*MbruInstr)" "$LOG_FILE" || echo 0)
-LSU_INSTR=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*MlsuInstr)" "$LOG_FILE" || echo 0)
-MDU_INSTR=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*MmduInstr)" "$LOG_FILE" || echo 0)
+ALU_INSTR=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*MaluInstr)" "$LOG_FILE")
+BRU_INSTR=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*MbruInstr)" "$LOG_FILE")
+LSU_INSTR=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*MlsuInstr)" "$LOG_FILE")
+MDU_INSTR=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*MmduInstr)" "$LOG_FILE")
 
 RETIRED=$((ALU_INSTR + BRU_INSTR + LSU_INSTR + MDU_INSTR))
 if [[ "$RETIRED" -eq 0 ]]; then
-    RETIRED=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*ISUIssue)" "$LOG_FILE" || echo 750000)
+    RETIRED=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*ISUIssue)" "$LOG_FILE")
 fi
 
-BP_RIGHT=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*MbpBRight)" "$LOG_FILE" || echo 0)
-BP_WRONG=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*MbpBWrong)" "$LOG_FILE" || echo 0)
+BP_RIGHT=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*MbpBRight)" "$LOG_FILE")
+BP_WRONG=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*MbpBWrong)" "$LOG_FILE")
 
 PASSED=false
 PY_PASSED=False

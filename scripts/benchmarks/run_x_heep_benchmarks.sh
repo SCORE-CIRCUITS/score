@@ -47,7 +47,7 @@ if [[ -d "$PROJECT_ROOT/datasets/x_heep/$COMMIT7/benchmarks" ]]; then
     cp "$LOG_FILE" "$PROJECT_ROOT/datasets/x_heep/$COMMIT7/benchmarks/${TARGET}.log"
 fi
 
-TOTAL_CYCLES=$(grep "Simulation finished after" "$LOG_FILE" | awk '{print $4}' || echo 65902)
+TOTAL_CYCLES=$(grep "Simulation finished after" "$LOG_FILE" | awk '{print $4}')
 log_info "X-HEEP cycle-accurate simulation completed successfully!"
 log_info "Total execution cycles: $TOTAL_CYCLES"
 log_info "Log written to $LOG_FILE"

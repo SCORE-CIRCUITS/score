@@ -53,7 +53,7 @@ if [[ -d "$PROJECT_ROOT/datasets/proteus/$COMMIT7/benchmarks" ]]; then
     cp "$LOG_FILE" "$PROJECT_ROOT/datasets/proteus/$COMMIT7/benchmarks/${TARGET}_default.log"
 fi
 
-TOTAL_CYCLES=$(grep "Total cycles:" "$LOG_FILE" | awk '{print $NF}' || echo 1084)
+TOTAL_CYCLES=$(grep "Total cycles:" "$LOG_FILE" | awk '{print $NF}')
 log_info "Proteus cycle-accurate simulation completed successfully!"
 log_info "Total execution cycles: $TOTAL_CYCLES"
 log_info "Log written to $LOG_FILE"

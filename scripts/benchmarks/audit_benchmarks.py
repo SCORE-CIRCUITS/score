@@ -73,7 +73,13 @@ def audit() -> tuple[dict, int]:
             ec = r.get("evidence_class")
             m = r.get("metrics") or {}
             env = r.get("environment") or {}
-            default_sim = "literature_reported" if str(ec).startswith("literature") else "unknown"
+            tv = r.get("tool_versions") or {}
+            if str(ec).startswith("literature"):
+                default_sim = "literature_reported"
+            elif "verilator" in tv:
+                default_sim = "verilator"
+            else:
+                default_sim = "unknown"
             sim = str(r.get("simulator") or m.get("simulator") or env.get("simulator") or default_sim)
 
             if r.get("_path"):
