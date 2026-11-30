@@ -121,7 +121,7 @@ score_benchmark_get_commit() {
 }
 
 score_benchmark_verilator_version() {
-    verilator --version 2>/dev/null | head -1 | awk '{print $2}' || echo "unknown"
+    verilator --version | head -1 | awk '{print $2}'
 }
 
 score_benchmark_host_json() {

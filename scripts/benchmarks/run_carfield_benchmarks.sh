@@ -31,7 +31,7 @@ else
 fi
 
 HOSTNAME="$(hostname)"
-OS_STR="Linux-$(uname -r)-$(uname -m)-with-glibc$(getconf GNU_LIBC_VERSION 2>/dev/null || echo 2.34)"
+OS_STR="$(python3 -c 'import platform; print(platform.platform())')"
 SIMULATOR_STR="verilator-5.022"
 TOOLCHAIN_STR="${REPO_ROOT}/tools/riscv_toolchain_wrapper/riscv64-unknown-elf-"
 
@@ -76,7 +76,8 @@ for bench in "${BENCHMARKS[@]}"; do
     fi
 
     exec_cycles="${total_cycles}"
-    sim_speed_khz=$(grep -oP '\(\K[0-9.]+(?=\s*kHz\))' "${log_file}" | tail -n 1 || echo "null")
+    sim_speed_khz=$(grep -oP '\(\K[0-9.]+(?=\s*kHz\))' "${log_file}" | tail -n 1 || true)
+    sim_speed_khz="${sim_speed_khz:-null}"
 
     if [[ "${sim_status}" -eq 0 && "${exit_code}" == "0" ]]; then
         status_str="passed"

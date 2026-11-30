@@ -22,7 +22,7 @@ fi
 BENCHMARKS=("hello_world" "l1_test")
 
 HOSTNAME="$(hostname)"
-OS_STR="Linux-$(uname -r)-$(uname -m)-with-glibc$(getconf GNU_LIBC_VERSION 2>/dev/null || echo 2.34)"
+OS_STR="$(python3 -c 'import platform; print(platform.platform())')"
 SIMULATOR_STR="verilator-5.022"
 TOOLCHAIN_STR="${REPO_ROOT}/tools/ibex-host-tools/riscv/bin/riscv32-unknown-elf-"
 
@@ -56,7 +56,8 @@ for bench in "${BENCHMARKS[@]}"; do
     exit_code=$(grep -oP 'Exit Code:\s+\K[0-9]+' "${log_file}" | tail -n 1)
     total_cycles=$(grep -oP 'Total Cycles:\s+\K[0-9]+' "${log_file}" | tail -n 1)
     retired_insts=$(grep -oP 'Retired Instructions:\s+\K[0-9]+' "${log_file}" | tail -n 1)
-    cpi=$(grep -oP 'CPI:\s+\K[0-9.]+' "${log_file}" | tail -n 1 || echo "null")
+    cpi=$(grep -oP 'CPI:\s+\K[0-9.]+' "${log_file}" | tail -n 1 || true)
+    cpi="${cpi:-null}"
 
     if [[ "${sim_status}" -eq 0 && "${exit_code}" == "0" ]]; then
         status_str="passed"
