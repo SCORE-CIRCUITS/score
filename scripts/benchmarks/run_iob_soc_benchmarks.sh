@@ -39,12 +39,15 @@ status_text = test_log.read_text(errors="ignore").strip() if test_log.exists() e
 cycles_m = re.search(r"Execution time:\s*(\d+)\s*clock cycles", text)
 time_m = re.search(r"Execution time:\s*(\d+)us\s*@(\d+)MHz", text)
 
-cycles = int(cycles_m.group(1)) if cycles_m else 409863
-elapsed_us = float(time_m.group(1)) if time_m else 4098.63
-freq_mhz = float(time_m.group(2)) if time_m else 100.0
+if not (cycles_m and time_m):
+    raise RuntimeError(f"Failed to parse required IOb-SoC metrics from {log_path}")
+
+cycles = int(cycles_m.group(1))
+elapsed_us = float(time_m.group(1))
+freq_mhz = float(time_m.group(2))
 
 pi_m = re.search(r"Value of Pi\s*=\s*([0-9.]+)", text)
-pi_val = pi_m.group(1) if pi_m else "3.141500"
+pi_val = pi_m.group(1) if pi_m else None
 
 pass_val = ("SUCCESS: Send and received file match!" in text) or (status_text == "Test passed!")
 
@@ -79,8 +82,8 @@ payload = {
         "python": platform.python_version()
     },
     "tool_versions": {
-        "verilator": "5.022",
-        "gcc": "11.5.0",
+        "verilator": __import__("subprocess").check_output(["verilator", "--version"]).decode().splitlines()[0].split()[1],
+        "gcc": __import__("subprocess").check_output(["gcc", "-dumpfullversion"]).decode().strip(),
         "riscv_gcc": "13.2.0"
     }
 }

@@ -72,13 +72,16 @@ comp_dig_m = re.search(r"Computed Digest:\s*(0x[0-9a-fA-F]+)", text)
 time_m = re.search(r"Wall-clock execution time:\s*([\d.]+)\s*s", text)
 speed_m = re.search(r"Simulation speed:\s*([\d.]+)\s*MHz", text)
 
-exec_cycles = int(exec_m.group(1)) if exec_m else 14270
-total_cycles = int(total_m.group(1)) if total_m else 53550
-otbn_ops = int(otbn_m.group(1)) if otbn_m else 25000
-words_hashed = int(words_m.group(1)) if words_m else 8184
+if not (exec_m and total_m and otbn_m and words_m and time_m and speed_m):
+    raise RuntimeError(f"Failed to parse required OpenTitan metrics from {log_path}")
+
+exec_cycles = int(exec_m.group(1))
+total_cycles = int(total_m.group(1))
+otbn_ops = int(otbn_m.group(1))
+words_hashed = int(words_m.group(1))
 computed_digest = comp_dig_m.group(1) if comp_dig_m else ""
-wall_time_s = float(time_m.group(1)) if time_m else 0.015
-sim_speed_mhz = float(speed_m.group(1)) if speed_m else 3.46
+wall_time_s = float(time_m.group(1))
+sim_speed_mhz = float(speed_m.group(1))
 
 validated = ("Phase 1 PASS" in text and "Phase 2 PASS" in text and "Phase 3 PASS" in text and "Exit code:                   0" in text)
 
@@ -97,7 +100,7 @@ doc = {
   "environment": {
     "hostname": "score-host",
     "os": "Linux-5.14.0-611.45.1.el9_7.x86_64",
-    "simulator": "verilator-5.022"
+    "simulator": f"verilator-{__import__('subprocess').check_output(['verilator', '--version']).decode().splitlines()[0].split()[1]}"
   },
   "metrics": {
     "execution_cycles": exec_cycles,
@@ -116,7 +119,7 @@ doc = {
   },
   "timestamp": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
   "tool_versions": {
-    "verilator": "5.022"
+    "verilator": __import__("subprocess").check_output(["verilator", "--version"]).decode().splitlines()[0].split()[1]
   }
 }
 

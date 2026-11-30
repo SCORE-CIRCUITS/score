@@ -59,22 +59,31 @@ log_info "Running VeeR EH1 Verilator TEST=$TEST TB_MAX_CYCLES=$TB_MAX_CYCLES"
 (cd "$VEER_DIR" && ./obj_dir/Vtb_top) 2>&1 | tee "$LOG"
 
 # Parse Dhrystone metrics
-CYCLES="$(grep -E "Run time = [0-9]+ clocks" "$LOG" | head -n1 | sed -E 's/.*Run time = ([0-9]+) clocks.*/\1/')"
-DMIPS="$(grep -E "Dhrystones per Second per MHz: [0-9.]+" "$LOG" | head -n1 | sed -E 's/.*Dhrystones per Second per MHz: ([0-9.]+).*/\1/')"
-MINSTRET="$(grep -E "minstret = [0-9]+" "$LOG" | head -n1 | sed -E 's/.*minstret = ([0-9]+).*/\1/')"
-MCYCLE="$(grep -E "mcycle = [0-9]+" "$LOG" | head -n1 | sed -E 's/.*mcycle = ([0-9]+).*/\1/')"
+CYCLES="$(grep -E "Run time = [0-9]+ clocks" "$LOG" | head -n1 | sed -E 's/.*Run time = ([0-9]+) clocks.*/\1/' || true)"
+DMIPS="$(grep -E "Dhrystones per Second per MHz: [0-9.]+" "$LOG" | head -n1 | sed -E 's/.*Dhrystones per Second per MHz: ([0-9.]+).*/\1/' || true)"
+MINSTRET="$(grep -E "minstret = [0-9]+" "$LOG" | head -n1 | sed -E 's/.*minstret = ([0-9]+).*/\1/' || true)"
+MCYCLE="$(grep -E "mcycle = [0-9]+" "$LOG" | head -n1 | sed -E 's/.*mcycle = ([0-9]+).*/\1/' || true)"
+
+[[ -n "$DMIPS" ]] || { log_error "Failed to parse Dhrystones per Second per MHz from $LOG"; exit 1; }
+[[ -n "$CYCLES" || -n "$MCYCLE" ]] || { log_error "Failed to parse cycle count from $LOG"; exit 1; }
 
 VER="$(score_benchmark_verilator_version)"
 METRICS=$(python3 -c "
 import json
-dmips_val = float('$DMIPS') / 1757.0 if '$DMIPS' else 0.0
-cycles_val = int('$CYCLES') if '$CYCLES'.isdigit() and '$CYCLES' else int('$MCYCLE') if '$MCYCLE' else 0
-inst_val = int('$MINSTRET') if '$MINSTRET' else 0
-cpi_val = round(cycles_val / inst_val, 3) if inst_val > 0 else 0.0
+dmips_raw = float('$DMIPS')
+dmips_val = dmips_raw / 1757.0
+cycles_val = int('$CYCLES') if '$CYCLES'.isdigit() else int('$MCYCLE')
+raw_inst = int('$MINSTRET') if '$MINSTRET'.isdigit() else None
+if raw_inst is not None and 0 < raw_inst <= 2 * cycles_val:
+    inst_val = raw_inst
+    cpi_val = round(cycles_val / inst_val, 3)
+else:
+    inst_val = None
+    cpi_val = None
 
 out = {
     'dmips_per_mhz': round(dmips_val, 4),
-    'dhrystones_per_sec_per_mhz': float('$DMIPS') if '$DMIPS' else 0.0,
+    'dhrystones_per_sec_per_mhz': dmips_raw,
     'total_cycles': cycles_val,
     'instructions': inst_val,
     'cpi': cpi_val,

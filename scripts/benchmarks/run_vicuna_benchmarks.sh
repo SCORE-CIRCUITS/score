@@ -141,7 +141,7 @@ run_benchmark() {
     "python": "3.9.21"
   },
   "tool_versions": {
-    "verilator": "5.022",
+    "verilator": __import__("subprocess").check_output(["verilator", "--version"]).decode().splitlines()[0].split()[1],
     "clang": "20.1.8"
   }
 }

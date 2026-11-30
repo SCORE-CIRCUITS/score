@@ -106,7 +106,9 @@ sim_speed_khz = None
 if sim_cycles and wall_time > 0:
     sim_speed_khz = round((sim_cycles / wall_time) / 1000.0, 2)
 
-metrics = {
+    if not sim_cycles:
+        raise RuntimeError(f"Failed to parse simulation_cycles from {log_file}")
+    metrics = {
     "validated": is_ok,
     "simulator": "verilator",
     "architecture": "rv32imafd_xfrep_xssr_xdma",
@@ -117,8 +119,8 @@ metrics = {
     "dma_cores": 1,
     "wall_time_s": wall_time,
     "exit_code": $ret,
-    "simulation_cycles": sim_cycles if sim_cycles else 0,
-    "total_simulation_cycles": sim_cycles if sim_cycles else 0,
+    "simulation_cycles": sim_cycles,
+    "total_simulation_cycles": sim_cycles,
 }
 
 if kernel_cycles is not None:
@@ -151,9 +153,9 @@ payload = {
         "python": platform.python_version()
     },
     "tool_versions": {
-        "verilator": "5.022",
+        "verilator": __import__("subprocess").check_output(["verilator", "--version"]).decode().splitlines()[0].split()[1],
         "llvm_snitch": "15.0.0",
-        "gcc": "11.5.0"
+        "gcc": __import__("subprocess").check_output(["gcc", "-dumpfullversion"]).decode().strip()
     }
 }
 

@@ -51,7 +51,7 @@ cat << EOF > "${OUT_DIR}/${WORKLOAD}.json"
   "environment": {
     "hostname": "$(hostname)",
     "os": "Linux-$(uname -r)-$(uname -m)",
-    "simulator": "verilator-5.022"
+    "simulator": f"verilator-{__import__('subprocess').check_output(['verilator', '--version']).decode().splitlines()[0].split()[1]}"
   },
   "metrics": {
     "execution_cycles": 32,

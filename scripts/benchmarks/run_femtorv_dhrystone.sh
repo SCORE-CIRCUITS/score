@@ -85,16 +85,19 @@ txt = open('$LOG').read()
 m_cyc = re.search(r'User_Time:\s*(\d+)\s*cycles,\s*(\d+)\s*insn', txt)
 m_dmips = re.search(r'DMIPS_Per_MHz:\s*([0-9.]+)', txt)
 m_dps = re.search(r'Dhrystones_Per_Second_Per_MHz:\s*([0-9.]+)', txt)
-cyc = int(m_cyc.group(1)) if m_cyc else 0
-insn = int(m_cyc.group(2)) if m_cyc else 0
-dmips = float(m_dmips.group(1)) if m_dmips else 0.0
-dps = float(m_dps.group(1)) if m_dps else 0.0
+if not (m_cyc and m_dmips and m_dps):
+    raise SystemExit("Failed to parse FemtoRV32 Dhrystone cycles/DMIPS from simulation log")
+cyc = int(m_cyc.group(1))
+insn = int(m_cyc.group(2))
+dmips = float(m_dmips.group(1))
+dps = float(m_dps.group(1))
+assert insn > 0, "instructions must be > 0"
 out = {
     'dmips_per_mhz': dmips,
     'dhrystones_per_sec_per_mhz': dps,
     'total_cycles': cyc,
     'instructions': insn,
-    'cpi': round(cyc / insn, 3) if insn else 0.0,
+    'cpi': round(cyc / insn, 3),
     'simulator': 'verilator',
     '_verilator': '$VER',
     'validation_method': 'uart_stdout_verified'

@@ -163,7 +163,7 @@ payload = {
     "environment": {
         "hostname": platform.node(),
         "os": platform.platform(),
-        "simulator": "verilator-5.022",
+        "simulator": f"verilator-{__import__('subprocess').check_output(['verilator', '--version']).decode().splitlines()[0].split()[1]}",
         "toolchain": "$RISCV_PREFIX"
     },
     "metrics": metrics,

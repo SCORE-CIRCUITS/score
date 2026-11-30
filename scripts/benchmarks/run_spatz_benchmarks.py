@@ -101,12 +101,12 @@ def run_benchmark(item: dict) -> dict:
 
     # Parse cycles: "The execution took <N> cycles."
     m_cyc = re.search(r"The execution took\s+(\d+)\s+cycles", stdout)
-    cycles = int(m_cyc.group(1)) if m_cyc else 0
-
-    # Parse performance: "The performance is <N> OP/1000cycle (<U>%o utilization)."
     m_perf = re.search(r"The performance is\s+(\d+)\s+OP/1000cycle\s+\((\d+)%o\s+utilization\)", stdout)
-    op_per_1000cyc = int(m_perf.group(1)) if m_perf else 0
-    utilization_permille = int(m_perf.group(2)) if m_perf else 0
+    if not m_cyc or not m_perf:
+        raise RuntimeError(f"Failed to parse Spatz cycles/performance from {workload} stdout")
+    cycles = int(m_cyc.group(1))
+    op_per_1000cyc = int(m_perf.group(1))
+    utilization_permille = int(m_perf.group(2))
     utilization_pct = utilization_permille / 10.0
     ops_per_cycle = op_per_1000cyc / 1000.0
 

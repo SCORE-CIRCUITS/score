@@ -104,12 +104,14 @@ metrics = {
     "total_cycles": ticks,
     "instructions_retired": int(retired_m.group(1)) if retired_m else None,
     "ipc": float(ipc_m.group(1)) if ipc_m else None,
-    "cpi": round(ticks / (int(retired_m.group(1)) if retired_m else 1), 3),
+    "cpi": round(ticks / int(retired_m.group(1)), 3) if retired_m else None,
     "tb_cycles": int(tb_cycles_m.group(1)) if tb_cycles_m else ticks,
     "validated": valid,
     "simulator": "verilator"
 }
 
+import platform, socket, subprocess
+verilator_ver = subprocess.check_output(["verilator", "--version"]).decode().splitlines()[0].split()[1]
 result = {
     "schema": "score.benchmark_results.v1",
     "evidence_class": "score_measured",
@@ -121,12 +123,12 @@ result = {
     "metrics": metrics,
     "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
+        "hostname": socket.gethostname(),
+        "platform": platform.platform(),
+        "python": platform.python_version()
     },
     "tool_versions": {
-        "verilator": "5.022"
+        "verilator": verilator_ver
     }
 }
 with open(out_path, "w") as f:
@@ -170,11 +172,14 @@ retired_m = re.search(r"Retired Instructions:\s*(\d+)", text)
 ipc_m = re.search(r"IPC:\s*([\d.]+)", text)
 valid = "Execution ends" in text and "Result:               PASS" in text
 
-runs = int(runs_m.group(1)) if runs_m else 10000
-cycles = int(user_time_m.group(1)) if user_time_m else 0
-insns = int(user_time_m.group(2)) if user_time_m else 0
-dmips = float(dmips_m.group(1)) if dmips_m else 0.402
-dhry_sec = int(dhry_mhz_m.group(1)) if dhry_mhz_m else 708
+if not (runs_m and user_time_m and dmips_m and dhry_mhz_m):
+    raise SystemExit(f"Failed to parse required RV12 Dhrystone metrics from {log_path}")
+
+runs = int(runs_m.group(1))
+cycles = int(user_time_m.group(1))
+insns = int(user_time_m.group(2))
+dmips = float(dmips_m.group(1))
+dhry_sec = int(dhry_mhz_m.group(1))
 
 metrics = {
     "dhrystone_dmips_per_mhz": dmips,
@@ -206,7 +211,7 @@ result = {
         "python": "3.9.25"
     },
     "tool_versions": {
-        "verilator": "5.022"
+        "verilator": __import__("subprocess").check_output(["verilator", "--version"]).decode().splitlines()[0].split()[1]
     }
 }
 with open(out_path, "w") as f:

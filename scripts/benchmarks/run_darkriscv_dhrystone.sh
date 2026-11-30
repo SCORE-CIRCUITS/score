@@ -80,14 +80,17 @@ runs_m = re.search(r"Execution starts,\s*(\d+)\s*runs", text)
 if not dhry_sec_m or not dmips_m:
     raise SystemExit("could not parse DarkRISCV Dhrystone results (need Dhrystones per Second and DMIPS)")
 
+if not pipe_m:
+    raise SystemExit("could not parse DarkRISCV Pipeline Report (clocks, instr, CPI)")
+
 dhry_sec = int(dhry_sec_m.group(1))
 dmips = int(dmips_m.group(1))
-runs = int(runs_m.group(1)) if runs_m else 100
+runs = int(runs_m.group(1)) if runs_m else None
 clock_mhz = 100
 
-clocks = int(pipe_m.group(1)) if pipe_m else 0
-instrs = int(pipe_m.group(2)) if pipe_m else 0
-cpi = float(pipe_m.group(3)) if pipe_m else 0.0
+clocks = int(pipe_m.group(1))
+instrs = int(pipe_m.group(2))
+cpi = float(pipe_m.group(3))
 
 dmips_per_mhz = round(dhry_sec / (1757.0 * clock_mhz), 4)
 

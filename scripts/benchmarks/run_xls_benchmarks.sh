@@ -69,16 +69,19 @@ err_m = re.search(r"Total verification errors:\s*(\d+)", text)
 time_m = re.search(r"Execution time:\s*([\d.]+)\s*ms", text)
 speed_m = re.search(r"Simulation speed:\s*([\d.]+)\s*MHz", text)
 
-sim_cycles = int(cycles_m.group(1)) if cycles_m else 0
-tree_ops = int(tree_m.group(1)) if tree_m else 0
-mul_ops = int(mul_m.group(1)) if mul_m else 0
-val_ops = int(val_m.group(1)) if val_m else 0
-rep_ops = int(rep_m.group(1)) if rep_m else 0
-uart_ok = int(uart_m.group(1)) if uart_m else 0
-uart_total = int(uart_m.group(2)) if uart_m else 0
-errors = int(err_m.group(1)) if err_m else 1
-wall_time_ms = float(time_m.group(1)) if time_m else 0.0
-sim_speed_mhz = float(speed_m.group(1)) if speed_m else 0.0
+if not (cycles_m and tree_m and mul_m and val_m and rep_m and uart_m and err_m and time_m and speed_m):
+    raise RuntimeError(f"Failed to parse required XLS simulation metrics from {log_path}")
+
+sim_cycles = int(cycles_m.group(1))
+tree_ops = int(tree_m.group(1))
+mul_ops = int(mul_m.group(1))
+val_ops = int(val_m.group(1))
+rep_ops = int(rep_m.group(1))
+uart_ok = int(uart_m.group(1))
+uart_total = int(uart_m.group(2))
+errors = int(err_m.group(1))
+wall_time_ms = float(time_m.group(1))
+sim_speed_mhz = float(speed_m.group(1))
 
 validated = (errors == 0 and "PASSED" in text and uart_ok == uart_total and uart_total > 0)
 total_ops = tree_ops + mul_ops + val_ops + rep_ops + uart_ok
@@ -113,11 +116,11 @@ doc = {
     },
     "generated_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
     "host": {
-        "hostname": "score-host",
-        "platform": sys.platform
+        "hostname": __import__("socket").gethostname(),
+        "platform": __import__("platform").platform()
     },
     "tool_versions": {
-        "verilator": "5.022"
+        "verilator": __import__("subprocess").check_output(["verilator", "--version"]).decode().splitlines()[0].split()[1]
     }
 }
 

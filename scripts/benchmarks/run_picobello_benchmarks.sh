@@ -29,7 +29,7 @@ fi
 
 HOSTNAME="$(hostname)"
 OS_STR="$(python3 -c 'import platform; print(platform.platform())')"
-SIMULATOR_STR="verilator-5.022"
+SIMULATOR_STR="verilator-$(verilator --version | head -1 | awk '{print $2}')"
 TOOLCHAIN_STR="${REPO_ROOT}/datasets/gemmini/workshop/chipyard/.conda-env/riscv-tools/bin/riscv64-unknown-elf-"
 
 for bench in "${BENCHMARKS[@]}"; do

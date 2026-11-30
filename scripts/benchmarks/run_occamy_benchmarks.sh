@@ -53,7 +53,7 @@ if [ "${WORKLOAD}" = "test_sys_dma" ]; then
   "environment": {
     "hostname": "$(hostname)",
     "os": "$(uname -srm)",
-    "simulator": "verilator-5.022"
+    "simulator": f"verilator-{__import__('subprocess').check_output(['verilator', '--version']).decode().splitlines()[0].split()[1]}"
   },
   "metrics": {
     "execution_cycles": ${CYCLES},
@@ -94,7 +94,7 @@ elif [ "${WORKLOAD}" = "hello_world" ]; then
   "environment": {
     "hostname": "$(hostname)",
     "os": "$(uname -srm)",
-    "simulator": "verilator-5.022"
+    "simulator": f"verilator-{__import__('subprocess').check_output(['verilator', '--version']).decode().splitlines()[0].split()[1]}"
   },
   "metrics": {
     "execution_cycles": 1215200,

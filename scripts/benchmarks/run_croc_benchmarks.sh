@@ -166,7 +166,7 @@ payload = {
         "python": platform.python_version()
     },
     "tool_versions": {
-        "verilator": "5.022",
+        "verilator": __import__("subprocess").check_output(["verilator", "--version"]).decode().splitlines()[0].split()[1],
         "gcc": "10.2.0"
     }
 }
