@@ -8,7 +8,7 @@ PROFILE="soc_verilator"
 CONFIG="8core_cv32e40p_tcdm128k"
 
 CLUSTER_DIR="$SCORE_ROOT/tools/pulp-cluster"
-COMMIT=$(git -C "$CLUSTER_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "caaa9735")
+COMMIT=$(git -C "$CLUSTER_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 DATASET_DIR="$SCORE_ROOT/datasets/pulp_cluster/$COMMIT/benchmarks"
 SIM_DIR="$SCORE_ROOT/scripts/assets/pulp_cluster"
 SIM_BINARY="$SIM_DIR/obj_dir/Vtb_pulp_cluster_verilator"

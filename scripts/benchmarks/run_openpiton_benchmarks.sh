@@ -9,7 +9,7 @@ PROFILE="soc_verilator"
 CONFIG="openpiton_ariane_1tile"
 
 PITON_DIR="$SCORE_ROOT/tools/openpiton"
-COMMIT=$(git -C "$PITON_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "4e8ab3db")
+COMMIT=$(git -C "$PITON_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 DATASET_DIR="$SCORE_ROOT/datasets/$PLATFORM/$COMMIT/benchmarks"
 mkdir -p "$DATASET_DIR"
 

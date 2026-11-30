@@ -53,9 +53,9 @@ for bench in "${BENCHMARKS[@]}"; do
     cat "${log_file}"
 
     # Extract metrics from simulation output
-    exit_code=$(grep -oP 'Exit Code:\s+\K[0-9]+' "${log_file}" | tail -n 1 || echo "-1")
-    total_cycles=$(grep -oP 'Total Cycles:\s+\K[0-9]+' "${log_file}" | tail -n 1 || echo "0")
-    retired_insts=$(grep -oP 'Retired Instructions:\s+\K[0-9]+' "${log_file}" | tail -n 1 || echo "0")
+    exit_code=$(grep -oP 'Exit Code:\s+\K[0-9]+' "${log_file}" | tail -n 1)
+    total_cycles=$(grep -oP 'Total Cycles:\s+\K[0-9]+' "${log_file}" | tail -n 1)
+    retired_insts=$(grep -oP 'Retired Instructions:\s+\K[0-9]+' "${log_file}" | tail -n 1)
     cpi=$(grep -oP 'CPI:\s+\K[0-9.]+' "${log_file}" | tail -n 1 || echo "null")
 
     if [[ "${sim_status}" -eq 0 && "${exit_code}" == "0" ]]; then

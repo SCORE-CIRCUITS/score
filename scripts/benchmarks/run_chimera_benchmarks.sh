@@ -8,7 +8,7 @@ PROFILE="soc_verilator"
 CONFIG="cheshire_cva6_5x_snitch_cluster_memisl32k"
 
 CHIMERA_DIR="$SCORE_ROOT/tools/chimera"
-COMMIT=$(git -C "$CHIMERA_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "208b36ef")
+COMMIT=$(git -C "$CHIMERA_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 DATASET_DIR="$SCORE_ROOT/datasets/chimera/$COMMIT/benchmarks"
 SIM_DIR="$SCORE_ROOT/scripts/assets/chimera"
 SIM_BINARY="$SIM_DIR/obj_dir/Vtb_chimera_verilator"

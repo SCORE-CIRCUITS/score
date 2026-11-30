@@ -8,7 +8,7 @@ PROFILE="soc_verilator"
 CONFIG="cva6_cfg0"
 
 CHESHIRE_DIR="$SCORE_ROOT/tools/cheshire"
-COMMIT=$(git -C "$CHESHIRE_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "a31da013")
+COMMIT=$(git -C "$CHESHIRE_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 DATASET_DIR="$SCORE_ROOT/datasets/cheshire/$COMMIT/benchmarks"
 SIM_BINARY="$CHESHIRE_DIR/target/sim/verilator/build/cfg0-gcc/Vcheshire_top_verilator"
 

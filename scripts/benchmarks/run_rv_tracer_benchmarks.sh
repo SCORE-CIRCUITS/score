@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 TOOL_DIR="${REPO_ROOT}/tools/rv-tracer"
-COMMIT=$(git -C "$TOOL_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "b7e65fd7")
+COMMIT=$(git -C "$TOOL_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 OUT_DIR="${REPO_ROOT}/datasets/rv_tracer/${COMMIT}/benchmarks"
 BIN="${REPO_ROOT}/datasets/rv_tracer/${COMMIT}/source_snapshot/obj_dir/Vrv_tracer_smoke_top"
 

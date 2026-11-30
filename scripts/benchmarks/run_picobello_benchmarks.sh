@@ -60,18 +60,18 @@ for bench in "${BENCHMARKS[@]}"; do
 
     # Extract metrics from simulation output
     # Pattern: [SLINK] Hart 0 finished with code 0 (cycle 426699)
-    exit_code=$(grep -oP 'Hart 0 finished with code \K[0-9]+' "${log_file}" | tail -n 1 || echo "")
+    exit_code=$(grep -oP 'Hart 0 finished with code \K[0-9]+' "${log_file}" | tail -n 1)
     if [[ -z "${exit_code}" ]]; then
         exit_code="${sim_status}"
     fi
 
     # Cycles
-    total_cycles=$(grep -oP '\[VLT\] Simulated \K[0-9]+' "${log_file}" | tail -n 1 || echo "")
+    total_cycles=$(grep -oP '\[VLT\] Simulated \K[0-9]+' "${log_file}" | tail -n 1)
     if [[ -z "${total_cycles}" ]]; then
-        total_cycles=$(grep -oP 'finished with code \d+ \(cycle \K[0-9]+' "${log_file}" | tail -n 1 || echo "0")
+        total_cycles=$(grep -oP 'finished with code \d+ \(cycle \K[0-9]+' "${log_file}" | tail -n 1)
     fi
 
-    exec_cycles=$(grep -oP 'finished with code \d+ \(cycle \K[0-9]+' "${log_file}" | tail -n 1 || echo "${total_cycles}")
+    exec_cycles=$(grep -oP 'finished with code \d+ \(cycle \K[0-9]+' "${log_file}" | tail -n 1)
 
     sim_speed_khz=$(grep -oP '\(\K[0-9.]+(?=\s*kHz\))' "${log_file}" | tail -n 1 || echo "null")
 

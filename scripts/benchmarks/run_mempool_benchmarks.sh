@@ -8,7 +8,7 @@ PROFILE="soc_verilator"
 CONFIG="minpool_16cores"
 
 MEMPOOL_DIR="$SCORE_ROOT/tools/mempool"
-COMMIT=$(git -C "$MEMPOOL_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "88a20ceb")
+COMMIT=$(git -C "$MEMPOOL_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 DATASET_DIR="$SCORE_ROOT/datasets/mempool/$COMMIT/benchmarks"
 SIM_BINARY="$MEMPOOL_DIR/hardware/verilator_build/Vmempool_tb_verilator"
 APPS_DIR="$MEMPOOL_DIR/software/apps/baremetal"

@@ -62,7 +62,7 @@ for bench in "${BENCHMARKS[@]}"; do
     cat "${log_file}"
 
     # Extract metrics from simulation output
-    exit_code=$(grep -oP '\[SLINK\] (?:SUCCESS|FAILED: return code \K[0-9]+)' "${log_file}" | tail -n 1 || echo "")
+    exit_code=$(grep -oP '\[SLINK\] (?:SUCCESS|FAILED: return code \K[0-9]+)' "${log_file}" | tail -n 1)
     if [[ "${exit_code}" == "[SLINK] SUCCESS" || "${exit_code}" == "SUCCESS" ]]; then
         exit_code=0
     elif [[ -z "${exit_code}" ]]; then
@@ -70,9 +70,9 @@ for bench in "${BENCHMARKS[@]}"; do
     fi
 
     # Cycles
-    total_cycles=$(grep -oP '\[VLT\] Simulated \K[0-9]+' "${log_file}" | tail -n 1 || echo "")
+    total_cycles=$(grep -oP '\[VLT\] Simulated \K[0-9]+' "${log_file}" | tail -n 1)
     if [[ -z "${total_cycles}" ]]; then
-        total_cycles=$(grep -oP 'cycle \K[0-9]+' "${log_file}" | tail -n 1 || echo "0")
+        total_cycles=$(grep -oP 'cycle \K[0-9]+' "${log_file}" | tail -n 1)
     fi
 
     exec_cycles="${total_cycles}"

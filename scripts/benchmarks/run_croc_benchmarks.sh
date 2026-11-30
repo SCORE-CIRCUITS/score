@@ -8,7 +8,7 @@ PROFILE="soc_verilator"
 CONFIG="cve2_idma"
 
 CROC_DIR="$SCORE_ROOT/tools/croc"
-COMMIT=$(git -C "$CROC_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "5cf46130")
+COMMIT=$(git -C "$CROC_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 DATASET_DIR="$SCORE_ROOT/datasets/croc/$COMMIT/benchmarks"
 SIM_BINARY="$CROC_DIR/verilator/obj_dir/Vtb_croc_soc"
 

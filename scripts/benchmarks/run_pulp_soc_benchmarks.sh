@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 TOOL_DIR="${REPO_ROOT}/tools/pulp-soc"
-COMMIT=$(git -C "$TOOL_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "bf65372a")
+COMMIT=$(git -C "$TOOL_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 OUT_DIR="${REPO_ROOT}/datasets/pulp_soc/${COMMIT}/benchmarks"
 RTL_DIR="${REPO_ROOT}/datasets/pulp_soc/${COMMIT}/rtl_designs/pulp_soc_snapshot"
 

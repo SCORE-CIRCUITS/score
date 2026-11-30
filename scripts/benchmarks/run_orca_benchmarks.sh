@@ -35,9 +35,12 @@ GHDL_BIN="${GHDL:-/home/yongfu/.local/bin/ghdl}"
 
 log_info "Analyzing Orca RTL and testbench..."
 (cd "$ORCA_DIR" && \
-    rm -f ip/orca/hdl/work-obj08.cf && \
-    "$GHDL_BIN" -i --std=08 -frelaxed --ieee=synopsys -fsynopsys --workdir=ip/orca/hdl ip/orca/hdl/*.vhd orca_testbench.vhd && \
-    "$GHDL_BIN" -m --std=08 -frelaxed --ieee=synopsys -fsynopsys -Pip/orca/hdl --workdir=ip/orca/hdl orca_testbench)
+    while IFS= read -r f; do
+        f="${f%$'\r'}"
+        [[ -z "$f" || "$f" == \#* ]] && continue
+        "$GHDL_BIN" -a --std=08 -frelaxed --ieee=synopsys -fsynopsys -Pip/orca/hdl --workdir=ip/orca/hdl "ip/orca/hdl/$f"
+    done < ip/orca/hdl/Filelist && \
+    "$GHDL_BIN" -a --std=08 -frelaxed --ieee=synopsys -fsynopsys -Pip/orca/hdl --workdir=ip/orca/hdl orca_testbench.vhd)
 
 LOG_FILE="$BENCH_DIR/${TARGET}_default.log"
 log_info "Executing Orca cycle-by-cycle simulation via GHDL..."

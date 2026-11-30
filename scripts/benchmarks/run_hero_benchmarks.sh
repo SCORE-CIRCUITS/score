@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 TOOL_DIR="${REPO_ROOT}/tools/hero"
-COMMIT=$(git -C "$TOOL_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "c8481a93")
+COMMIT=$(git -C "$TOOL_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 OUT_DIR="${REPO_ROOT}/datasets/hero/${COMMIT}/benchmarks"
 
 mkdir -p "${OUT_DIR}"

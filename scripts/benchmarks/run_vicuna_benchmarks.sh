@@ -12,7 +12,7 @@ if [ ! -d "$TOOL_DIR" ]; then
     exit 1
 fi
 
-COMMIT="$(git -C "$TOOL_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "debfb03a")"
+COMMIT="$(git -C "$TOOL_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)"
 DATASET_DIR="$SCORE_ROOT/datasets/$CORE_NAME/$COMMIT/benchmarks"
 mkdir -p "$DATASET_DIR"
 

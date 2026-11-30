@@ -142,16 +142,29 @@ def main() -> None:
         ("BlackParrot Dual", 2400, 412.6), ("BlackParrot Quad", 2600, 398.0), ("SmallBOOM", 2450, 595.0),
         ("SonicBOOM", 3400, 782.5), ("OpenC910", 7300, 820.4), ("XiangShan", 10000, 845.6),
     ]
+    def get_vec_ops(core_name: str, wl: str) -> float:
+        for r in vec_doc["results"]:
+            if r.get("core") == core_name and r.get("workload") == wl:
+                m = r.get("metrics") or {}
+                ops = m.get("performance_ops_per_cycle") or m.get("ops_per_cycle")
+                if ops is not None:
+                    return float(ops)
+        raise KeyError(f"Missing Ops/cycle in vector aggregated_results.json for {core_name}/{wl}")
+
     # Cat 3 Option 2 unit areas (incl. local VRF/SPM, excl. shared L2/L3):
     # CV32E40P XPULP=35, Spatz 2-PE=394 (2x197), Gemmini=858, Vortex~1650, Ara 4L=2290, AraXL 8L=3900
     # Excludes ISA/analytical IME Tile reference from hardware Pareto frontier P_3
     cat3_raw = [
-        ("CV32E40P XPULP", 35.0, 0.181), ("XLS HLS", 45.0, 3.97), ("Vicuna", 48.0, 6.46),
-        ("Spatz 2-PE (FP32)", 394.0, 31.13), ("Ara 4L", 2290.0, 7.87),
-        ("AraXL 8L", 3900.0, 2.47), ("Gemmini", 858.0, 450.80),
-        ("Vortex", 1650.0, 15.12),
+        ("CV32E40P XPULP", 35.0, get_vec_ops("cv32e40p", "fconv2d")),
+        ("XLS HLS", 45.0, 3.97),
+        ("Vicuna", 48.0, get_vec_ops("vicuna", "fmatmul")),
+        ("Spatz 2-PE (FP32)", 394.0, get_vec_ops("spatz", "fmatmul_sp")),
+        ("Ara 4L", 2290.0, get_vec_ops("ara", "fmatmul")),
+        ("AraXL 8L", 3900.0, get_vec_ops("araxl", "fmatmul")),
+        ("Gemmini", 858.0, get_vec_ops("gemmini", "tiled_matmul_ws_128_256_256")),
+        ("Vortex", 1650.0, get_vec_ops("vortex", "opencl_vecadd")),
     ]
-    cat3_isa_projected_reference = [("IME Tile", 310.0, 128.0)]
+    cat3_isa_projected_reference = [("IME Tile", 310.0, get_vec_ops("matrix_extensions", "tile_gemm_int8"))]
     p1 = pareto_set(cat1_pts)
     p2 = pareto_set(cat2_pts)
     p3_raw = pareto_set(cat3_raw)

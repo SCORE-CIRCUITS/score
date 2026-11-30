@@ -8,7 +8,7 @@ PROFILE="soc_vector_verilator"
 CONFIG="cva6_2clusters_8lanes_vlen4096"
 
 ARA_DIR="$SCORE_ROOT/tools/araxl"
-COMMIT=$(git -C "$ARA_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "bc876e2a")
+COMMIT=$(git -C "$ARA_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 DATASET_DIR="$SCORE_ROOT/datasets/araxl/$COMMIT/benchmarks"
 SIM_BINARY="$ARA_DIR/hardware/build/verilator/Vara_tb_verilator"
 APPS_DIR="$ARA_DIR/apps/bin"

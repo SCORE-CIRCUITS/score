@@ -8,7 +8,7 @@ PROFILE="soc_verilator"
 CONFIG="cv32e40p_tcls"
 
 SI_DIR="$SCORE_ROOT/tools/safety-island"
-COMMIT=$(git -C "$SI_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "584eb697")
+COMMIT=$(git -C "$SI_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 DATASET_DIR="$SCORE_ROOT/datasets/safety_island/$COMMIT/benchmarks"
 SIM_DIR="$SCORE_ROOT/scripts/assets/safety_island"
 SIM_BINARY="$SIM_DIR/obj_dir/Vtb_safety_island_verilator"

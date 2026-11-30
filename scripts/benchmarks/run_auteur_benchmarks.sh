@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 TOOL_DIR="${REPO_ROOT}/tools/auteur"
-COMMIT=$(git -C "$TOOL_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "8951b3cf")
+COMMIT=$(git -C "$TOOL_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 OUT_DIR="${REPO_ROOT}/datasets/auteur/${COMMIT}/benchmarks"
 BIN="${REPO_ROOT}/datasets/auteur/${COMMIT}/verification/verilator_obj_tb_auteur_fifo/Vtb_auteur_fifo"
 

@@ -62,10 +62,10 @@ log_info "Running VeeR EH2 Verilator TEST=$TEST TB_MAX_CYCLES=$TB_MAX_CYCLES"
 (cd "$VEER_DIR" && ./obj_dir/Vtb_top) 2>&1 | tee "$LOG"
 
 # Parse Dhrystone metrics
-CYCLES="$(grep -E "Run time = [0-9]+ clocks" "$LOG" | head -n1 | sed -E 's/.*Run time = ([0-9]+) clocks.*/\1/' || echo "")"
-DMIPS="$(grep -E "Dhrystones per Second per MHz: [0-9.]+" "$LOG" | head -n1 | sed -E 's/.*Dhrystones per Second per MHz: ([0-9.]+).*/\1/' || echo "")"
-MINSTRET="$(grep -E "minstret = [0-9]+" "$LOG" | head -n1 | sed -E 's/.*minstret = ([0-9]+).*/\1/' || echo "")"
-MCYCLE="$(grep -E "mcycle = [0-9]+" "$LOG" | head -n1 | sed -E 's/.*mcycle = ([0-9]+).*/\1/' || echo "")"
+CYCLES="$(grep -E "Run time = [0-9]+ clocks" "$LOG" | head -n1 | sed -E 's/.*Run time = ([0-9]+) clocks.*/\1/')"
+DMIPS="$(grep -E "Dhrystones per Second per MHz: [0-9.]+" "$LOG" | head -n1 | sed -E 's/.*Dhrystones per Second per MHz: ([0-9.]+).*/\1/')"
+MINSTRET="$(grep -E "minstret = [0-9]+" "$LOG" | head -n1 | sed -E 's/.*minstret = ([0-9]+).*/\1/')"
+MCYCLE="$(grep -E "mcycle = [0-9]+" "$LOG" | head -n1 | sed -E 's/.*mcycle = ([0-9]+).*/\1/')"
 
 VER="$(score_benchmark_verilator_version)"
 METRICS=$(python3 -c "

@@ -8,7 +8,7 @@ PROFILE="soc_verilator"
 CONFIG="snitch_cluster_8cores_1dma"
 
 SNITCH_DIR="$SCORE_ROOT/tools/snitch-cluster"
-COMMIT=$(git -C "$SNITCH_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "1defbef7")
+COMMIT=$(git -C "$SNITCH_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 DATASET_DIR="$SCORE_ROOT/datasets/snitch_cluster/$COMMIT/benchmarks"
 SIM_BINARY="$SNITCH_DIR/target/sim/build/bin/snitch_cluster_bin.vlt"
 TESTS_DIR="$SNITCH_DIR/sw/tests/build"

@@ -13,7 +13,7 @@ if [ ! -d "$IOB_DIR" ]; then
     IOB_DIR="$SCORE_ROOT/tools/iob-soc"
 fi
 
-COMMIT=$(git -C "$IOB_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "f9cb9558")
+COMMIT=$(git -C "$IOB_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 DATASET_DIR="$SCORE_ROOT/datasets/$PLATFORM/$COMMIT/benchmarks"
 mkdir -p "$DATASET_DIR"
 

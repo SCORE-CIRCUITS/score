@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 TOOL_DIR="${REPO_ROOT}/tools/occamy"
-COMMIT=$(git -C "$TOOL_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "d5d0d832")
+COMMIT=$(git -C "$TOOL_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 OUT_DIR="${REPO_ROOT}/datasets/occamy/${COMMIT}/benchmarks"
 SIM_BIN="${REPO_ROOT}/scripts/assets/occamy/Voccamy_sim"
 

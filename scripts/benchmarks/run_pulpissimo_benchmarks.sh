@@ -8,7 +8,7 @@ PROFILE="soc_verilator"
 CONFIG="cv32e40p_fll"
 
 PULPISSIMO_DIR="$SCORE_ROOT/tools/pulpissimo"
-COMMIT=$(git -C "$PULPISSIMO_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8 || echo "e30ce2ec")
+COMMIT=$(git -C "$PULPISSIMO_DIR" rev-parse HEAD 2>/dev/null | cut -c1-8)
 DATASET_DIR="$SCORE_ROOT/datasets/pulpissimo/$COMMIT/benchmarks"
 DATASET_MIRROR="$SCORE_ROOT/datasets/pulpissimo/bfc3d9a1/benchmarks"
 SIM_BINARY="$PULPISSIMO_DIR/build/verilator/obj_dir/Vtb_pulp"
