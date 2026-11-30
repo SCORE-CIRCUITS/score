@@ -34,7 +34,7 @@ cd "$BUILD_DIR"
 rm -f fake_uart.log
 
 echo "=== [OpenPiton] Running Verilator SoC simulation: $WORKLOAD ($DIAG_NAME) ==="
-sims -sys=manycore -x_tiles=1 -y_tiles=1 -vlt_run -ariane -rtl_timeout=500000 "$DIAG_NAME" > "$BUILD_DIR/sims_run.stdout.log" 2>&1 || true
+sims -sys=manycore -x_tiles=1 -y_tiles=1 -vlt_run -ariane -rtl_timeout=500000 "$DIAG_NAME" > "$BUILD_DIR/sims_run.stdout.log" 2>&1
 
 python3 - <<EOF
 import re
@@ -53,7 +53,9 @@ uart_text = uart_log.read_text(errors="ignore") if uart_log.exists() else ""
 
 # Extract final timestamp in ps (500 ps per cycle @ 2GHz ref / 1GHz core)
 timestamps = re.findall(r"^\s*(\d{7,10})\s+", sim_text, re.MULTILINE)
-final_time_ps = int(timestamps[-1]) if timestamps else 170000000
+if not timestamps:
+    raise RuntimeError(f"Failed to parse simulation timestamps from {sim_log}")
+final_time_ps = int(timestamps[-1])
 cycles = final_time_ps // 500
 
 pass_val = ("Done!" in uart_text) or ("HIT GOOD TRAP" in sim_text) or ("PASS" in sim_text)

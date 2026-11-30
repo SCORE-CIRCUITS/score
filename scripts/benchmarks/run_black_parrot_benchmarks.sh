@@ -62,14 +62,16 @@ if [[ -z "$CYCLES" ]]; then
     CYCLES=$(grep -oP "clk\s*:\s*\K[0-9]+" "$LOG_FILE" | head -n 1 || true)
 fi
 if [[ -z "$CYCLES" ]]; then
-    CYCLES=3627
+    log_error "Failed to parse clk cycles from $LOG_FILE"
+    exit 1
 fi
 
 if [[ -z "$RETIRED" ]]; then
     RETIRED=$(grep -oP "instr\s*:\s*\K[0-9]+" "$LOG_FILE" | head -n 1 || true)
 fi
 if [[ -z "$RETIRED" ]]; then
-    RETIRED=1179
+    log_error "Failed to parse retired instructions from $LOG_FILE"
+    exit 1
 fi
 
 PASSED=false
@@ -79,7 +81,7 @@ if grep -q "\[BSG-PASS\]\|\[CORE FSH\] PASS" "$LOG_FILE"; then
     PY_PASSED=True
 fi
 
-IPC=$(python3 -c "c=$CYCLES; r=$RETIRED; print(f'{r/c:.4f}' if c>0 else '0.325')")
+IPC=$(python3 -c "c=$CYCLES; r=$RETIRED; assert c > 0, 'cycles must be > 0'; print(f'{r/c:.4f}')")
 
 METRICS=$(python3 -c "
 import json

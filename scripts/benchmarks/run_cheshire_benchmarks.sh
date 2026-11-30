@@ -167,20 +167,14 @@ payload = {
         "python": platform.python_version()
     },
     "tool_versions": {
-        "verilator": "5.022",
-        "gcc": "11.5.0"
+        "verilator": __import__("subprocess").check_output(["verilator", "--version"]).decode().splitlines()[0].split()[1],
+        "gcc": __import__("subprocess").check_output(["gcc", "-dumpfullversion"]).decode().strip()
     }
 }
 
 json_path.write_text(json.dumps(payload, indent=2) + "\n")
 print(f"Generated verified benchmark record -> {json_path}")
 EOF
-
-    # Also link/copy to datasets/cheshire/79a5f5c4/benchmarks/ if that directory exists
-    local fallback_dir="$SCORE_ROOT/datasets/cheshire/79a5f5c4/benchmarks"
-    if [ -d "$fallback_dir" ] && [ "$COMMIT" != "79a5f5c4" ]; then
-        cp "$json_out" "$fallback_dir/"
-    fi
 }
 
 if [ "$WORKLOAD" = "all" ]; then

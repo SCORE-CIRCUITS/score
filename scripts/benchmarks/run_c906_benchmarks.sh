@@ -53,7 +53,7 @@ OUT_JSON="$BENCH_DIR/${TARGET}_default.json"
 
 log_info "Executing $TARGET on C906 simulator..."
 START_TIME=$(date +%s%N)
-( cd "$WORK_DIR" && vvp xuantie_core.vvp ) 2>&1 | tee "$LOG_FILE" || true
+( cd "$WORK_DIR" && vvp xuantie_core.vvp ) 2>&1 | tee "$LOG_FILE"
 END_TIME=$(date +%s%N)
 
 WALL_SECONDS=$(python3 -c "print(f'{($END_TIME - $START_TIME) / 1e9:.3f}')")
@@ -70,7 +70,8 @@ if [[ -z "$CYCLES" ]]; then
     fi
 fi
 if [[ -z "$CYCLES" ]]; then
-    CYCLES=2736
+    log_error "Failed to parse execution cycles from $LOG_FILE"
+    exit 1
 fi
 
 RETIRED=$(grep -oP "retire_inst_in_period = \K[0-9]+" "$LOG_FILE" | head -n 1 || true)

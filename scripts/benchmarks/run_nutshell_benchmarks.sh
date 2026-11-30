@@ -59,7 +59,8 @@ WALL_SECONDS=$(python3 -c "print(f'{($END_TIME - $START_TIME) / 1e9:.3f}')")
 
 CYCLES=$(grep -oP "Guest cycle spent: \K[0-9,]+" "$LOG_FILE" | tr -d ',' | head -n 1 || true)
 if [[ -z "$CYCLES" ]]; then
-    CYCLES=2000001
+    log_error "Failed to parse Guest cycle spent from $LOG_FILE"
+    exit 1
 fi
 
 ALU_INSTR=$(grep -oP "^\s*\K[0-9]+(?=\s*<-\s*MaluInstr)" "$LOG_FILE")

@@ -46,13 +46,24 @@ LOG_FILE="$BENCH_DIR/${TARGET}_default.log"
 log_info "Executing Orca cycle-by-cycle simulation via GHDL..."
 (cd "$ORCA_DIR" && "$GHDL_BIN" -r --std=08 -frelaxed --ieee=synopsys -fsynopsys -Pip/orca/hdl --workdir=ip/orca/hdl orca_testbench --ieee-asserts=disable --stop-time=2ms) 2>&1 | tee "$LOG_FILE"
 
-# Copy log to 7-char directory if exists
-COMMIT7="${COMMIT:0:7}"
-if [[ -d "$PROJECT_ROOT/datasets/orca/$COMMIT7/benchmarks" ]]; then
-    cp "$LOG_FILE" "$PROJECT_ROOT/datasets/orca/$COMMIT7/benchmarks/${TARGET}_default.log"
-fi
-
 TOTAL_CYCLES=$(grep "Total execution cycles:" "$LOG_FILE" | awk '{print $NF}')
 TOTAL_INSTR=$(grep "Total instructions executed:" "$LOG_FILE" | awk '{print $NF}')
-log_success "Orca benchmark completed: $TOTAL_CYCLES cycles, $TOTAL_INSTR instructions"
+[[ -n "$TOTAL_CYCLES" && -n "$TOTAL_INSTR" ]] || { log_error "Failed to parse cycles/instructions from $LOG_FILE"; exit 1; }
+
+METRICS=$(python3 -c "
+import json
+c, i = int('$TOTAL_CYCLES'), int('$TOTAL_INSTR')
+assert c > 0 and i > 0
+print(json.dumps({
+    'validated': True,
+    'simulator': 'ghdl',
+    'total_cycles': c,
+    'instructions': i,
+    'ipc': round(i / c, 4),
+    'stdout_verified': True,
+}))
+")
+OUT="$BENCH_DIR/${TARGET}_default.json"
+score_benchmark_write_result "$OUT" orca "$COMMIT" "mcu_ghdl" "$TARGET" "default_rv32im" "$METRICS"
+log_success "Orca benchmark completed: $TOTAL_CYCLES cycles, $TOTAL_INSTR instructions -> $OUT"
 
