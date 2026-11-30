@@ -1,6 +1,6 @@
 {
   "schema": "score.model_validation.v6",
-  "generated_utc": "2026-11-30T04:17:50+00:00",
+  "generated_utc": "2026-11-30T04:40:54+00:00",
   "corpus_accounting": {
     "tier_evaluated_targets": 69,
     "per_tier_counts": {
@@ -468,7 +468,7 @@
     ]
   },
   "manuscript_claim_consistency": {
-    "serv_to_ibex_small_throughput_ratio": 79.38,
+    "serv_to_ibex_small_throughput_ratio": 81.22,
     "ibex_small_to_opentitan_area_delta_pct": 43.24,
     "ibex_maxperf_to_dynbp_cm_gain_pct": 3.1,
     "ibex_opentitan_to_dynbp_cm_gain_pct": 3.45,

@@ -39,12 +39,15 @@ mkdir -p "$BENCH_DIR"
 LOG="$BENCH_DIR/dhrystone_${CONFIG}.log"
 
 export RV_ROOT="$VEER_DIR"
-export GCC_PREFIX="score-no-riscv-gcc"
+if [[ -d "/home/yongfu/scratch/riscv_install/bin" ]]; then
+    export PATH="/home/yongfu/scratch/riscv_install/bin:$PATH"
+fi
+export GCC_PREFIX="${GCC_PREFIX:-riscv-none-elf}"
 
 TB_MAX_CYCLES="${TB_MAX_CYCLES:-5000000}"
-log_info "Setting up VeeR EH2 Dhrystone hex"
-cp "$VEER_DIR/testbench/hex/dhry.hex" "$VEER_DIR/program.hex"
-rm -f "$VEER_DIR"/*.sym
+log_info "Compiling VeeR EH2 Dhrystone (TEST=dhry)"
+make -C "$VEER_DIR" -f "$VEER_DIR/tools/Makefile" clean >/dev/null 2>&1 || true
+make -C "$VEER_DIR" -f "$VEER_DIR/tools/Makefile" TEST="$TEST" program.hex GCC_PREFIX="$GCC_PREFIX"
 
 SIM_BIN="$VEER_DIR/obj_dir/Vtb_top"
 if [[ ! -x "$SIM_BIN" ]]; then

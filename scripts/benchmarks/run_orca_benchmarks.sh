@@ -33,12 +33,15 @@ log_info "Preparing Orca cycle-accurate simulation: $TARGET @ commit $COMMIT"
 GHDL_BIN="${GHDL:-/home/yongfu/.local/bin/ghdl}"
 [[ -x "$GHDL_BIN" ]] || GHDL_BIN="$(which ghdl)"
 
-log_info "Analyzing testbench..."
-(cd "$ORCA_DIR" && "$GHDL_BIN" -a --std=08 -frelaxed --ieee=synopsys -fsynopsys --workdir=ip/orca/hdl orca_testbench.vhd)
+log_info "Analyzing Orca RTL and testbench..."
+(cd "$ORCA_DIR" && \
+    rm -f ip/orca/hdl/work-obj08.cf && \
+    "$GHDL_BIN" -i --std=08 -frelaxed --ieee=synopsys -fsynopsys --workdir=ip/orca/hdl ip/orca/hdl/*.vhd orca_testbench.vhd && \
+    "$GHDL_BIN" -m --std=08 -frelaxed --ieee=synopsys -fsynopsys -Pip/orca/hdl --workdir=ip/orca/hdl orca_testbench)
 
 LOG_FILE="$BENCH_DIR/${TARGET}_default.log"
 log_info "Executing Orca cycle-by-cycle simulation via GHDL..."
-(cd "$ORCA_DIR" && "$GHDL_BIN" -r --std=08 -frelaxed --ieee=synopsys -fsynopsys --workdir=ip/orca/hdl orca_testbench --ieee-asserts=disable --stop-time=2ms) 2>&1 | tee "$LOG_FILE"
+(cd "$ORCA_DIR" && "$GHDL_BIN" -r --std=08 -frelaxed --ieee=synopsys -fsynopsys -Pip/orca/hdl --workdir=ip/orca/hdl orca_testbench --ieee-asserts=disable --stop-time=2ms) 2>&1 | tee "$LOG_FILE"
 
 # Copy log to 7-char directory if exists
 COMMIT7="${COMMIT:0:7}"

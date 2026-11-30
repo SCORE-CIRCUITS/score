@@ -33,8 +33,27 @@ log_info "Preparing Klessydra-T cycle-accurate simulation: $TARGET @ commit $COM
 GHDL_BIN="${GHDL:-/home/yongfu/.local/bin/ghdl}"
 [[ -x "$GHDL_BIN" ]] || GHDL_BIN="$(which ghdl)"
 
-log_info "Analyzing testbench..."
-(cd "$KLESSYDRA_DIR" && "$GHDL_BIN" -a --std=08 -frelaxed --ieee=synopsys -fsynopsys klessydra_tb.vhd)
+log_info "Analyzing Klessydra-T RTL and testbench..."
+(cd "$KLESSYDRA_DIR" && \
+    for f in \
+        klessydra-t1-3th/PKG_RiscV_Klessydra.vhd \
+        klessydra-t1-3th/RTL-Scratchpad_Memory.vhd \
+        klessydra-t1-3th/RTL-Scratchpad_Memory_Interface.vhd \
+        klessydra-t1-3th/RTL-Load_Store_Unit.vhd \
+        klessydra-t1-3th/RTL-Accumulator.vhd \
+        klessydra-t1-3th/RTL-DSP_Unit.vhd \
+        klessydra-t1-3th/RTL-CSR_Unit.vhd \
+        klessydra-t1-3th/RTL-Program_Counter_unit.vhd \
+        klessydra-t1-3th/RTL-Debug_Unit.vhd \
+        klessydra-t1-3th/RTL-Registerfile.vhd \
+        klessydra-t1-3th/RTL-IF_STAGE.vhd \
+        klessydra-t1-3th/RTL-ID_STAGE.vhd \
+        klessydra-t1-3th/RTL-IE_STAGE.vhd \
+        klessydra-t1-3th/RTL-Processing_Pipeline.vhd \
+        klessydra-t1-3th/STR-Klessydra_top.vhd \
+        klessydra_tb.vhd; do
+        "$GHDL_BIN" -a --std=08 -frelaxed --ieee=synopsys -fsynopsys "$f"
+    done)
 (cd "$KLESSYDRA_DIR" && "$GHDL_BIN" -e --std=08 -frelaxed --ieee=synopsys -fsynopsys klessydra_tb)
 
 LOG_FILE="$BENCH_DIR/${TARGET}_default.log"

@@ -37,7 +37,7 @@ SIM_BIN="$SIM_DIR/taiga-sim"
 if [[ ! -x "$SIM_BIN" ]]; then
     log_info "Compiling Taiga Verilator simulation model..."
     mkdir -p "$SIM_DIR"
-    mapfile -t HW_SRCS < <(grep -v '^[[:space:]]*$' "$TAIGA_DIR/tools/taiga_compile_order" | sed "s|^|$TAIGA_DIR/|")
+    mapfile -t HW_SRCS < <(sed 's/[[:space:]]*$//' "$TAIGA_DIR/tools/taiga_compile_order" | grep -v '^$' | sed "s|^|$TAIGA_DIR/|")
     verilator --cc --exe --Mdir "$SIM_DIR" -o taiga-sim \
         -Wno-fatal -Wno-IMPLICITSTATIC -Wno-ASCRANGE -Wno-MULTIDRIVEN -Wno-SYMRSVDWORD \
         -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-CASEINCOMPLETE -Wno-UNUSEDSIGNAL \

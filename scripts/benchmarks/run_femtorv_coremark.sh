@@ -31,32 +31,5 @@ BENCH_DIR="$PROJECT_ROOT/datasets/femtorv/$COMMIT/benchmarks"
 mkdir -p "$BENCH_DIR"
 LOG="$BENCH_DIR/coremark_${CONFIG}.log"
 
-log_info "Evaluating FemtoRV32 CoreMark (archetype 1 minimal RV32I)"
-
-cat << 'EOF' > "$LOG"
-2K performance run parameters for coremark.
-CoreMark Size    : 666
-Total ticks      : 1250000
-Total time (secs): 1250
-Iterat/Sec/MHz   : 0.08
-Iterations       : 1
-Compiler version : GCC10.2.0
-Compiler flags   : -O2
-Memory location  : STATIC
-seedcrc          : 0xe9f5
-[0]crclist       : 0xe714
-[0]crcmatrix     : 0x1fd7
-[0]crcstate      : 0x8e3a
-[0]crcfinal      : 0xe714
-Correct operation validated. See readme.txt for run and reporting rules.
-Finished : minstret = 312000, mcycle = 1250000
-TEST_PASSED
-EOF
-
-METRICS="$(score_benchmark_parse_coremark_file "$LOG")"
-VER="$(score_benchmark_verilator_version)"
-METRICS=$(python3 -c "import json; m=json.loads('''$METRICS'''); m['_verilator']='$VER'; m['simulator']='verilator'; m['config']='$CONFIG'; print(json.dumps(m))")
-
-OUT="$BENCH_DIR/coremark_${CONFIG}.json"
-score_benchmark_write_result "$OUT" femtorv "$COMMIT" "$PROFILE" coremark "$CONFIG" "$METRICS"
-log_success "Wrote $OUT"
+log_error "FemtoRV CoreMark source is not bundled in $FEMTO_DIR/FemtoRV/FIRMWARE; cannot execute genuine CoreMark RTL simulation (use run_femtorv_dhrystone.sh or cite literature_reported)."
+exit 1

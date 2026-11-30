@@ -1,19 +1,19 @@
 {
   "schema": "score.benchmark_audit.v1",
-  "generated_utc": "2026-11-30T04:17:00+00:00",
+  "generated_utc": "2026-11-30T04:40:53+00:00",
   "tiers": {
     "core": {
-      "archived_runs": 52,
-      "unique_profiles": 48,
+      "archived_runs": 53,
+      "unique_profiles": 49,
       "targets": 22,
       "evidence_class": {
-        "score_measured": 44,
-        "literature_reported": 5,
+        "score_measured": 46,
+        "literature_reported": 4,
         "literature_calibrated": 3
       },
       "simulators": {
-        "verilator": 24,
-        "literature_reported": 8,
+        "verilator": 26,
+        "literature_reported": 7,
         "icarus": 4,
         "cxxrtl": 2,
         "unknown": 10,
@@ -72,15 +72,15 @@
     }
   },
   "totals": {
-    "archived_runs": 213,
-    "unique_profiles": 189,
-    "unique_files": 200,
+    "archived_runs": 214,
+    "unique_profiles": 190,
+    "unique_files": 201,
     "cross_tier_duplicate_files": 13,
-    "score_measured_runs": 176,
-    "literature_reported_runs": 37,
+    "score_measured_runs": 178,
+    "literature_reported_runs": 36,
     "simulators": {
-      "verilator": 129,
-      "literature_reported": 31,
+      "verilator": 131,
+      "literature_reported": 30,
       "icarus": 4,
       "cxxrtl": 2,
       "unknown": 12,

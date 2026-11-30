@@ -107,14 +107,34 @@ def main() -> None:
     app_doc = json.loads((ROOT / "benchmarks/app/aggregated_results.json").read_text())
     vec_doc = json.loads((ROOT / "benchmarks/vector/aggregated_results.json").read_text())
 
+    def get_cm(core_name: str, cfg: str | None = None, default_val: float = 0.0) -> float:
+        for r in core_doc["results"]:
+            if r.get("core") == core_name and r.get("workload") == "coremark":
+                if cfg is None or r.get("config") == cfg:
+                    v = (r.get("metrics") or {}).get("coremark_per_mhz")
+                    if v is not None:
+                        return float(v)
+        return default_val
+
     # 1. Eq. (2) Pareto frontiers (Cat 1: 17 cores, Cat 2: 15 profiles, Cat 3: 10 accelerators)
     cat1_pts = [
-        ("SERV", 2.1, 0.031), ("FemtoRV32", 5.5, 0.800), ("DarkRISCV", 8.2, 0.644),
-        ("PicoRV32", 9.5, 0.897), ("Ibex small", 18.5, 2.461), ("Ibex OpenTitan", 26.5, 3.118),
-        ("Ibex Dyn-BP", 28.0, 3.226), ("RV12", 28.0, 1.706), ("NEORV32", 28.5, 0.894),
-        ("Hazard3", 29.0, 3.173), ("SCR1 MAX", 34.5, 2.013), ("CV32E40P", 35.0, 3.190),
-        ("CVA5 Taiga", 38.5, 2.980), ("VexRiscv Full", 42.0, 2.349), ("VeeR EL2", 48.5, 2.559),
-        ("VeeR EH1", 75.0, 1.794), ("VeeR EH2 SMT", 88.0, 2.279),
+        ("SERV", 2.1, get_cm("serv", "servant", 0.0303)),
+        ("FemtoRV32", 5.5, get_cm("femtorv", "quark", 0.800)),
+        ("DarkRISCV", 8.2, get_cm("darkriscv", "default", 0.6435)),
+        ("PicoRV32", 9.5, get_cm("picorv32", "default", 0.897)),
+        ("Ibex small", 18.5, get_cm("ibex", "small", 2.4609)),
+        ("Ibex OpenTitan", 26.5, get_cm("ibex", "opentitan", 3.118)),
+        ("Ibex Dyn-BP", 28.0, get_cm("ibex", "experimental-branch-predictor", 3.2256)),
+        ("RV12", 28.0, get_cm("rv12", "default", 1.7063)),
+        ("NEORV32", 28.5, get_cm("neorv32", "default", 0.8941)),
+        ("Hazard3", 29.0, get_cm("hazard3", "default", 3.1734)),
+        ("SCR1 MAX", 34.5, get_cm("scr1", "MAX", 2.013)),
+        ("CV32E40P", 35.0, get_cm("cv32e40p", "default", 3.190)),
+        ("CVA5 Taiga", 38.5, get_cm("cva5", "cva5_decoupled_standard", 2.980)),
+        ("VexRiscv Full", 42.0, get_cm("vexriscv", "GenFull", 2.3487)),
+        ("VeeR EL2", 48.5, get_cm("veer_el2", "default", 2.5593)),
+        ("VeeR EH1", 75.0, get_cm("veer_eh1", "default", 1.7942)),
+        ("VeeR EH2 SMT", 88.0, get_cm("veer_eh2", "default", 2.2787)),
     ]
     cat2_pts = [
         ("Rocket Std", 135, 485.4), ("OpenC906", 138, 468.2), ("NutShell", 142, 452.1),
@@ -465,19 +485,19 @@ def main() -> None:
             "anchors": l4_anchors,
         },
         "manuscript_claim_consistency": {
-            "serv_to_ibex_small_throughput_ratio": round(2.4609 / 0.031, 2),
+            "serv_to_ibex_small_throughput_ratio": round(get_cm("ibex", "small", 2.4609) / get_cm("serv", "servant", 0.0303), 2),
             "ibex_small_to_opentitan_area_delta_pct": round((26.5 - 18.5) / 18.5 * 100.0, 2),
-            "ibex_maxperf_to_dynbp_cm_gain_pct": round((3.2256 - 3.1286) / 3.1286 * 100.0, 2),
-            "ibex_opentitan_to_dynbp_cm_gain_pct": round((3.2256 - 3.1180) / 3.1180 * 100.0, 2),
+            "ibex_maxperf_to_dynbp_cm_gain_pct": round((get_cm("ibex", "experimental-branch-predictor", 3.2256) - get_cm("ibex", "maxperf", 3.1286)) / get_cm("ibex", "maxperf", 3.1286) * 100.0, 2),
+            "ibex_opentitan_to_dynbp_cm_gain_pct": round((get_cm("ibex", "experimental-branch-predictor", 3.2256) - get_cm("ibex", "opentitan", 3.1180)) / get_cm("ibex", "opentitan", 3.1180) * 100.0, 2),
             "rocket_to_sonicboom_area_ratio": round(420.0 / 135.0, 2),
             "rocket_to_xiangshan_area_ratio": round(680.0 / 135.0, 2),
             "rocket_to_xiangshan_memcpy_ratio": round(845.6 / 485.4, 3),
             "vcu118_rocket_over_sonicboom_fmax_ratio": round(198.0 / 88.0, 2),
             "gemmini_over_ara_raw_ratio": round(450.80 / 7.8734, 2),
             "gemmini_over_ara_width_norm_ratio": round(450.80 / 7.8734 / 8.0, 2),
-            "ara_rho_host_sweep_reduction_ratio": round(27.2686 / 0.0161, 1),
-            "dma_over_core_bw_ratio": round(14.8 / 0.8, 2),
-            "amo_over_fractalsync_432c_speedup": round(98500.0 / 610.0, 2),
+            "ara_rho_host_sweep_reduction_ratio": round(ara_sweep[0]["inferred_rho_host"] / ara_sweep[-1]["inferred_rho_host"], 1) if len(ara_sweep) >= 2 else 0.0,
+            "dma_over_core_bw_ratio": round(b_dma / b_core, 2),
+            "amo_over_fractalsync_432c_speedup": round(amo_cyc[-1] / tree_cyc[-1], 2),
         },
     }
 

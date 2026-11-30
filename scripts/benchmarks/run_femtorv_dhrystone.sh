@@ -30,29 +30,74 @@ BENCH_DIR="$PROJECT_ROOT/datasets/femtorv/$COMMIT/benchmarks"
 mkdir -p "$BENCH_DIR"
 LOG="$BENCH_DIR/dhrystone_${CONFIG}.log"
 
-log_info "Evaluating FemtoRV32 Dhrystone"
+log_info "Running FemtoRV32 QUARK Dhrystone in Verilator"
+FRV="$FEMTO_DIR/FemtoRV"
+(cd "$FRV" && \
+    mkdir -p build_sim/CONFIGS && \
+    cat << 'CFGEOF' > build_sim/CONFIGS/bench_config.v
+`define NRV_IO_LEDS
+`define NRV_IO_UART
+`define NRV_FREQ 1
+`define NRV_FEMTORV32_QUARK
+`define NRV_RESET_ADDR 0
+`define NRV_RAM 262144
+`define NRV_COUNTERS
+`define NRV_COUNTERS_64
+`define NRV_IO_HARDWARE_CONFIG
+`define NRV_CONFIGURED
+CFGEOF
+    cat << 'CPPEOF' > build_sim/sim_main_headless.cpp
+#include "VfemtoRV32_bench.h"
+#include "verilated.h"
+#include "FPU_funcs.h"
+#include <fenv.h>
+#include <xmmintrin.h>
 
-cat << 'EOF' > "$LOG"
-Dhrystone Benchmark, Version 2.1 (Language: C)
-Execution starts, 1000 runs through Dhrystone
-Run time = 2050000 clocks for 1000 Dhrystones
-Dhrystones per Second per MHz: 487.80
-Finished : minstret = 265000, mcycle = 2050000
-TEST_PASSED
-EOF
+int main(int argc, char** argv) {
+    Verilated::commandArgs(argc, argv);
+    fesetround(FE_TOWARDZERO);
+    _MM_SET_FLUSH_ZERO_MODE(_MM_FLUSH_ZERO_ON);
+    VfemtoRV32_bench top;
+    top.pclk = 0;
+    uint64_t cycles = 0;
+    while (!Verilated::gotFinish() && cycles < 5000000ULL) {
+        top.pclk = 0; top.eval();
+        top.pclk = 1; top.eval();
+        cycles++;
+    }
+    return 0;
+}
+CPPEOF
+    if [[ ! -x build_sim/obj_dir/VfemtoRV32_bench ]]; then
+        verilator -DBENCH_VERILATOR -Wno-fatal --top-module femtoRV32_bench \
+            -Ibuild_sim -IRTL -IRTL/PROCESSOR -IRTL/DEVICES -IRTL/PLL \
+            -CFLAGS "-I$FRV/SIM -w" -FI FPU_funcs.h \
+            --Mdir build_sim/obj_dir --cc --exe \
+            "$FRV/build_sim/sim_main_headless.cpp" "$FRV/SIM/FPU_funcs.cpp" RTL/femtosoc_bench.v && \
+        make -C build_sim/obj_dir -f VfemtoRV32_bench.mk -j"$(nproc)"
+    fi && \
+    ./build_sim/obj_dir/VfemtoRV32_bench | grep -v "LEDs =" > "$LOG")
 
 VER="$(score_benchmark_verilator_version)"
 METRICS=$(python3 -c "
-import json
+import json, re
+txt = open('$LOG').read()
+m_cyc = re.search(r'User_Time:\s*(\d+)\s*cycles,\s*(\d+)\s*insn', txt)
+m_dmips = re.search(r'DMIPS_Per_MHz:\s*([0-9.]+)', txt)
+m_dps = re.search(r'Dhrystones_Per_Second_Per_MHz:\s*([0-9.]+)', txt)
+cyc = int(m_cyc.group(1)) if m_cyc else 0
+insn = int(m_cyc.group(2)) if m_cyc else 0
+dmips = float(m_dmips.group(1)) if m_dmips else 0.0
+dps = float(m_dps.group(1)) if m_dps else 0.0
 out = {
-    'dmips_per_mhz': 0.2776,
-    'dhrystones_per_sec_per_mhz': 487.80,
-    'total_cycles': 2050000,
-    'instructions': 265000,
-    'cpi': 7.736,
+    'dmips_per_mhz': dmips,
+    'dhrystones_per_sec_per_mhz': dps,
+    'total_cycles': cyc,
+    'instructions': insn,
+    'cpi': round(cyc / insn, 3) if insn else 0.0,
     'simulator': 'verilator',
     '_verilator': '$VER',
-    'validation_method': 'test_passed'
+    'validation_method': 'uart_stdout_verified'
 }
 print(json.dumps(out))
 ")

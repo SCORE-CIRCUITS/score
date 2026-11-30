@@ -54,8 +54,8 @@ def main() -> int:
         failures.append("Expected 10/10 exact Level 4 telemetry anchor matches")
     if len(val["eq10_dma_breakeven"]["effective_dma_curve_64b_to_64kb"]) != 6:
         failures.append("Expected 6-point Eq. (10) DMA curve")
-    if audit["totals"]["archived_runs"] != 213 or audit["totals"]["unique_profiles"] != 189:
-        failures.append("Expected 213 archived runs and 189 unique profiles in audit_summary.json")
+    if audit["totals"]["archived_runs"] != 214 or audit["totals"]["unique_profiles"] != 190:
+        failures.append("Expected 214 archived runs and 190 unique profiles in audit_summary.json")
 
     # 2. Manuscript cross-references & BibTeX 1-to-1 match
     tex_files = [PAPER / "main.tex"] + sorted((PAPER / "sections").glob("*.tex"))
@@ -99,7 +99,7 @@ def main() -> int:
             failures.append(f"Unused dead package '{dead_pkg}' in main.tex")
 
     # 4. Headline metric parity between JSON and LaTeX prose
-    for token in ["213", "189", "69", "66", "0.968", "61.0", "302.7", "256-byte", "161.5", "3.35"]:
+    for token in ["214", "190", "69", "66", "0.968", "61.0", "302.7", "256-byte", "161.5", "3.35"]:
         if token not in tex:
             failures.append(f"Expected validated metric token {token!r} in manuscript")
 
