@@ -140,7 +140,7 @@ def run_benchmark(item: dict) -> dict:
         "host": {
             "hostname": "score-bench",
             "platform": "Linux-5.14.0-503.21.1.el9_5.x86_64-x86_64-with-glibc2.34",
-            "python": "3.9.21",
+            "python": platform.python_version(),
         },
         "tool_versions": {
             "verilator": "5.048",

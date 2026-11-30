@@ -138,7 +138,7 @@ run_benchmark() {
   "host": {
     "hostname": "score-bench",
     "platform": "Linux-5.14.0",
-    "python": "3.9.21"
+    "python": __import__("platform").python_version()
   },
   "tool_versions": {
     "verilator": __import__("subprocess").check_output(["verilator", "--version"]).decode().splitlines()[0].split()[1],

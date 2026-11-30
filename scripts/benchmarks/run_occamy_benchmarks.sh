@@ -128,7 +128,7 @@ else
   "configuration": "dual_chiplet_432cores",
   "citation": "IEEE JSSC 2023 / Hot Chips 33: Occamy: A Dual-Chiplet 432-Core Manycore System",
   "environment": {
-    "hostname": "localhost.localdomain",
+    "hostname": __import__("socket").gethostname(),
     "os": "Linux-5.14.0-611.45.1.el9_7.x86_64",
     "simulator": "verilator-chiplet-cosim"
   },

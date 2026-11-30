@@ -94,7 +94,8 @@ m = {
     'benchmark_cycles': int($CYCLES),
     'instructions_retired': int($RETIRED),
     'ipc': float($IPC),
-    'wall_clock_seconds': float('$WALL_SECONDS')
+    'wall_clock_seconds': float('$WALL_SECONDS'),
+    '_verilator': '$(score_benchmark_verilator_version)'
 }
 print(json.dumps(m))
 ")

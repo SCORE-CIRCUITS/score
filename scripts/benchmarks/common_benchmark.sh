@@ -142,11 +142,14 @@ score_benchmark_write_result() {
     local host_json
     host_json="$(score_benchmark_host_json)"
     python3 - "$out" "$core" "$commit" "$profile" "$workload" "$config" "$metrics" "$host_json" <<'PY'
-import json, sys, datetime
+import json, sys, datetime, shutil, subprocess
 out, core, commit, profile, workload, config, metrics_s, host_s = sys.argv[1:9]
 metrics = json.loads(metrics_s)
 host = json.loads(host_s)
-ver = metrics.pop("_verilator", "unknown")
+ver = metrics.pop("_verilator", None)
+if ver is None and metrics.get("simulator", "").startswith("verilator") and shutil.which("verilator"):
+    ver = subprocess.check_output(["verilator", "--version"]).decode().splitlines()[0].split()[1]
+tool_versions = {"verilator": ver} if ver else {}
 doc = {
     "schema": "score.benchmark_results.v1",
     "evidence_class": "score_measured",
@@ -158,7 +161,7 @@ doc = {
     "metrics": metrics,
     "generated_utc": datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
     "host": host,
-    "tool_versions": {"verilator": ver},
+    "tool_versions": tool_versions,
 }
 with open(out, "w") as f:
     json.dump(doc, f, indent=2)

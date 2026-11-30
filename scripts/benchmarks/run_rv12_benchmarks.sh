@@ -206,9 +206,9 @@ result = {
     "metrics": metrics,
     "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "host": {
-        "hostname": "localhost.localdomain",
-        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
-        "python": "3.9.25"
+        "hostname": __import__("socket").gethostname(),
+        "platform": __import__("platform").platform(),
+        "python": __import__("platform").python_version()
     },
     "tool_versions": {
         "verilator": __import__("subprocess").check_output(["verilator", "--version"]).decode().splitlines()[0].split()[1]

@@ -98,7 +98,7 @@ doc = {
   "configuration": "earl_grey_silicon_rot",
   "citation": "lowRISC OpenTitan Project: Earl Grey Silicon Root of Trust Chip Specification",
   "environment": {
-    "hostname": "score-host",
+    "hostname": __import__("socket").gethostname(),
     "os": "Linux-5.14.0-611.45.1.el9_7.x86_64",
     "simulator": f"verilator-{__import__('subprocess').check_output(['verilator', '--version']).decode().splitlines()[0].split()[1]}"
   },

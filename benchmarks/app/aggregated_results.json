@@ -1,6 +1,6 @@
 {
   "schema": "score.benchmark_aggregated.v1",
-  "generated_utc": "2026-11-30T04:15:59+00:00",
+  "generated_utc": "2026-11-30T22:50:52+00:00",
   "count": 43,
   "results": [
     {
@@ -28,9 +28,7 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "tool_versions": {
-        "verilator": "unknown"
-      },
+      "tool_versions": {},
       "_path": "datasets/black_parrot/f91010f6/benchmarks/demo_default.json"
     },
     {

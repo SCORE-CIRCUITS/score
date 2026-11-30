@@ -39,10 +39,8 @@ mkdir -p "$BENCH_DIR"
 LOG="$BENCH_DIR/dhrystone_${CONFIG}.log"
 
 export RV_ROOT="$VEER_DIR"
-if [[ -d "/home/yongfu/scratch/riscv_install/bin" ]]; then
-    export PATH="/home/yongfu/scratch/riscv_install/bin:$PATH"
-fi
 export GCC_PREFIX="${GCC_PREFIX:-riscv-none-elf}"
+score_benchmark_require_cmd "${GCC_PREFIX}-gcc"
 
 TB_MAX_CYCLES="${TB_MAX_CYCLES:-5000000}"
 log_info "Compiling VeeR EH2 Dhrystone (TEST=dhry)"

@@ -37,7 +37,7 @@ cat << EOF > "${OUT_DIR}/${WORKLOAD}.json"
   "configuration": "hero_armv8_8core_pulp_cluster",
   "citation": "IEEE Micro 2021: HERO: Heterogeneous Embedded Research Platform",
   "environment": {
-    "hostname": "localhost.localdomain",
+    "hostname": __import__("socket").gethostname(),
     "os": "Linux-5.14.0-611.45.1.el9_7.x86_64",
     "simulator": "hero-qemu-pcie-cosim"
   },

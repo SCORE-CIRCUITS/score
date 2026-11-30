@@ -30,8 +30,8 @@ mkdir -p "$BENCH_DIR"
 TARGET="${1:-dhrystone}"
 log_info "Preparing Orca cycle-accurate simulation: $TARGET @ commit $COMMIT"
 
-GHDL_BIN="${GHDL:-/home/yongfu/.local/bin/ghdl}"
-[[ -x "$GHDL_BIN" ]] || GHDL_BIN="$(which ghdl)"
+GHDL_BIN="${GHDL:-$(command -v ghdl)}"
+[[ -x "$GHDL_BIN" ]] || { log_error "ghdl not found on PATH (set GHDL)"; exit 1; }
 
 log_info "Analyzing Orca RTL and testbench..."
 (cd "$ORCA_DIR" && \
