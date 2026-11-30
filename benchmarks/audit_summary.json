@@ -1,6 +1,6 @@
 {
   "schema": "score.benchmark_audit.v1",
-  "generated_utc": "2026-11-30T23:01:04+00:00",
+  "generated_utc": "2026-11-30T23:06:33+00:00",
   "tiers": {
     "core": {
       "archived_runs": 52,

@@ -1,6 +1,6 @@
 {
   "schema": "score.benchmark_aggregated.v1",
-  "generated_utc": "2026-11-30T23:01:04+00:00",
+  "generated_utc": "2026-11-30T23:06:33+00:00",
   "count": 52,
   "results": [
     {
@@ -1368,8 +1368,8 @@
         "dmips_per_mhz": 2.8865,
         "dhrystones_per_sec_per_mhz": 5071.65,
         "total_cycles": 197192,
-        "instructions": null,
-        "cpi": null,
+        "instructions": 266030,
+        "cpi": 0.741,
         "simulator": "verilator",
         "validation_method": "test_passed"
       },

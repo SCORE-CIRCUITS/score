@@ -64,25 +64,42 @@ CYCLES="$(grep -E "Run time = [0-9]+ clocks" "$LOG" | head -n1 | sed -E 's/.*Run
 DMIPS="$(grep -E "Dhrystones per Second per MHz: [0-9.]+" "$LOG" | head -n1 | sed -E 's/.*Dhrystones per Second per MHz: ([0-9.]+).*/\1/' || true)"
 MINSTRET="$(grep -E "minstret = [0-9]+" "$LOG" | head -n1 | sed -E 's/.*minstret = ([0-9]+).*/\1/' || true)"
 MCYCLE="$(grep -E "mcycle = [0-9]+" "$LOG" | head -n1 | sed -E 's/.*mcycle = ([0-9]+).*/\1/' || true)"
+END_TIME="$(grep -E "End_time=[0-9]+" "$LOG" | head -n1 | sed -E 's/.*End_time=([0-9]+).*/\1/' || true)"
 
 [[ -n "$DMIPS" ]] || { log_error "Failed to parse Dhrystones per Second per MHz from $LOG"; exit 1; }
 [[ -n "$CYCLES" || -n "$MCYCLE" ]] || { log_error "Failed to parse cycle count from $LOG"; exit 1; }
 
 VER="$(score_benchmark_verilator_version)"
 METRICS=$(python3 -c "
-import json
+import json, pathlib
 dmips_raw = float('$DMIPS')
 dmips_val = dmips_raw / 1757.0
 cycles_val = int('$CYCLES') if '$CYCLES'.isdigit() else int('$MCYCLE')
 # VeeR-EH2 minstretl[31:8] (rvdffe) is uninitialized at reset in tb_top unless explicitly cleared;
-# reject uninitialized/impossible retired counts (> 2 instructions/cycle on dual-issue core).
+# if minstret is out of bounds (> 2 inst/cycle), count retired instructions directly from exec.log.
 raw_inst = int('$MINSTRET') if '$MINSTRET'.isdigit() else None
 if raw_inst is not None and 0 < raw_inst <= 2 * cycles_val:
     inst_val = raw_inst
     cpi_val = round(cycles_val / inst_val, 3)
 else:
-    inst_val = None
-    cpi_val = None
+    exec_log = pathlib.Path('$VEER_DIR/exec.log')
+    end_t = int('$END_TIME') if '$END_TIME'.isdigit() else None
+    if exec_log.exists() and end_t is not None:
+        begin_t = end_t - cycles_val
+        win_inst = 0
+        for line in exec_log.open(errors='ignore'):
+            if line.startswith('//'):
+                continue
+            parts = line.split(':', 1)
+            if len(parts) == 2 and parts[0].strip().isdigit():
+                c = int(parts[0].strip())
+                if begin_t <= c <= end_t:
+                    win_inst += 1
+        inst_val = win_inst if win_inst > 0 else None
+        cpi_val = round(cycles_val / inst_val, 3) if inst_val else None
+    else:
+        inst_val = None
+        cpi_val = None
 
 out = {
     'dmips_per_mhz': round(dmips_val, 4),
