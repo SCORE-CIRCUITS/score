@@ -64,5 +64,19 @@ log_info "Running cycle-accurate simulation using binary: $INIT_FILE"
 "$SIM_BIN" "$LOG_FILE" "$TMP_SIG" "$INIT_FILE" "$TMP_TRACE" 2>&1 | tee -a "$LOG_FILE"
 
 TOTAL_CYCLES=$(grep "Simulation Completed" "$LOG_FILE" | awk '{print $3}')
-log_success "Taiga cycle-by-cycle simulation completed: $TOTAL_CYCLES cycles"
+[[ -n "$TOTAL_CYCLES" ]] || { log_error "Failed to parse Simulation Completed cycles from $LOG_FILE"; exit 1; }
+
+VER="$(score_benchmark_verilator_version)"
+METRICS=$(python3 -c "
+import json
+print(json.dumps({
+    'validated': True,
+    'simulator': 'verilator',
+    'total_cycles': int('$TOTAL_CYCLES'),
+    '_verilator': '$VER',
+    'stdout_verified': True,
+}))
+")
+score_benchmark_write_result "$OUT_JSON" taiga "$COMMIT" "mcu_verilator" "$TARGET" "default" "$METRICS"
+log_success "Taiga cycle-by-cycle simulation completed: $TOTAL_CYCLES cycles -> $OUT_JSON"
 

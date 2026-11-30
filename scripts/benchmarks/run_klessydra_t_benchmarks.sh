@@ -60,14 +60,24 @@ LOG_FILE="$BENCH_DIR/${TARGET}_default.log"
 log_info "Executing Klessydra-T cycle-by-cycle simulation via GHDL..."
 (cd "$KLESSYDRA_DIR" && "$GHDL_BIN" -r --std=08 -frelaxed --ieee=synopsys -fsynopsys klessydra_tb --ieee-asserts=disable --stop-time=200us) 2>&1 | tee "$LOG_FILE"
 
-# Copy log to 7-char directory if exists
-COMMIT7="${COMMIT:0:7}"
-if [[ -d "$PROJECT_ROOT/datasets/klessydra_t/$COMMIT7/benchmarks" ]]; then
-    cp "$LOG_FILE" "$PROJECT_ROOT/datasets/klessydra_t/$COMMIT7/benchmarks/${TARGET}_default.log"
-fi
-
 TOTAL_CYCLES=$(grep "Total execution cycles:" "$LOG_FILE" | awk '{print $NF}')
 TOTAL_INSTR=$(grep "Total instructions executed:" "$LOG_FILE" | awk '{print $NF}')
+[[ -n "$TOTAL_CYCLES" && -n "$TOTAL_INSTR" ]] || { log_error "Failed to parse cycles/instructions from $LOG_FILE"; exit 1; }
 
-log_success "Klessydra-T cycle-accurate simulation complete: $TOTAL_CYCLES cycles, $TOTAL_INSTR instructions."
+OUT_JSON="$BENCH_DIR/${TARGET}_default.json"
+METRICS=$(python3 -c "
+import json
+c, i = int('$TOTAL_CYCLES'), int('$TOTAL_INSTR')
+assert c > 0 and i > 0
+print(json.dumps({
+    'validated': True,
+    'simulator': 'ghdl',
+    'total_cycles': c,
+    'instructions': i,
+    'ipc': round(i / c, 4),
+    'stdout_verified': True,
+}))
+")
+score_benchmark_write_result "$OUT_JSON" klessydra_t "$COMMIT" "mcu_ghdl" "$TARGET" "default_rv32im" "$METRICS"
+log_success "Klessydra-T cycle-accurate simulation complete: $TOTAL_CYCLES cycles, $TOTAL_INSTR instructions -> $OUT_JSON"
 

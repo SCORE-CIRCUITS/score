@@ -1,7 +1,6 @@
 {
   "schema": "score.benchmark_results.v1",
   "evidence_class": "score_measured",
-  "soc": "litex",
   "core": "litex",
   "upstream_commit": "afed6623",
   "profile": "soc_migen_sim",
@@ -13,13 +12,14 @@
     "tests_passed": 13,
     "tests_total": 13,
     "pass_rate_pct": 100.0,
-    "wall_time_s": 6.606,
+    "wall_time_s": 6.577,
     "stdout_verified": true
   },
-  "generated_utc": "2026-11-30T04:14:57Z",
+  "generated_utc": "2026-11-30T22:53:30Z",
   "host": {
     "hostname": "localhost.localdomain",
     "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
     "python": "3.9.25"
-  }
+  },
+  "tool_versions": {}
 }

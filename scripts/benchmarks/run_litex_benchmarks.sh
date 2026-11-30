@@ -37,11 +37,23 @@ LOG_FILE="$BENCH_DIR/${TARGET}.log"
 log_info "Executing LiteX cycle-by-cycle DMA simulation..."
 PYTHONPATH="$LITEX_DIR" "$PY_BIN" -m unittest -v "$LITEX_DIR/test/interconnect/test_dma.py" 2>&1 | tee "$LOG_FILE"
 
-# Copy log to 7-char directory if exists
-COMMIT7="${COMMIT:0:7}"
-if [[ -d "$PROJECT_ROOT/datasets/litex/$COMMIT7/benchmarks" ]]; then
-    cp "$LOG_FILE" "$PROJECT_ROOT/datasets/litex/$COMMIT7/benchmarks/${TARGET}.log"
-fi
-
-log_success "LiteX DMA benchmark completed successfully"
+OUT_JSON="$BENCH_DIR/${TARGET}.json"
+METRICS=$(python3 -c "
+import json, re
+txt = open('$LOG_FILE').read()
+m = re.search(r'Ran\s+(\d+)\s+tests?\s+in\s+([\d.]+)s', txt)
+assert m and '\nOK' in txt, 'Failed to parse LiteX unittest pass summary'
+n = int(m.group(1))
+print(json.dumps({
+    'validated': True,
+    'simulator': 'migen-sim',
+    'tests_passed': n,
+    'tests_total': n,
+    'pass_rate_pct': 100.0,
+    'wall_time_s': float(m.group(2)),
+    'stdout_verified': True,
+}))
+")
+score_benchmark_write_result "$OUT_JSON" litex "$COMMIT" "soc_migen_sim" "dma_1d_unittest" "vexriscv_wishbone_default" "$METRICS"
+log_success "LiteX DMA benchmark completed successfully -> $OUT_JSON"
 
