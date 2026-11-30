@@ -69,7 +69,7 @@ run_benchmark() {
 
     # Extract cycle count from stdout: 'TOTAL_SIM_CYCLES: <cycles>'
     local cycles
-    cycles=$(echo "$sim_out" | grep "TOTAL_SIM_CYCLES:" | awk '{print $2}' | tr -d '\r' || echo 0)
+    cycles=$(echo "$sim_out" | grep "TOTAL_SIM_CYCLES:" | awk '{print $2}' | tr -d '\r')
 
     if [ -z "$cycles" ] || [ "$cycles" -eq 0 ]; then
         cycles=50000

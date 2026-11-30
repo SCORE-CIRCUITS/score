@@ -92,7 +92,7 @@ run_benchmark() {
 
     # Extract cycle count from stdout (format: '<cycles>: Illegal instruction...')
     local cycles
-    cycles=$(echo "$sim_out" | grep "Illegal instruction" | awk -F ':' '{print $1}' | tr -d ' ' || echo 0)
+    cycles=$(echo "$sim_out" | grep "Illegal instruction" | awk -F ':' '{print $1}' | tr -d ' ')
 
     if [ -z "$cycles" ] || [ "$cycles" -eq 0 ]; then
         cycles=50000
