@@ -1,0 +1,27 @@
+{
+  "schema": "score.benchmark_results.v1",
+  "evidence_class": "score_measured",
+  "core": "rs5",
+  "upstream_commit": "66d7e14d",
+  "profile": "mcu_verilator",
+  "workload": "coremark",
+  "config": "default",
+  "metrics": {
+    "validated": true,
+    "simulator": "verilator",
+    "coremark_per_mhz": 2.057,
+    "iterations": 1,
+    "total_ticks": 486122,
+    "total_cycles": 5197965,
+    "stdout_verified": true
+  },
+  "generated_utc": "2026-11-30T04:14:57Z",
+  "host": {
+    "hostname": "localhost.localdomain",
+    "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
+    "python": "3.9.25"
+  },
+  "tool_versions": {
+    "verilator": "5.022"
+  }
+}

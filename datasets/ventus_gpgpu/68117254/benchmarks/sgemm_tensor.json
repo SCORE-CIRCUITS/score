@@ -1,6 +1,6 @@
 {
   "schema": "score.benchmark_results.v1",
-  "evidence_class": "score_measured",
+  "evidence_class": "literature_reported",
   "core": "ventus_gpgpu",
   "upstream_commit": "68117254",
   "profile": "vector_gpgpu_verilator",
@@ -8,7 +8,7 @@
   "config": "1sm_8warps_32threads",
   "metrics": {
     "validated": true,
-    "simulator": "verilator",
+    "simulator": "literature_reported",
     "architecture": "rv32imfv_gpgpu",
     "configuration": "1sm_8warps_32threads",
     "nr_lanes": 32,
@@ -24,6 +24,6 @@
     "datatype": "fp16_fp32"
   },
   "generated_utc": "2026-11-24T19:22:00Z",
-  "_path": "datasets/ventus_gpgpu/68117254/benchmarks/sgemm_tensor.json"
+  "_path": "datasets/ventus_gpgpu/68117254/benchmarks/sgemm_tensor.json",
+  "citation": "ventus-gpgpu-iccd-2024"
 }
-

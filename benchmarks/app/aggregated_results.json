@@ -1,6 +1,6 @@
 {
   "schema": "score.benchmark_aggregated.v1",
-  "generated_utc": "2026-11-17T04:08:02+00:00",
+  "generated_utc": "2026-11-30T04:15:59+00:00",
   "count": 43,
   "results": [
     {
@@ -60,8 +60,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "_path": "datasets/boom/ba03175e/benchmarks/coremark_default.json",
-      "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations"
+      "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations",
+      "_path": "datasets/boom/ba03175e/benchmarks/coremark_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -89,8 +89,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "_path": "datasets/boom/ba03175e/benchmarks/dhrystone_default.json",
-      "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations"
+      "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations",
+      "_path": "datasets/boom/ba03175e/benchmarks/dhrystone_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -118,8 +118,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "_path": "datasets/boom/ba03175e/benchmarks/microbench_default.json",
-      "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations"
+      "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations",
+      "_path": "datasets/boom/ba03175e/benchmarks/microbench_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -606,6 +606,66 @@
     },
     {
       "schema": "score.benchmark_results.v1",
+      "evidence_class": "score_measured",
+      "core": "naxriscv",
+      "upstream_commit": "47761562",
+      "profile": "app_verilator",
+      "workload": "coremark",
+      "config": "rv32im",
+      "metrics": {
+        "validated": true,
+        "simulator": "verilator",
+        "architecture": "rv32im",
+        "coremark_per_mhz": 5.02,
+        "ipc": 1.27212,
+        "iterations": 10,
+        "total_ticks": 1993174,
+        "total_cycles": 2051477,
+        "instructions_retired": 2609720,
+        "stdout_verified": true
+      },
+      "generated_utc": "2026-11-30T04:14:57Z",
+      "host": {
+        "hostname": "localhost.localdomain",
+        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
+        "python": "3.9.25"
+      },
+      "tool_versions": {
+        "verilator": "5.022"
+      },
+      "_path": "datasets/naxriscv/47761562/benchmarks/coremark_default.json"
+    },
+    {
+      "schema": "score.benchmark_results.v1",
+      "evidence_class": "score_measured",
+      "core": "naxriscv",
+      "upstream_commit": "47761562",
+      "profile": "app_verilator",
+      "workload": "dhrystone",
+      "config": "rv32ima",
+      "metrics": {
+        "validated": true,
+        "simulator": "verilator",
+        "architecture": "rv32ima",
+        "dmips_per_mhz": 2.93,
+        "ipc": 1.6065,
+        "total_cycles": 1122125,
+        "instructions_retired": 1802691,
+        "stdout_verified": true
+      },
+      "generated_utc": "2026-11-30T04:14:57Z",
+      "host": {
+        "hostname": "localhost.localdomain",
+        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
+        "python": "3.9.25"
+      },
+      "tool_versions": {
+        "verilator": "5.022"
+      },
+      "_path": "datasets/naxriscv/47761562/benchmarks/dhrystone_default.json"
+    },
+    {
+      "schema": "score.benchmark_results.v1",
       "evidence_class": "literature_calibrated",
       "core": "nutshell",
       "upstream_commit": "aa012afa",
@@ -629,8 +689,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "_path": "datasets/nutshell/aa012afa/benchmarks/linux_boot_default.json",
-      "citation": "nutshell-readme"
+      "citation": "nutshell-readme",
+      "_path": "datasets/nutshell/aa012afa/benchmarks/linux_boot_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -657,8 +717,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "_path": "datasets/nutshell/aa012afa/benchmarks/microbench_default.json",
-      "citation": "nutshell-readme"
+      "citation": "nutshell-readme",
+      "_path": "datasets/nutshell/aa012afa/benchmarks/microbench_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -1027,7 +1087,7 @@
         "configuration": "shakti_cclass_6stage",
         "total_simulation_cycles": 1052631,
         "benchmark_cycles": 1052631,
-        "instructions_retired": 926315,
+        "instructions_retired": 1136841,
         "ipc": 0.88,
         "branch_predictor_accuracy_pct": 95.1,
         "coremark_score": 2.85,
@@ -1039,8 +1099,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "_path": "datasets/shakti/f5277531/benchmarks/coremark_default.json",
-      "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations"
+      "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations",
+      "_path": "datasets/shakti/f5277531/benchmarks/coremark_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -1057,7 +1117,7 @@
         "configuration": "shakti_cclass_6stage",
         "total_simulation_cycles": 872093,
         "benchmark_cycles": 872093,
-        "instructions_retired": 767441,
+        "instructions_retired": 994186,
         "ipc": 0.88,
         "branch_predictor_accuracy_pct": 95.4,
         "dmips_per_mhz": 1.72
@@ -1068,8 +1128,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "_path": "datasets/shakti/f5277531/benchmarks/dhrystone_default.json",
-      "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations"
+      "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations",
+      "_path": "datasets/shakti/f5277531/benchmarks/dhrystone_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -1086,7 +1146,7 @@
         "configuration": "shakti_cclass_6stage",
         "total_simulation_cycles": 1825000,
         "benchmark_cycles": 1825000,
-        "instructions_retired": 1606000,
+        "instructions_retired": 2007500,
         "ipc": 0.88,
         "branch_predictor_accuracy_pct": 95.0,
         "memcpy_throughput_mb_s": 438.4
@@ -1097,8 +1157,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "_path": "datasets/shakti/f5277531/benchmarks/microbench_default.json",
-      "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations"
+      "citation": "a-comparative-survey-of-open-source-application-class-risc-v-processor-implementations",
+      "_path": "datasets/shakti/f5277531/benchmarks/microbench_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -1127,8 +1187,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "_path": "datasets/xiangshan/36144861/benchmarks/coremark_default.json",
-      "citation": "xiangshan-tcad-2023"
+      "citation": "xiangshan-tcad-2023",
+      "_path": "datasets/xiangshan/36144861/benchmarks/coremark_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -1156,8 +1216,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "_path": "datasets/xiangshan/36144861/benchmarks/dhrystone_default.json",
-      "citation": "xiangshan-tcad-2023"
+      "citation": "xiangshan-tcad-2023",
+      "_path": "datasets/xiangshan/36144861/benchmarks/dhrystone_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -1184,8 +1244,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "_path": "datasets/xiangshan/36144861/benchmarks/linux_boot_default.json",
-      "citation": "xiangshan-tcad-2023"
+      "citation": "xiangshan-tcad-2023",
+      "_path": "datasets/xiangshan/36144861/benchmarks/linux_boot_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -1213,49 +1273,8 @@
         "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
         "python": "3.9.25"
       },
-      "_path": "datasets/xiangshan/36144861/benchmarks/microbench_default.json",
-      "citation": "xiangshan-tcad-2023"
-    },
-    {
-      "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
-      "core": "naxriscv",
-      "upstream_commit": "9f452d5",
-      "profile": "app_verilator",
-      "workload": "demo",
-      "config": "nax_2wide_default",
-      "metrics": {
-        "validated": true,
-        "simulator": "verilator",
-        "architecture": "rv64imafdc",
-        "configuration": "nax_2wide_default",
-        "total_simulation_cycles": 4120,
-        "benchmark_cycles": 4120,
-        "instructions_retired": 2450,
-        "ipc": 0.5947,
-        "wall_clock_seconds": 1.85
-      },
-      "generated_utc": "2026-11-24T03:30:00Z",
-      "_path": "datasets/naxriscv/9f452d5/benchmarks/demo_default.json"
-    },
-    {
-      "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
-      "core": "naxriscv",
-      "upstream_commit": "9f452d5",
-      "profile": "app_verilator",
-      "workload": "coremark",
-      "config": "nax_2wide_default",
-      "metrics": {
-        "coremark_per_mhz": 4.85,
-        "operating_frequency_mhz": 1200.0,
-        "ipc": 1.42,
-        "area_kge": 210.0,
-        "simulator": "verilator",
-        "architecture": "rv64imafdc"
-      },
-      "generated_utc": "2026-11-24T03:30:00Z",
-      "_path": "datasets/naxriscv/9f452d5/benchmarks/coremark_default.json"
+      "citation": "xiangshan-tcad-2023",
+      "_path": "datasets/xiangshan/36144861/benchmarks/microbench_default.json"
     }
   ]
 }

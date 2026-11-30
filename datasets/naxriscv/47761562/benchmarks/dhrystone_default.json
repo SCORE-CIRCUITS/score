@@ -1,0 +1,28 @@
+{
+  "schema": "score.benchmark_results.v1",
+  "evidence_class": "score_measured",
+  "core": "naxriscv",
+  "upstream_commit": "47761562",
+  "profile": "app_verilator",
+  "workload": "dhrystone",
+  "config": "rv32ima",
+  "metrics": {
+    "validated": true,
+    "simulator": "verilator",
+    "architecture": "rv32ima",
+    "dmips_per_mhz": 2.93,
+    "ipc": 1.6065,
+    "total_cycles": 1122125,
+    "instructions_retired": 1802691,
+    "stdout_verified": true
+  },
+  "generated_utc": "2026-11-30T04:14:57Z",
+  "host": {
+    "hostname": "localhost.localdomain",
+    "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
+    "python": "3.9.25"
+  },
+  "tool_versions": {
+    "verilator": "5.022"
+  }
+}

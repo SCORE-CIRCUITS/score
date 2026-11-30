@@ -1,21 +1,24 @@
 {
   "schema": "score.benchmark_audit.v1",
-  "generated_utc": "2026-11-30T03:39:59+00:00",
+  "generated_utc": "2026-11-30T04:17:00+00:00",
   "tiers": {
     "core": {
-      "archived_runs": 47,
-      "unique_profiles": 46,
-      "targets": 20,
+      "archived_runs": 52,
+      "unique_profiles": 48,
+      "targets": 22,
       "evidence_class": {
         "score_measured": 44,
+        "literature_reported": 5,
         "literature_calibrated": 3
       },
       "simulators": {
-        "verilator": 35,
-        "literature_reported": 3,
+        "verilator": 24,
+        "literature_reported": 8,
         "icarus": 4,
         "cxxrtl": 2,
-        "ghdl": 3
+        "unknown": 10,
+        "ghdl": 3,
+        "spinalsim-verilator": 1
       }
     },
     "app": {
@@ -33,15 +36,16 @@
       }
     },
     "vector": {
-      "archived_runs": 41,
-      "unique_profiles": 41,
-      "targets": 13,
+      "archived_runs": 46,
+      "unique_profiles": 40,
+      "targets": 12,
       "evidence_class": {
-        "score_measured": 31,
-        "literature_reported": 10
+        "literature_reported": 14,
+        "score_measured": 32
       },
       "simulators": {
-        "verilator": 37,
+        "literature_reported": 10,
+        "verilator": 32,
         "chisel-emulator": 1,
         "spike-sme": 1,
         "vlsim": 2
@@ -52,41 +56,93 @@
       "unique_profiles": 58,
       "targets": 25,
       "evidence_class": {
-        "score_measured": 68,
-        "literature_reported": 4
+        "score_measured": 69,
+        "literature_reported": 3
       },
       "simulators": {
-        "verilator": 69,
+        "verilator": 46,
+        "literature_reported": 1,
+        "verilator-5.022": 19,
         "hero-qemu-pcie-cosim": 1,
-        "iverilog-12.0": 1,
-        "migen-sim": 1
+        "unknown": 2,
+        "migen-sim": 1,
+        "verilator-chiplet-cosim": 1,
+        "iverilog-12.0": 1
       }
     }
   },
   "totals": {
-    "archived_runs": 203,
-    "unique_profiles": 188,
-    "score_measured_runs": 174,
-    "literature_reported_runs": 29,
+    "archived_runs": 213,
+    "unique_profiles": 189,
+    "unique_files": 200,
+    "cross_tier_duplicate_files": 13,
+    "score_measured_runs": 176,
+    "literature_reported_runs": 37,
     "simulators": {
-      "verilator": 168,
-      "literature_reported": 15,
+      "verilator": 129,
+      "literature_reported": 31,
       "icarus": 4,
       "cxxrtl": 2,
+      "unknown": 12,
       "ghdl": 3,
+      "spinalsim-verilator": 1,
       "iverilog": 4,
       "chisel-emulator": 1,
       "spike-sme": 1,
       "vlsim": 2,
+      "verilator-5.022": 19,
       "hero-qemu-pcie-cosim": 1,
-      "iverilog-12.0": 1,
-      "migen-sim": 1
+      "migen-sim": 1,
+      "verilator-chiplet-cosim": 1,
+      "iverilog-12.0": 1
     },
     "schema_issue_count": 0,
-    "cross_commit_bit_exact_matches": 15,
-    "cross_commit_total_pairs": 15
+    "cross_commit_bit_exact_matches": 23,
+    "cross_commit_total_pairs": 24
   },
   "cross_commit_checks": [
+    {
+      "tier": "core",
+      "profile": "cv32e40p/xpulp_dsp_enabled/fconv2d",
+      "occurrences": 2,
+      "commits": [
+        "b353438f",
+        "f430f445"
+      ],
+      "cycles": [
+        89752,
+        89752
+      ],
+      "bit_exact_match": true
+    },
+    {
+      "tier": "core",
+      "profile": "cv32e40p/xpulp_dsp_enabled/fdotproduct",
+      "occurrences": 2,
+      "commits": [
+        "b353438f",
+        "f430f445"
+      ],
+      "cycles": [
+        84918,
+        84918
+      ],
+      "bit_exact_match": true
+    },
+    {
+      "tier": "core",
+      "profile": "cv32e40p/xpulp_dsp_enabled/fmatmul",
+      "occurrences": 2,
+      "commits": [
+        "b353438f",
+        "f430f445"
+      ],
+      "cycles": [
+        370008,
+        370008
+      ],
+      "bit_exact_match": true
+    },
     {
       "tier": "core",
       "profile": "ibex/small/coremark",
@@ -98,6 +154,90 @@
       "cycles": [
         4063528,
         4063528
+      ],
+      "bit_exact_match": true
+    },
+    {
+      "tier": "vector",
+      "profile": "cv32e40p/xpulp_dsp_enabled/fconv2d",
+      "occurrences": 2,
+      "commits": [
+        "b353438f",
+        "f430f445"
+      ],
+      "cycles": [
+        89752,
+        89752
+      ],
+      "bit_exact_match": true
+    },
+    {
+      "tier": "vector",
+      "profile": "cv32e40p/xpulp_dsp_enabled/fdotproduct",
+      "occurrences": 2,
+      "commits": [
+        "b353438f",
+        "f430f445"
+      ],
+      "cycles": [
+        84918,
+        84918
+      ],
+      "bit_exact_match": true
+    },
+    {
+      "tier": "vector",
+      "profile": "cv32e40p/xpulp_dsp_enabled/fmatmul",
+      "occurrences": 2,
+      "commits": [
+        "b353438f",
+        "f430f445"
+      ],
+      "cycles": [
+        370008,
+        370008
+      ],
+      "bit_exact_match": true
+    },
+    {
+      "tier": "vector",
+      "profile": "vicuna/default_vlen128/fconv2d",
+      "occurrences": 2,
+      "commits": [
+        "224b7313",
+        "debfb03a"
+      ],
+      "cycles": [
+        289387,
+        289387
+      ],
+      "bit_exact_match": true
+    },
+    {
+      "tier": "vector",
+      "profile": "vicuna/default_vlen128/fdotproduct",
+      "occurrences": 2,
+      "commits": [
+        "224b7313",
+        "debfb03a"
+      ],
+      "cycles": [
+        65667,
+        65667
+      ],
+      "bit_exact_match": true
+    },
+    {
+      "tier": "vector",
+      "profile": "vicuna/default_vlen128/fmatmul",
+      "occurrences": 2,
+      "commits": [
+        "224b7313",
+        "debfb03a"
+      ],
+      "cycles": [
+        5196353,
+        5196353
       ],
       "bit_exact_match": true
     },
@@ -208,10 +348,10 @@
         "88a20ceb"
       ],
       "cycles": [
-        600,
-        600
+        16462,
+        16506
       ],
-      "bit_exact_match": true
+      "bit_exact_match": false
     },
     {
       "tier": "soc",
@@ -298,5 +438,59 @@
       "bit_exact_match": true
     }
   ],
-  "schema_issues": []
+  "schema_issues": [],
+  "cross_tier_duplicates": {
+    "datasets/araxl/bc876e2a/benchmarks/fdotproduct.json": [
+      "vector:araxl/fdotproduct",
+      "soc:araxl/fdotproduct"
+    ],
+    "datasets/araxl/bc876e2a/benchmarks/fmatmul.json": [
+      "vector:araxl/fmatmul",
+      "soc:araxl/fmatmul"
+    ],
+    "datasets/araxl/bc876e2a/benchmarks/hello_world.json": [
+      "vector:araxl/hello_world",
+      "soc:araxl/hello_world"
+    ],
+    "datasets/araxl/bc876e2a/benchmarks/imatmul.json": [
+      "vector:araxl/imatmul",
+      "soc:araxl/imatmul"
+    ],
+    "datasets/cv32e40p/b353438f/benchmarks/coremark_default.json": [
+      "core:cv32e40p/coremark",
+      "vector:cv32e40p/coremark"
+    ],
+    "datasets/cv32e40p/b353438f/benchmarks/dhrystone_default.json": [
+      "core:cv32e40p/dhrystone",
+      "vector:cv32e40p/dhrystone"
+    ],
+    "datasets/cv32e40p/b353438f/benchmarks/fconv2d.json": [
+      "core:cv32e40p/fconv2d",
+      "vector:cv32e40p/fconv2d"
+    ],
+    "datasets/cv32e40p/b353438f/benchmarks/fdotproduct.json": [
+      "core:cv32e40p/fdotproduct",
+      "vector:cv32e40p/fdotproduct"
+    ],
+    "datasets/cv32e40p/b353438f/benchmarks/fmatmul.json": [
+      "core:cv32e40p/fmatmul",
+      "vector:cv32e40p/fmatmul"
+    ],
+    "datasets/cv32e40p/f430f445/benchmarks/fconv2d.json": [
+      "core:cv32e40p/fconv2d",
+      "vector:cv32e40p/fconv2d"
+    ],
+    "datasets/cv32e40p/f430f445/benchmarks/fdotproduct.json": [
+      "core:cv32e40p/fdotproduct",
+      "vector:cv32e40p/fdotproduct"
+    ],
+    "datasets/cv32e40p/f430f445/benchmarks/fmatmul.json": [
+      "core:cv32e40p/fmatmul",
+      "vector:cv32e40p/fmatmul"
+    ],
+    "datasets/iob-soc/f9cb9558/benchmarks/helloworld.json": [
+      "core:vexriscv/helloworld",
+      "soc:iob-soc/helloworld"
+    ]
+  }
 }

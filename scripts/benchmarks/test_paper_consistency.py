@@ -28,12 +28,12 @@ def main() -> int:
     val = json.loads((ROOT / "benchmarks/model_validation.json").read_text())
 
     # 1. Benchmark & model-validation invariants
-    if val["corpus_accounting"]["tier_evaluated_targets"] != 68:
-        failures.append("Expected 68 tier-evaluated targets")
+    if val["corpus_accounting"]["tier_evaluated_targets"] != 69:
+        failures.append("Expected 69 tier-evaluated targets")
     if val["corpus_accounting"]["distinct_repositories"] != 66:
         failures.append("Expected 66 distinct repositories")
-    if val["eq3_eq4_scalar_validation"]["coremark_exact_matches"] != 23:
-        failures.append(f"Expected 23 exact CoreMark matches, got {val['eq3_eq4_scalar_validation']['coremark_exact_matches']}")
+    if val["eq3_eq4_scalar_validation"]["coremark_exact_matches"] != 22:
+        failures.append(f"Expected 22 exact CoreMark matches, got {val['eq3_eq4_scalar_validation']['coremark_exact_matches']}")
     if val["eq5_eq6_app_validation"]["mshr_vs_memcpy_pearson_r_log2"] < 0.96:
         failures.append("Expected log2 MSHR correlation >= 0.96")
     if val["eq5_eq6_app_validation"].get("mshr_vs_memcpy_spearman_rho", 0.0) < 0.75:
@@ -48,14 +48,14 @@ def main() -> int:
         failures.append("Expected nonparametric Spearman MSHR correlation >= 0.75")
     if "eq1_area_normalization_audit" not in val:
         failures.append("Missing eq1_area_normalization_audit in model_validation.json")
-    if val["eq7_eq8_vector_validation"]["ops_per_cycle_checked"] != 13:
-        failures.append("Expected 13 verified vector Ops/cyc runs")
+    if val["eq7_eq8_vector_validation"]["ops_per_cycle_checked"] != 19:
+        failures.append("Expected 19 verified vector Ops/cyc runs")
     if val["level4_soc_telemetry_anchors"]["exact_matches"] != 10:
         failures.append("Expected 10/10 exact Level 4 telemetry anchor matches")
     if len(val["eq10_dma_breakeven"]["effective_dma_curve_64b_to_64kb"]) != 6:
         failures.append("Expected 6-point Eq. (10) DMA curve")
-    if audit["totals"]["archived_runs"] != 203 or audit["totals"]["unique_profiles"] != 188:
-        failures.append("Expected 203 archived runs and 188 unique profiles in audit_summary.json")
+    if audit["totals"]["archived_runs"] != 213 or audit["totals"]["unique_profiles"] != 189:
+        failures.append("Expected 213 archived runs and 189 unique profiles in audit_summary.json")
 
     # 2. Manuscript cross-references & BibTeX 1-to-1 match
     tex_files = [PAPER / "main.tex"] + sorted((PAPER / "sections").glob("*.tex"))
@@ -99,7 +99,7 @@ def main() -> int:
             failures.append(f"Unused dead package '{dead_pkg}' in main.tex")
 
     # 4. Headline metric parity between JSON and LaTeX prose
-    for token in ["203", "188", "68", "66", "0.968", "61.0", "302.7", "256-byte", "161.5", "3.35"]:
+    for token in ["213", "189", "69", "66", "0.968", "61.0", "302.7", "256-byte", "161.5", "3.35"]:
         if token not in tex:
             failures.append(f"Expected validated metric token {token!r} in manuscript")
 

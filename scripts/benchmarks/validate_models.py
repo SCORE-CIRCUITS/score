@@ -155,8 +155,9 @@ def main() -> None:
     ibex_dhry = {}
     for r in core_doc["results"]:
         m = r.get("metrics") or {}
-        if r.get("workload") == "coremark" and m.get("coremark_per_mhz") and m.get("total_cycles") and m.get("iterations"):
-            calc = m["iterations"] * 1e6 / m["total_cycles"]
+        cyc_win = m.get("total_ticks") or m.get("total_cycles")
+        if r.get("workload") == "coremark" and m.get("coremark_per_mhz") and cyc_win and m.get("iterations"):
+            calc = m["iterations"] * 1e6 / cyc_win
             rep = float(m["coremark_per_mhz"])
             err_pct = abs(calc - rep) / rep * 100.0
             if err_pct <= 0.05:

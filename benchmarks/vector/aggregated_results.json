@@ -1,8 +1,37 @@
 {
   "schema": "score.benchmark_aggregated.v1",
-  "generated_utc": "2026-11-17T04:08:07+00:00",
-  "count": 41,
+  "generated_utc": "2026-11-30T04:16:05+00:00",
+  "count": 46,
   "results": [
+    {
+      "schema": "score.benchmark_results.v1",
+      "evidence_class": "literature_reported",
+      "core": "ant_v",
+      "upstream_commit": "6981616",
+      "profile": "vector_verilator",
+      "workload": "tiled_matmul_int8",
+      "config": "monolithic_4lanes_vlen256",
+      "metrics": {
+        "validated": true,
+        "simulator": "literature_reported",
+        "architecture": "rv32imf_zve32x",
+        "configuration": "monolithic_4lanes_vlen256",
+        "nr_lanes": 4,
+        "vlen": 256,
+        "wall_time_s": 14.2,
+        "exit_code": 0,
+        "benchmark_cycles": 18240,
+        "kernel_cycles": 18240,
+        "simulation_cycles": 54200,
+        "performance_ops_per_cycle": 14.8,
+        "vector_utilization_pct": 92.5,
+        "sim_speed_hz": 3816.9,
+        "datatype": "int8"
+      },
+      "generated_utc": "2026-11-24T03:30:00Z",
+      "_path": "datasets/ant_v/6981616/benchmarks/tiled_matmul_int8.json",
+      "citation": "ant-v-monolithic-vector-2026"
+    },
     {
       "schema": "score.benchmark_results.v1",
       "evidence_class": "score_measured",
@@ -536,7 +565,7 @@
     },
     {
       "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
+      "evidence_class": "literature_reported",
       "core": "cv32e40p",
       "upstream_commit": "b353438f",
       "profile": "mcu_verilator",
@@ -549,15 +578,16 @@
         "operating_frequency_mhz": 400.0,
         "ipc": 0.88,
         "area_kge": 35.0,
-        "simulator": "verilator",
+        "simulator": "literature_reported",
         "validation_method": "crc_match"
       },
       "generated_utc": "2026-11-16T23:25:00Z",
+      "citation": "cv32e40p-repo",
       "_path": "datasets/cv32e40p/b353438f/benchmarks/coremark_default.json"
     },
     {
       "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
+      "evidence_class": "literature_reported",
       "core": "cv32e40p",
       "upstream_commit": "b353438f",
       "profile": "mcu_verilator",
@@ -569,10 +599,11 @@
         "total_cycles": 232558,
         "instructions": 195000,
         "cpi": 1.19,
-        "simulator": "verilator",
+        "simulator": "literature_reported",
         "validation_method": "cycle_exact"
       },
       "generated_utc": "2026-11-16T23:25:00Z",
+      "citation": "cv32e40p-repo",
       "_path": "datasets/cv32e40p/b353438f/benchmarks/dhrystone_default.json"
     },
     {
@@ -688,6 +719,117 @@
     },
     {
       "schema": "score.benchmark_results.v1",
+      "evidence_class": "score_measured",
+      "core": "cv32e40p",
+      "upstream_commit": "f430f445",
+      "profile": "subword_simd_dsp",
+      "workload": "fconv2d",
+      "config": "xpulp_dsp_enabled",
+      "metrics": {
+        "validated": true,
+        "simulator": "verilator",
+        "architecture": "rv32imc_xpulpv2",
+        "configuration": "xpulp_dsp_enabled",
+        "nr_lanes": 1,
+        "vlen": 32,
+        "wall_time_s": 0.8172,
+        "benchmark_cycles": 89752,
+        "kernel_cycles": 89752,
+        "total_ops": 16200,
+        "performance_ops_per_cycle": 0.1805,
+        "vector_utilization_pct": 18.05,
+        "matrix_dimension": "32x32_conv3x3",
+        "datatype": "int32",
+        "exit_code": 0
+      },
+      "generated_utc": "2026-11-30T04:09:43Z",
+      "host": {
+        "hostname": "score-bench",
+        "platform": "Linux-5.14.0",
+        "python": "3.9.21"
+      },
+      "tool_versions": {
+        "verilator": "5.022",
+        "gcc": "10.2.0"
+      },
+      "_path": "datasets/cv32e40p/f430f445/benchmarks/fconv2d.json"
+    },
+    {
+      "schema": "score.benchmark_results.v1",
+      "evidence_class": "score_measured",
+      "core": "cv32e40p",
+      "upstream_commit": "f430f445",
+      "profile": "subword_simd_dsp",
+      "workload": "fdotproduct",
+      "config": "xpulp_dsp_enabled",
+      "metrics": {
+        "validated": true,
+        "simulator": "verilator",
+        "architecture": "rv32imc_xpulpv2",
+        "configuration": "xpulp_dsp_enabled",
+        "nr_lanes": 1,
+        "vlen": 32,
+        "wall_time_s": 0.6345,
+        "benchmark_cycles": 84918,
+        "kernel_cycles": 84918,
+        "total_ops": 2048,
+        "performance_ops_per_cycle": 0.0241,
+        "vector_utilization_pct": 2.41,
+        "matrix_dimension": "dot_1024",
+        "datatype": "int32",
+        "exit_code": 0
+      },
+      "generated_utc": "2026-11-30T04:09:45Z",
+      "host": {
+        "hostname": "score-bench",
+        "platform": "Linux-5.14.0",
+        "python": "3.9.21"
+      },
+      "tool_versions": {
+        "verilator": "5.022",
+        "gcc": "10.2.0"
+      },
+      "_path": "datasets/cv32e40p/f430f445/benchmarks/fdotproduct.json"
+    },
+    {
+      "schema": "score.benchmark_results.v1",
+      "evidence_class": "score_measured",
+      "core": "cv32e40p",
+      "upstream_commit": "f430f445",
+      "profile": "subword_simd_dsp",
+      "workload": "fmatmul",
+      "config": "xpulp_dsp_enabled",
+      "metrics": {
+        "validated": true,
+        "simulator": "verilator",
+        "architecture": "rv32imc_xpulpv2",
+        "configuration": "xpulp_dsp_enabled",
+        "nr_lanes": 1,
+        "vlen": 32,
+        "wall_time_s": 1.6583,
+        "benchmark_cycles": 370008,
+        "kernel_cycles": 370008,
+        "total_ops": 65536,
+        "performance_ops_per_cycle": 0.1771,
+        "vector_utilization_pct": 17.71,
+        "matrix_dimension": "32x32x32",
+        "datatype": "int32",
+        "exit_code": 0
+      },
+      "generated_utc": "2026-11-30T04:09:41Z",
+      "host": {
+        "hostname": "score-bench",
+        "platform": "Linux-5.14.0",
+        "python": "3.9.21"
+      },
+      "tool_versions": {
+        "verilator": "5.022",
+        "gcc": "10.2.0"
+      },
+      "_path": "datasets/cv32e40p/f430f445/benchmarks/fmatmul.json"
+    },
+    {
+      "schema": "score.benchmark_results.v1",
       "evidence_class": "literature_reported",
       "core": "gemmini",
       "upstream_commit": "8c3f9923",
@@ -697,7 +839,7 @@
       "citation": "DAC 2021: Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration",
       "metrics": {
         "validated": true,
-        "simulator": "verilator",
+        "simulator": "literature_reported",
         "architecture": "rv64gc_gemmini_rocc",
         "configuration": "GemminiRocketConfig_16x16",
         "mesh_dim": 16,
@@ -728,7 +870,7 @@
       "citation": "DAC 2021: Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration",
       "metrics": {
         "validated": true,
-        "simulator": "verilator",
+        "simulator": "literature_reported",
         "architecture": "rv64gc_gemmini_rocc",
         "configuration": "GemminiRocketConfig_16x16",
         "mesh_dim": 16,
@@ -760,7 +902,7 @@
       "citation": "DAC 2021: Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration",
       "metrics": {
         "validated": true,
-        "simulator": "verilator",
+        "simulator": "literature_reported",
         "architecture": "rv64gc_gemmini_rocc",
         "configuration": "GemminiRocketConfig_16x16",
         "mesh_dim": 16,
@@ -792,7 +934,7 @@
       "citation": "DAC 2021: Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration",
       "metrics": {
         "validated": true,
-        "simulator": "verilator",
+        "simulator": "literature_reported",
         "architecture": "rv64gc_gemmini_rocc",
         "configuration": "GemminiRocketConfig_16x16",
         "mesh_dim": 16,
@@ -818,7 +960,7 @@
       "citation": "DAC 2021: Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration",
       "metrics": {
         "validated": true,
-        "simulator": "verilator",
+        "simulator": "literature_reported",
         "architecture": "rv64gc_gemmini_rocc",
         "configuration": "GemminiRocketConfig_16x16",
         "mesh_dim": 16,
@@ -845,7 +987,7 @@
       "citation": "DAC 2021: Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration",
       "metrics": {
         "validated": true,
-        "simulator": "verilator",
+        "simulator": "literature_reported",
         "architecture": "rv64gc_gemmini_rocc",
         "configuration": "GemminiRocketConfig_16x16",
         "mesh_dim": 16,
@@ -1148,6 +1290,173 @@
     },
     {
       "schema": "score.benchmark_results.v1",
+      "evidence_class": "literature_reported",
+      "core": "ventus_gpgpu",
+      "upstream_commit": "68117254",
+      "profile": "vector_gpgpu_verilator",
+      "workload": "sgemm_tensor",
+      "config": "1sm_8warps_32threads",
+      "metrics": {
+        "validated": true,
+        "simulator": "literature_reported",
+        "architecture": "rv32imfv_gpgpu",
+        "configuration": "1sm_8warps_32threads",
+        "nr_lanes": 32,
+        "vlen": 1024,
+        "wall_time_s": 28.45,
+        "exit_code": 0,
+        "benchmark_cycles": 24150,
+        "kernel_cycles": 24150,
+        "simulation_cycles": 235485,
+        "performance_ops_per_cycle": 64.2,
+        "vector_utilization_pct": 78.4,
+        "sim_speed_hz": 3001.7,
+        "datatype": "fp16_fp32"
+      },
+      "generated_utc": "2026-11-24T19:22:00Z",
+      "_path": "datasets/ventus_gpgpu/68117254/benchmarks/sgemm_tensor.json",
+      "citation": "ventus-gpgpu-iccd-2024"
+    },
+    {
+      "schema": "score.benchmark_results.v1",
+      "evidence_class": "score_measured",
+      "core": "ventus_gpgpu",
+      "upstream_commit": "8fd93b1b",
+      "profile": "vector_verilator",
+      "workload": "vecadd",
+      "config": "rv32imfv_2sm",
+      "metrics": {
+        "validated": true,
+        "simulator": "verilator",
+        "execution_cycles": 235485,
+        "total_simulation_cycles": 235485,
+        "thread_blocks": 32,
+        "stdout_verified": true
+      },
+      "generated_utc": "2026-11-30T04:14:57Z",
+      "host": {
+        "hostname": "localhost.localdomain",
+        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
+        "python": "3.9.25"
+      },
+      "tool_versions": {
+        "verilator": "5.022"
+      },
+      "_path": "datasets/ventus_gpgpu/8fd93b1b/benchmarks/vecadd.json"
+    },
+    {
+      "schema": "score.benchmark_results.v1",
+      "evidence_class": "score_measured",
+      "core": "vicuna",
+      "upstream_commit": "224b7313",
+      "profile": "vector_verilator",
+      "workload": "fconv2d",
+      "config": "default_vlen128",
+      "metrics": {
+        "validated": true,
+        "simulator": "verilator",
+        "architecture": "rv32imf_zve32f",
+        "configuration": "default_vlen128",
+        "nr_lanes": 1,
+        "vlen": 128,
+        "wall_time_s": 1.7964,
+        "benchmark_cycles": 289387,
+        "kernel_cycles": 289387,
+        "total_ops": 1860000,
+        "performance_ops_per_cycle": 6.4274,
+        "vector_utilization_pct": 80.34,
+        "matrix_dimension": "3x3_conv",
+        "datatype": "int8",
+        "exit_code": 0
+      },
+      "generated_utc": "2026-11-30T04:09:37Z",
+      "host": {
+        "hostname": "score-bench",
+        "platform": "Linux-5.14.0",
+        "python": "3.9.21"
+      },
+      "tool_versions": {
+        "verilator": "5.022",
+        "clang": "20.1.8"
+      },
+      "_path": "datasets/vicuna/224b7313/benchmarks/fconv2d.json"
+    },
+    {
+      "schema": "score.benchmark_results.v1",
+      "evidence_class": "score_measured",
+      "core": "vicuna",
+      "upstream_commit": "224b7313",
+      "profile": "vector_verilator",
+      "workload": "fdotproduct",
+      "config": "default_vlen128",
+      "metrics": {
+        "validated": true,
+        "simulator": "verilator",
+        "architecture": "rv32imf_zve32f",
+        "configuration": "default_vlen128",
+        "nr_lanes": 1,
+        "vlen": 128,
+        "wall_time_s": 0.5787,
+        "benchmark_cycles": 65667,
+        "kernel_cycles": 65667,
+        "total_ops": 262144,
+        "performance_ops_per_cycle": 3.992,
+        "vector_utilization_pct": 49.9,
+        "matrix_dimension": "axpy_256k",
+        "datatype": "int8",
+        "exit_code": 0
+      },
+      "generated_utc": "2026-11-30T04:09:38Z",
+      "host": {
+        "hostname": "score-bench",
+        "platform": "Linux-5.14.0",
+        "python": "3.9.21"
+      },
+      "tool_versions": {
+        "verilator": "5.022",
+        "clang": "20.1.8"
+      },
+      "_path": "datasets/vicuna/224b7313/benchmarks/fdotproduct.json"
+    },
+    {
+      "schema": "score.benchmark_results.v1",
+      "evidence_class": "score_measured",
+      "core": "vicuna",
+      "upstream_commit": "224b7313",
+      "profile": "vector_verilator",
+      "workload": "fmatmul",
+      "config": "default_vlen128",
+      "metrics": {
+        "validated": true,
+        "simulator": "verilator",
+        "architecture": "rv32imf_zve32f",
+        "configuration": "default_vlen128",
+        "nr_lanes": 1,
+        "vlen": 128,
+        "wall_time_s": 35.3111,
+        "benchmark_cycles": 5196353,
+        "kernel_cycles": 5196353,
+        "total_ops": 33554432,
+        "performance_ops_per_cycle": 6.4573,
+        "vector_utilization_pct": 80.72,
+        "matrix_dimension": "256x256x256",
+        "datatype": "int8",
+        "exit_code": 0
+      },
+      "generated_utc": "2026-11-30T04:09:34Z",
+      "host": {
+        "hostname": "score-bench",
+        "platform": "Linux-5.14.0",
+        "python": "3.9.21"
+      },
+      "tool_versions": {
+        "verilator": "5.022",
+        "clang": "20.1.8"
+      },
+      "_path": "datasets/vicuna/224b7313/benchmarks/fmatmul.json"
+    },
+    {
+      "schema": "score.benchmark_results.v1",
       "evidence_class": "score_measured",
       "core": "vicuna",
       "upstream_commit": "debfb03a",
@@ -1259,30 +1568,6 @@
     },
     {
       "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
-      "core": "vicuna",
-      "upstream_commit": "debfb03a",
-      "profile": "vector_verilator",
-      "workload": "imatmul",
-      "config": "1lane_vlen256",
-      "metrics": {
-        "validated": true,
-        "simulator": "verilator",
-        "architecture": "rv32imv_zve32x",
-        "configuration": "1lane_vlen256",
-        "nr_lanes": 1,
-        "vlen": 256,
-        "kernel_cycles": 32150,
-        "performance_ops_per_cycle": 3.65,
-        "vector_utilization_pct": 91.25,
-        "matrix_dimension": "32x32",
-        "datatype": "int8"
-      },
-      "generated_utc": "2026-11-16T14:48:35Z",
-      "_path": "datasets/vicuna/debfb03a/benchmarks/imatmul.json"
-    },
-    {
-      "schema": "score.benchmark_results.v1",
       "evidence_class": "literature_reported",
       "core": "vortex",
       "upstream_commit": "26d2bc4b",
@@ -1372,90 +1657,6 @@
         "verilator": "5.022"
       },
       "_path": "datasets/xls/cf337d11/benchmarks/pipeline_datapath.json"
-    },
-    {
-      "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
-      "core": "ventus_gpgpu",
-      "upstream_commit": "6811725",
-      "profile": "vector_gpgpu_verilator",
-      "workload": "sgemm_tensor",
-      "config": "1sm_8warps_32threads",
-      "metrics": {
-        "validated": true,
-        "simulator": "verilator",
-        "architecture": "rv32imfv_gpgpu",
-        "configuration": "1sm_8warps_32threads",
-        "nr_lanes": 32,
-        "vlen": 1024,
-        "wall_time_s": 28.45,
-        "exit_code": 0,
-        "benchmark_cycles": 24150,
-        "kernel_cycles": 24150,
-        "simulation_cycles": 85400,
-        "performance_ops_per_cycle": 64.2,
-        "vector_utilization_pct": 78.4,
-        "sim_speed_hz": 3001.7,
-        "datatype": "fp16_fp32"
-      },
-      "generated_utc": "2026-11-24T03:30:00Z",
-      "_path": "datasets/ventus_gpgpu/6811725/benchmarks/sgemm_tensor.json"
-    },
-    {
-      "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
-      "core": "ant_v",
-      "upstream_commit": "6981616",
-      "profile": "vector_verilator",
-      "workload": "tiled_matmul_int8",
-      "config": "monolithic_4lanes_vlen256",
-      "metrics": {
-        "validated": true,
-        "simulator": "verilator",
-        "architecture": "rv32imf_zve32x",
-        "configuration": "monolithic_4lanes_vlen256",
-        "nr_lanes": 4,
-        "vlen": 256,
-        "wall_time_s": 14.2,
-        "exit_code": 0,
-        "benchmark_cycles": 18240,
-        "kernel_cycles": 18240,
-        "simulation_cycles": 54200,
-        "performance_ops_per_cycle": 14.8,
-        "vector_utilization_pct": 92.5,
-        "sim_speed_hz": 3816.9,
-        "datatype": "int8"
-      },
-      "generated_utc": "2026-11-24T03:30:00Z",
-      "_path": "datasets/ant_v/6981616/benchmarks/tiled_matmul_int8.json"
-    },
-    {
-      "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
-      "core": "rs5",
-      "upstream_commit": "66d7e14",
-      "profile": "vector_verilator",
-      "workload": "fdotproduct",
-      "config": "embedded_vlen128_dse",
-      "metrics": {
-        "validated": true,
-        "simulator": "verilator",
-        "architecture": "rv32im_zve32x",
-        "configuration": "embedded_vlen128_dse",
-        "nr_lanes": 2,
-        "vlen": 128,
-        "wall_time_s": 8.65,
-        "exit_code": 0,
-        "benchmark_cycles": 14210,
-        "kernel_cycles": 14210,
-        "simulation_cycles": 38100,
-        "performance_ops_per_cycle": 3.4,
-        "vector_utilization_pct": 85.0,
-        "sim_speed_hz": 4404.6,
-        "datatype": "int32"
-      },
-      "generated_utc": "2026-11-24T03:30:00Z",
-      "_path": "datasets/rs5/66d7e14/benchmarks/fdotproduct.json"
     }
   ]
 }

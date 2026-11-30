@@ -1,0 +1,19 @@
+{
+  "schema": "score.benchmark_results.v1",
+  "evidence_class": "score_measured",
+  "core": "taiga",
+  "upstream_commit": "f267becc",
+  "profile": "mcu_verilator",
+  "workload": "dhrystone",
+  "config": "default",
+  "metrics": {
+    "validated": true,
+    "simulator": "verilator",
+    "clock_frequency_hz": 100000000,
+    "benchmark_cycles": 3490190,
+    "dhrystones_per_sec_mhz": 2865.17,
+    "dmips_per_mhz": 1.631,
+    "stdout_verified": true
+  },
+  "generated_utc": "2026-11-24T05:25:00Z"
+}

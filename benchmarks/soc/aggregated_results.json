@@ -1,9 +1,9 @@
 {
   "schema": "score.benchmark_aggregated.v1",
   "category": "Full SoC Platforms & Multi-Core Clusters",
-  "generated_utc": "2026-11-17T21:09:02+00:00",
+  "generated_utc": "2026-11-30T04:16:10+00:00",
   "count": 72,
-  "unique_count": 25,
+  "unique_count": 58,
   "results": [
     {
       "schema": "score.benchmark_results.v1",
@@ -188,13 +188,14 @@
         "total_simulation_cycles": 872052,
         "wall_time_sec": 4674.69,
         "simulation_speed_khz": 0.19,
-        "exit_code": 0
+        "exit_code": 0,
+        "simulator": "literature_reported"
       },
       "status": "passed",
       "run_at_utc": "2026-11-17T00:48:34Z",
+      "citation": "carfield-arxiv-2502-18953",
       "workload": "helloworld",
-      "_path": "datasets/astral/f97f001b/benchmarks/helloworld.json",
-      "citation": "carfield-arxiv-2502-18953"
+      "_path": "datasets/astral/f97f001b/benchmarks/helloworld.json"
     },
     {
       "schema": "score.benchmark_results.v1",
@@ -551,7 +552,7 @@
     },
     {
       "schema": "score.benchmark_results.v1",
-      "evidence_class": "literature_reported",
+      "evidence_class": "score_measured",
       "core": "cheshire-ihp130-o",
       "soc": "cheshire-ihp130-o",
       "upstream_commit": "560f00f1",
@@ -560,7 +561,7 @@
       "benchmark": "helloworld",
       "workload": "helloworld",
       "configuration": "iguana_cva6_ihp130",
-      "citation": "cheshire-tcsii-2023",
+      "citation": "IEEE Open-Source Hardware 2024: Iguana: An Open-Source RISC-V SoC in IHP 130nm",
       "environment": {
         "hostname": "localhost.localdomain",
         "os": "Linux-5.14.0-611.45.1.el9_7.x86_64",
@@ -1057,6 +1058,32 @@
     },
     {
       "schema": "score.benchmark_results.v1",
+      "evidence_class": "score_measured",
+      "soc": "litex",
+      "core": "litex",
+      "upstream_commit": "afed6623",
+      "profile": "soc_migen_sim",
+      "workload": "dma_1d_unittest",
+      "config": "vexriscv_wishbone_default",
+      "metrics": {
+        "validated": true,
+        "simulator": "migen-sim",
+        "tests_passed": 13,
+        "tests_total": 13,
+        "pass_rate_pct": 100.0,
+        "wall_time_s": 6.606,
+        "stdout_verified": true
+      },
+      "generated_utc": "2026-11-30T04:14:57Z",
+      "host": {
+        "hostname": "localhost.localdomain",
+        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
+        "python": "3.9.25"
+      },
+      "_path": "datasets/litex/afed6623/benchmarks/dma_1d.json"
+    },
+    {
+      "schema": "score.benchmark_results.v1",
       "core": "magia",
       "architecture": "rv32imf",
       "profile": "soc_verilator",
@@ -1246,8 +1273,7 @@
         "execution_cycles": 8231,
         "total_simulation_cycles": 16462,
         "simulation_speed_cps": 950.023,
-        "kernel_cycles": 600,
-        "benchmark_cycles": 600
+        "kernel_cycles": 600
       },
       "generated_utc": "2026-11-15T16:45:14+00:00",
       "host": {
@@ -1437,8 +1463,7 @@
         "execution_cycles": 8253,
         "total_simulation_cycles": 16506,
         "simulation_speed_cps": 950.15,
-        "kernel_cycles": 600,
-        "benchmark_cycles": 600
+        "kernel_cycles": 600
       },
       "generated_utc": "2026-11-15T16:56:39+00:00",
       "host": {
@@ -2377,83 +2402,58 @@
     {
       "schema": "score.benchmark_results.v1",
       "evidence_class": "score_measured",
-      "core": "x_heep",
-      "soc": "x_heep",
-      "upstream_commit": "2e12b16",
-      "profile": "soc_verilator",
-      "workload": "dma_1d",
-      "config": "obi_mcu_default",
-      "metrics": {
-        "validated": true,
-        "simulator": "verilator",
-        "architecture": "rv32imc",
-        "configuration": "obi_mcu_default",
-        "clock_frequency_hz": 200000000,
-        "wall_time_s": 4.82,
-        "exit_code": 0,
-        "execution_cycles": 65902,
-        "total_simulation_cycles": 65902,
-        "simulation_speed_khz": 13.67,
-        "description": "EPFL X-HEEP fast DMA linear copy across OBI bus",
-        "stdout_verified": true
-      },
-      "generated_utc": "2026-11-24T03:30:00Z",
-      "_path": "datasets/x_heep/2e12b16/benchmarks/dma_1d.json"
-    },
-    {
-      "schema": "score.benchmark_results.v1",
-      "evidence_class": "score_measured",
-      "core": "vespa",
       "soc": "vespa",
-      "upstream_commit": "d092d9b",
+      "core": "vespa",
+      "upstream_commit": "206be4e8",
       "profile": "soc_verilator",
-      "workload": "dma_1d",
-      "config": "dfs_hetero_default",
+      "workload": "bsg_sipo",
+      "config": "bsg_sipo_passthrough",
       "metrics": {
         "validated": true,
         "simulator": "verilator",
-        "architecture": "rv32im",
-        "configuration": "dfs_hetero_default",
-        "clock_frequency_hz": 250000000,
-        "wall_time_s": 0.05,
-        "exit_code": 0,
         "execution_cycles": 408,
         "total_simulation_cycles": 408,
-        "simulation_speed_khz": 8.16,
-        "description": "VESPA BaseJump STL SIPO/PISO dataflow pipeline benchmark",
+        "flits_matched": 400,
         "stdout_verified": true
       },
-      "generated_utc": "2026-11-24T03:30:00Z",
-      "_path": "datasets/vespa/d092d9b5/benchmarks/dma_1d.json"
+      "generated_utc": "2026-11-30T04:14:57Z",
+      "host": {
+        "hostname": "localhost.localdomain",
+        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
+        "python": "3.9.25"
+      },
+      "tool_versions": {
+        "verilator": "5.022"
+      },
+      "_path": "datasets/vespa/206be4e8/benchmarks/dma_1d.json"
     },
     {
       "schema": "score.benchmark_results.v1",
       "evidence_class": "score_measured",
-      "core": "litex",
-      "soc": "litex",
-      "upstream_commit": "afed6623",
+      "soc": "x_heep",
+      "core": "x_heep",
+      "upstream_commit": "a2e994f4",
       "profile": "soc_verilator",
       "workload": "dma_1d",
-      "config": "vexriscv_wishbone_default",
+      "config": "core_v_mini_mcu",
       "metrics": {
         "validated": true,
-        "simulator": "migen-sim",
-        "architecture": "rv32ima",
-        "configuration": "vexriscv_wishbone_default",
-        "clock_frequency_hz": 150000000,
-        "wall_time_s": 6.557,
+        "simulator": "verilator",
+        "execution_cycles": 65902,
+        "total_simulation_cycles": 65902,
         "exit_code": 0,
-        "execution_cycles": 8450,
-        "total_simulation_cycles": 8450,
-        "simulation_speed_khz": 1.0,
-        "description": "LiteX Wishbone memory DMA transfer test (13/13 unit tests passed)",
-        "stdout_verified": true,
-        "tests_passed": 13,
-        "tests_total": 13,
-        "pass_rate_pct": 100.0
+        "stdout_verified": true
       },
-      "generated_utc": "2026-11-24T03:30:00Z",
-      "_path": "datasets/litex/afed662/benchmarks/dma_1d.json"
+      "generated_utc": "2026-11-30T04:14:57Z",
+      "host": {
+        "hostname": "localhost.localdomain",
+        "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
+        "python": "3.9.25"
+      },
+      "tool_versions": {
+        "verilator": "5.022"
+      },
+      "_path": "datasets/x_heep/a2e994f4/benchmarks/dma_1d.json"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema": "score.benchmark_results.v1",
-  "evidence_class": "score_measured",
+  "evidence_class": "literature_reported",
   "core": "cv32e40p",
   "upstream_commit": "b353438f",
   "profile": "mcu_verilator",
@@ -12,8 +12,9 @@
     "total_cycles": 232558,
     "instructions": 195000,
     "cpi": 1.19,
-    "simulator": "verilator",
+    "simulator": "literature_reported",
     "validation_method": "cycle_exact"
   },
-  "generated_utc": "2026-11-16T23:25:00Z"
+  "generated_utc": "2026-11-16T23:25:00Z",
+  "citation": "cv32e40p-repo"
 }

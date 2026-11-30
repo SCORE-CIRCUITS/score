@@ -45,7 +45,7 @@ if [[ ! -x "$SIM_BIN" ]]; then
         -I../../../bsg_mem \
         testbench.v ../../../bsg_test/bsg_nonsynth_clock_gen.v ../../../bsg_test/bsg_nonsynth_reset_gen.v \
         ../../../bsg_dataflow/bsg_serial_in_parallel_out_passthrough.v ../../../bsg_dataflow/bsg_parallel_in_serial_out.v \
-        -o bsg_sipo_tb -j"$(nproc)")
+        -o bsg_sipo_tb --build-jobs "$(nproc)")
 fi
 
 LOG_FILE="$BENCH_DIR/${TARGET}.log"

@@ -1,0 +1,24 @@
+{
+  "schema": "score.benchmark_results.v1",
+  "evidence_class": "score_measured",
+  "core": "proteus",
+  "upstream_commit": "d895e1f0",
+  "profile": "mcu_verilator",
+  "workload": "smoke_test",
+  "config": "default",
+  "metrics": {
+    "validated": true,
+    "simulator": "spinalsim-verilator",
+    "total_cycles": 1084,
+    "stdout_verified": true
+  },
+  "generated_utc": "2026-11-30T04:14:57Z",
+  "host": {
+    "hostname": "localhost.localdomain",
+    "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
+    "python": "3.9.25"
+  },
+  "tool_versions": {
+    "verilator": "5.022"
+  }
+}

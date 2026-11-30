@@ -1,6 +1,6 @@
 {
   "schema": "score.benchmark_results.v1",
-  "evidence_class": "score_measured",
+  "evidence_class": "literature_reported",
   "core": "femtorv",
   "upstream_commit": "f5ada24a",
   "profile": "mcu_verilator",
@@ -12,7 +12,7 @@
     "total_cycles": 2050000,
     "instructions": 265000,
     "cpi": 7.736,
-    "simulator": "verilator",
+    "simulator": "literature_reported",
     "validation_method": "test_passed"
   },
   "generated_utc": "2026-11-16T15:21:04Z",
@@ -23,5 +23,6 @@
   },
   "tool_versions": {
     "verilator": "5.022"
-  }
+  },
+  "citation": "femtorv-repo"
 }

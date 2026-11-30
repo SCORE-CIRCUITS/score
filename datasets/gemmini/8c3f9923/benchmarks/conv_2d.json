@@ -1,6 +1,6 @@
 {
   "schema": "score.benchmark_results.v1",
-  "evidence_class": "score_measured",
+  "evidence_class": "literature_reported",
   "core": "gemmini",
   "upstream_commit": "8c3f9923",
   "profile": "coprocessor_verilator",
@@ -9,7 +9,7 @@
   "citation": "DAC 2021: Gemmini: Enabling Systematic Deep-Learning Architecture Evaluation via Full-Stack Integration",
   "metrics": {
     "validated": true,
-    "simulator": "verilator",
+    "simulator": "literature_reported",
     "architecture": "rv64gc_gemmini_rocc",
     "configuration": "GemminiRocketConfig_16x16",
     "mesh_dim": 16,

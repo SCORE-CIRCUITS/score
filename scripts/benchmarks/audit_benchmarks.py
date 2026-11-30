@@ -54,6 +54,7 @@ def audit() -> tuple[dict, int]:
     total_measured = 0
     total_lit = 0
     all_sims: Counter[str] = Counter()
+    seen_paths: dict[str, list[str]] = {}
 
     for tier in TIERS:
         path = ROOT / "benchmarks" / tier / "aggregated_results.json"
@@ -72,9 +73,11 @@ def audit() -> tuple[dict, int]:
             ec = r.get("evidence_class")
             m = r.get("metrics") or {}
             env = r.get("environment") or {}
-            sim = str(r.get("simulator") or m.get("simulator") or env.get("simulator") or "verilator")
-            if sim.startswith("verilator-"):
-                sim = "verilator"
+            default_sim = "literature_reported" if str(ec).startswith("literature") else "unknown"
+            sim = str(r.get("simulator") or m.get("simulator") or env.get("simulator") or default_sim)
+
+            if r.get("_path"):
+                seen_paths.setdefault(str(r["_path"]), []).append(f"{tier}:{target}/{wl}")
 
             targets.add(target)
             ev_counts[str(ec)] += 1
@@ -128,9 +131,12 @@ def audit() -> tuple[dict, int]:
         total_measured += ev_counts.get("score_measured", 0)
         total_lit += ev_counts.get("literature_reported", 0) + ev_counts.get("literature_calibrated", 0)
 
+    cross_tier_dups = {p: locs for p, locs in sorted(seen_paths.items()) if len(locs) > 1}
     summary["totals"] = {
         "archived_runs": total_runs,
         "unique_profiles": total_unique,
+        "unique_files": len(seen_paths),
+        "cross_tier_duplicate_files": len(cross_tier_dups),
         "score_measured_runs": total_measured,
         "literature_reported_runs": total_lit,
         "simulators": dict(all_sims),
@@ -140,6 +146,7 @@ def audit() -> tuple[dict, int]:
         ),
         "cross_commit_total_pairs": len(summary["cross_commit_checks"]),
     }
+    summary["cross_tier_duplicates"] = cross_tier_dups
 
     out = ROOT / "benchmarks" / "audit_summary.json"
     out.write_text(json.dumps(summary, indent=2) + "\n")

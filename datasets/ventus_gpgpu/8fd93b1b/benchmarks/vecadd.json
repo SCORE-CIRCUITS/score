@@ -1,0 +1,26 @@
+{
+  "schema": "score.benchmark_results.v1",
+  "evidence_class": "score_measured",
+  "core": "ventus_gpgpu",
+  "upstream_commit": "8fd93b1b",
+  "profile": "vector_verilator",
+  "workload": "vecadd",
+  "config": "rv32imfv_2sm",
+  "metrics": {
+    "validated": true,
+    "simulator": "verilator",
+    "execution_cycles": 235485,
+    "total_simulation_cycles": 235485,
+    "thread_blocks": 32,
+    "stdout_verified": true
+  },
+  "generated_utc": "2026-11-30T04:14:57Z",
+  "host": {
+    "hostname": "localhost.localdomain",
+    "platform": "Linux-5.14.0-611.45.1.el9_7.x86_64-x86_64-with-glibc2.34",
+    "python": "3.9.25"
+  },
+  "tool_versions": {
+    "verilator": "5.022"
+  }
+}
